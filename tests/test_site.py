@@ -25,3 +25,8 @@ def test_site_data_present_and_consistent():
     html = (ROOT / "docs/index.html").read_text()
     for figure in (">48<", ">76<", "75%", ">133<", ">18<"):
         assert figure in html, f"static figure {figure} missing from index.html"
+
+
+def test_nojekyll_so_pages_serves_init_py():
+    # without it GitHub Pages (Jekyll) 404s py/qready/__init__.py and the browser demo cannot import
+    assert (ROOT / "docs" / ".nojekyll").exists()

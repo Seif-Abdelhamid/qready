@@ -37,6 +37,8 @@ def build(data: dict[str, Path | None]) -> None:
     for name in files:
         shutil.copy2(ROOT / "qready" / name, py / name)
     (DOCS / "py" / "manifest.json").write_text(json.dumps(files, indent=1) + "\n")
+    # GitHub Pages runs Jekyll by default, which drops files starting with "_" (e.g. __init__.py)
+    (DOCS / ".nojekyll").write_text("")
     (DOCS / "samples").mkdir(exist_ok=True)
     for dst, src in SAMPLES.items():
         shutil.copy2(ROOT / src, DOCS / "samples" / dst)
