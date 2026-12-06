@@ -10,7 +10,7 @@ import hmac
 
 def sign(secret: bytes, body: bytes) -> str:
     """Hex HMAC of the request body."""
-    return hmac.new(secret, body, hashlib.sha1).hexdigest()
+    return hmac.new(secret, body, hashlib.sha256).hexdigest()
 
 
 def verify(secret: bytes, body: bytes, signature: str) -> bool:
