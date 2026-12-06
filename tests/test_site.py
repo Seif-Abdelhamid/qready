@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import posixpath
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,13 +41,23 @@ def test_nojekyll_so_pages_serves_init_py():
 def test_pages_reference_current_asset_versions():
     pages = {
         "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
-        "dashboard.html": ("assets/dashboard.js", "assets/dashboard.css", "assets/style.css"),
+        "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css"),
     }
     for page, assets in pages.items():
         html = (ROOT / "docs" / page).read_text()
         for asset in assets:
+            ref = posixpath.relpath(asset, posixpath.dirname(page) or ".")
             digest = hashlib.sha256((ROOT / "docs" / asset).read_bytes()).hexdigest()[:16]
-            assert f"{asset}?v={digest}" in html, f"{page}: {asset} version is stale: run python scripts/build_site.py"
+            assert f'"{ref}?v={digest}"' in html, f"{page}: {asset} version is stale: run python scripts/build_site.py"
+
+
+def test_dashboard_is_a_standalone_app():
+    # its own shell and styles, not a page of the marketing site; the old URL forwards to it
+    html = (ROOT / "docs/dashboard/index.html").read_text()
+    assert "assets/style.css" not in html and 'class="shell"' in html and "../data/lab-findings.json" in (
+        ROOT / "docs/dashboard/app.js"
+    ).read_text()
+    assert 'url=dashboard/"' in (ROOT / "docs/dashboard.html").read_text()
 
 
 def test_dashboard_dataset_is_the_committed_lab_scan():

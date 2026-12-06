@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qready dashboard</title>
+    <meta
+      name="description"
+      content="Read a qready scan and CycloneDX CBOM in your browser: priorities, findings, algorithms, certificate chains and crypto libraries. Files never leave your machine."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Martian+Mono:wght@400&family=Michroma&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css?v=1b60e9c84f1540e4" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' fill='%232ff6e1'/%3E%3Crect x='18' y='4' width='10' height='10' fill='%232ff6e1' fill-opacity='.45'/%3E%3Crect x='4' y='18' width='10' height='10' fill='%232ff6e1' fill-opacity='.45'/%3E%3Crect x='18' y='18' width='10' height='10' fill='%232ff6e1' fill-opacity='.2'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side" aria-label="Dashboard">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" fill="#2ff6e1" />
+            <rect x="13" y="3" width="8" height="8" fill="#2ff6e1" fill-opacity=".45" />
+            <rect x="3" y="13" width="8" height="8" fill="#2ff6e1" fill-opacity=".45" />
+            <rect x="13" y="13" width="8" height="8" fill="#2ff6e1" fill-opacity=".2" />
+          </svg>
+          <div><b>qready</b><span>CBOM dashboard</span></div>
+        </div>
+
+        <nav class="nav" aria-label="Sections">
+          <a href="#overview" class="on">Overview</a>
+          <a href="#findings">Findings <em id="n-findings"></em></a>
+          <a href="#algorithms">Algorithms <em id="n-algos"></em></a>
+          <a href="#certificates">Certificates <em id="n-certs"></em></a>
+          <a href="#libraries">Libraries <em id="n-libs"></em></a>
+        </nav>
+
+        <section class="source" aria-label="Data source">
+          <small>Data source</small>
+          <p id="dataset">Loading the lab scan…</p>
+          <label class="load">
+            <input type="file" id="files" accept=".json,application/json" multiple hidden />
+            Load scan files
+          </label>
+          <button type="button" class="link" id="reset" hidden>Back to the lab scan</button>
+          <p class="hint">
+            <code>qready scan --json findings.json --cbom cbom.json</code>, then load or drop either file. Read in this
+            tab only, never uploaded.
+          </p>
+        </section>
+
+        <a class="out" href="../">About qready ↗</a>
+      </aside>
+
+      <main class="main">
+        <div id="overview" class="overview">
+        <header class="top">
+          <div>
+            <h1>Crypto inventory</h1>
+            <p id="subtitle">What the scan found, ordered by what to fix first.</p>
+          </div>
+          <div class="stamp" id="stamp"></div>
+        </header>
+
+        <section class="kpis" id="kpis" aria-label="Findings by priority"></section>
+        <section class="kpis sys" id="kpis-sys" aria-label="Inventory"></section>
+
+        <section class="panel">
+          <div class="head">
+            <h2>Priority mix</h2>
+            <span id="mix-note"></span>
+          </div>
+          <div class="mix" id="mix" role="img" aria-label="Findings by priority"></div>
+          <ul class="legend" id="mix-legend"></ul>
+        </section>
+
+        </div>
+
+        <section class="panel" id="findings">
+          <div class="head">
+            <h2>Findings</h2>
+            <span id="f-count"></span>
+          </div>
+          <div class="filters">
+            <div class="chips" role="group" aria-label="Priority" id="prio-filter"></div>
+            <select id="source-filter" aria-label="Source"></select>
+            <input
+              id="search"
+              type="search"
+              placeholder="Filter by location, asset or message"
+              aria-label="Filter findings"
+            />
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Source</th>
+                  <th>Location</th>
+                  <th>Asset</th>
+                  <th>Finding</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="findings-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="split">
+          <section class="panel" id="algorithms">
+            <div class="head">
+              <h2>Algorithms</h2>
+              <span id="a-count"></span>
+            </div>
+            <div class="scroll short">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Primitive</th>
+                    <th>Status</th>
+                    <th>NIST cat.</th>
+                    <th>Seen</th>
+                  </tr>
+                </thead>
+                <tbody id="algos-body"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="head"><h2>Findings by source</h2></div>
+            <div id="by-source"></div>
+          </section>
+        </div>
+
+        <div class="split">
+          <section class="panel" id="certificates">
+            <div class="head">
+              <h2>Certificate chains</h2>
+              <span id="c-count"></span>
+            </div>
+            <div id="chains" class="scroll short"></div>
+          </section>
+          <section class="panel" id="libraries">
+            <div class="head">
+              <h2>Crypto libraries</h2>
+              <span id="l-count"></span>
+            </div>
+            <div class="scroll short">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Library</th>
+                    <th>Version</th>
+                    <th>Post-quantum</th>
+                    <th>Manifest</th>
+                  </tr>
+                </thead>
+                <tbody id="libs-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <p class="foot">Every number on this page comes from the loaded files. Nothing is sent anywhere.</p>
+      </main>
+    </div>
+
+    <div class="dropveil" id="dropveil" aria-hidden="true"><div>Drop findings.json or cbom.json</div></div>
+    <script src="app.js?v=6cd7b52f67f22c0d"></script>
+  </body>
+</html>

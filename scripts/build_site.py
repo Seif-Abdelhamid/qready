@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import posixpath
 import re
 import shutil
 from pathlib import Path
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PAGES = {
     "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
-    "dashboard.html": ("assets/dashboard.js", "assets/dashboard.css", "assets/style.css"),
+    "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css"),
 }
 LAB = {"lab-findings.json": "reports/lab-findings.json", "lab-cbom.json": "reports/lab-cbom.json"}
 SAMPLES = {
@@ -42,9 +43,15 @@ def _stamp_assets() -> None:
         index = DOCS / page
         html = index.read_text()
         for asset in assets:
+            ref = asset_ref(page, asset)
             digest = hashlib.sha256((DOCS / asset).read_bytes()).hexdigest()[:16]
-            html = re.sub(re.escape(asset) + r'(\?v=[0-9a-f]*)?"', f'{asset}?v={digest}"', html)
+            html = re.sub(r'(["/])' + re.escape(ref) + r'(\?v=[0-9a-f]*)?"', rf'\g<1>{ref}?v={digest}"', html)
         index.write_text(html)
+
+
+def asset_ref(page: str, asset: str) -> str:
+    """How ``page`` refers to ``asset``: a path relative to the page's own folder."""
+    return posixpath.relpath(asset, posixpath.dirname(page) or ".")
 
 
 def build(data: dict[str, Path | None]) -> None:

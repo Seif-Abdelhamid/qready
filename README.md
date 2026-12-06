@@ -172,7 +172,7 @@ jobs:
 
 ## Dashboard
 
-[seif-abdelhamid.github.io/qready/dashboard.html](https://seif-abdelhamid.github.io/qready/dashboard.html) reads a
+[seif-abdelhamid.github.io/qready/dashboard/](https://seif-abdelhamid.github.io/qready/dashboard/) reads a
 `qready scan --json` output and its CBOM in your browser (nothing is uploaded) and shows priorities, a filterable
 findings table, algorithms, certificate chains and crypto libraries. It opens on the lab scan.
 
