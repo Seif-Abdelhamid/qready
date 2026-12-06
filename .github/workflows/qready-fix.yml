@@ -1,0 +1,113 @@
+# Ask Claude for a fix to ONE qready code finding, check it with qready, and open a pull request as the
+# qready GitHub App. Started by hand only (Actions tab -> "qready fix" -> Run workflow), so only people with
+# write access to the repo can run it. Nothing is merged automatically; the PR is for human review.
+#
+# One-time setup (repo Settings -> Secrets and variables -> Actions):
+#   variable QREADY_APP_ID            the GitHub App's ID
+#   secret   QREADY_APP_PRIVATE_KEY   the App's private key (.pem contents)
+#   secret   ANTHROPIC_API_KEY        Claude API key used by `qready suggest`
+# The App needs Contents: read & write and Pull requests: read & write on this repository.
+name: qready fix
+
+on:
+  workflow_dispatch:
+    inputs:
+      location:
+        description: "Finding location, PATH:LINE relative to the code directory (e.g. app/hashing.py:12)"
+        required: true
+      code:
+        description: "Code directory to scan"
+        default: "."
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qready-fix-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LOCATION: ${{ inputs.location }}
+      CODE_DIR: ${{ inputs.code }}
+    steps:
+      - name: Validate inputs
+        run: |
+          printf '%s' "$LOCATION" | grep -Eq '^[A-Za-z0-9_./-]+:[0-9]+$' || { echo "bad location: expected PATH:LINE"; exit 2; }
+          printf '%s' "$CODE_DIR" | grep -Eq '^[A-Za-z0-9_./-]+$' || { echo "bad code directory"; exit 2; }
+          case "$LOCATION" in /*|*..*) echo "location must be relative, without '..'"; exit 2;; esac
+          case "$CODE_DIR" in /*|*..*) echo "code directory must be relative, without '..'"; exit 2;; esac
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install qready
+        run: pip install -e .
+
+      - name: Ask Claude and validate with qready
+        id: suggest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          qready suggest --code "$CODE_DIR" --location "$LOCATION" --out "$RUNNER_TEMP/fix.patch" --json "$RUNNER_TEMP/suggest.json"
+          rc=$?
+          set -e
+          python3 - "$RUNNER_TEMP/suggest.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          s = json.load(open(sys.argv[1]))
+          print(f"### qready suggest: {s['status']}\n\n{s['reason']}\n")
+          if s.get("patch"):
+              print("```diff\n" + s["patch"] + "\n```")
+          PY
+          [ "$rc" -eq 0 ] && [ -s "$RUNNER_TEMP/fix.patch" ] || { echo "No validated patch; no PR opened."; exit 1; }
+
+      - name: Apply the validated patch
+        run: |
+          python3 - "$CODE_DIR" "$LOCATION" "$RUNNER_TEMP/fix.patch" <<'PY'
+          import sys
+          from pathlib import Path
+          from qready.ai import apply_unified_diff
+          code, location, patch = sys.argv[1:]
+          target = Path(code) / location.rpartition(":")[0]
+          target.write_text(apply_unified_diff(target.read_text(), Path(patch).read_text()))
+          PY
+          git diff --stat
+
+      - name: Token for the qready GitHub App
+        id: app
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          app-id: ${{ vars.QREADY_APP_ID }}
+          private-key: ${{ secrets.QREADY_APP_PRIVATE_KEY }}
+
+      - name: Open the pull request as the App
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          uid=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${uid}+${APP_SLUG}[bot]@users.noreply.github.com"
+          branch="qready-fix/$(printf '%s' "$LOCATION" | tr '/:.' '---')-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git commit -am "qready: fix crypto finding at $LOCATION"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          reason=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['reason'])" "$RUNNER_TEMP/suggest.json")
+          {
+            echo "Proposed by Claude via \`qready suggest\` for the finding at \`$LOCATION\`."
+            echo
+            echo "**qready validation:** $reason"
+            echo
+            echo "qready checked that the patch touches only this file, applies cleanly, removes the finding and adds no new P0/P1."
+            echo "It did not run this project's tests: review the change and let CI run before merging."
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "qready: fix crypto finding at $LOCATION" --body-file "$RUNNER_TEMP/body.md"

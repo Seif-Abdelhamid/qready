@@ -178,3 +178,8 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   (finding gone, no new P0/P1). Anthropic Messages API (`claude-opus-5-5`) only with `ANTHROPIC_API_KEY`; tests use
   a fake provider (no paid calls were made). Still open: a GitHub App that opens PRs, scheduled scanning in a
   target repository's own workflow (documented in the README), held-out-5 for rules v7.
+- **2026-12-06, B10d: pull requests through a GitHub App.** `.github/workflows/qready-fix.yml` (manual dispatch,
+  inputs validated, GITHUB_TOKEN read-only): `qready suggest` -> apply the validated patch -> commit and open a PR
+  with a short-lived installation token from `actions/create-github-app-token@v3.4.0`. The owner created the App
+  (ID 6088235); the private key and the Claude API key are repo secrets the owner adds. The apply step was tested
+  offline with a fake provider; the end-to-end run needs the secrets and is not verified yet.

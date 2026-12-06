@@ -116,6 +116,12 @@ P0/P1 appears; otherwise it says why it rejected it. Your files are never modifi
 patch for you to review. Default model `claude-opus-5-5` (set `QREADY_AI_MODEL` to change it); the provider is a
 small interface, so any model can be plugged in.
 
+**As a pull request.** The workflow `.github/workflows/qready-fix.yml` runs the same check in GitHub Actions and,
+when the patch is validated, opens a pull request as a GitHub App (Actions tab, *qready fix*, *Run workflow*, give
+`PATH:LINE`). It only starts by hand, never merges, and the PR says that qready checked the finding, not the
+project's tests. Setup: create a GitHub App with *Contents* and *Pull requests* read & write, install it on the
+repository, then add the variable `QREADY_APP_ID` and the secrets `QREADY_APP_PRIVATE_KEY` and `ANTHROPIC_API_KEY`.
+
 ## Guard pull requests: fail only on new problems
 
 `qready diff old.json new.json` compares two `qready scan --json` outputs and sorts every finding into **new**,
