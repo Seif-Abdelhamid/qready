@@ -58,7 +58,7 @@ for deep TLS analysis use testssl.sh, and for build-aware Java analysis use sona
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TLS endpoints     | `openssl s_client` (OpenSSL >= 3.5) three times per target: hybrid ML-KEM groups only, classical groups only, and the default list                                   | ML-KEM support; servers that _prefer_ classical; servers that answer an ML-KEM-only client by falling back to finite-field DHE (TLS 1.2); certificate chain                                                           |
 | Certificate files | `openssl x509` (parses ML-DSA certificates too)                                                                                                                      | quantum-vulnerable leaf vs CA keys, CA certificates valid past 2035, SHA-1/MD5 signatures, keys below 112 bits, expired or expiring within 30 days; one finding per certificate even when it appears in several files |
-| Source code       | Pattern rules for Python (`cryptography`, `hashlib`, PyCryptodome), Go (`crypto/*`, `crypto/mlkem`), Java (JCA) and JavaScript/TypeScript (Node `crypto`, WebCrypto) | key generation, sign/verify, key agreement, padding, MD5/SHA-1/DES/RC4, and PQC uses (ML-KEM, ML-DSA, `tls.X25519MLKEM768`)                                                                                           |
+| Source code       | Python: syntax-tree analysis (`ast`: imports, aliases, multi-line calls, module constants; `cryptography`, `hashlib`, PyCryptodome, liboqs). Pattern rules for Go (`crypto/*`, `crypto/mlkem`), Java (JCA) and JavaScript/TypeScript (Node `crypto`, WebCrypto) | key generation, sign/verify, key agreement, padding, MD5/SHA-1/DES/RC4, and PQC uses (ML-KEM, ML-DSA, `tls.X25519MLKEM768`)                                                                                           |
 | PKCS#11 tokens    | `pkcs11-tool --list-objects` (metadata only; private key material is never requested)                                                                                | key type and size, sensitive/extractable flags                                                                                                                                                                        |
 
 **Priorities:**
@@ -181,22 +181,26 @@ That is five projects, so treat it as a sanity check, not a benchmark of the fie
 
 ## Limitations
 
-- The source scanner matches call sites, not data flow. Key sizes and curves passed through
-  variables are reported as unknown, and generic methods (`key.sign()`, `key.exchange()`) are not
-  matched without type information. One measured mislabel: an EC key generated for ECDH is
-  reported as ECDSA, because it is the same API call.
-- TLS checks depend on the local OpenSSL build: OpenSSL < 3.5 cannot offer ML-KEM groups, so every
-  endpoint would look classical.
+- The source scanner finds call sites, not full data flow. Python is parsed (imports, aliases,
+  multi-line calls, module-level constants); Go, Java and JavaScript still use line patterns, marked
+  `pattern` confidence. Key sizes and curves passed in as parameters are reported as unknown, and generic
+  methods (`key.sign()`, `key.exchange()`) are not matched without type information. An EC key
+  generated for ECDH is still reported as ECDSA (same API call); the `ec.ECDH()` exchange itself is
+  reported as ECDH with an unknown curve.
+- TLS checks need OpenSSL >= 3.5 (to offer ML-KEM groups). qready checks this and refuses to probe
+  with an older OpenSSL or LibreSSL (exit 2) rather than misreport servers as classical.
 - Only the ML-KEM hybrids OpenSSL ships are probed (X25519MLKEM768, SecP256r1MLKEM768,
   SecP384r1MLKEM1024). Other draft or vendor groups are not tested.
 - The PKCS#11 reader trusts the token's reported attributes and reads only metadata. It does not
   check firmware PQC support; the finding tells you to check.
-- IR 8547 is an initial public draft; its dates may change. The catalogue cites each source.
+- Dates come from NIST IR 8547 (final, Oct 2026) and the Chrome P-256 CA announcement (Dec 3, 2026);
+  Chrome's date is a stated intent and may move. The catalogue and findings cite each source.
 
 ## Extending it
 
-- **New code patterns:** add `(regex, builder)` to `RULES` in `qready/codescan.py` and a planted
-  example to `tests/fixtures/code`. The fixture test asserts every expected `file:line`.
+- **New code patterns:** Python rules are keyed by fully qualified name in `RULES` in
+  `qready/pyscan.py`; other languages take `(regex, builder)` in `RULES` in `qready/codescan.py`. Add a
+  planted example to `tests/fixtures/code`. The fixture test asserts every expected `file:line`.
 - **New algorithms or groups:** extend `qready/algorithms.py` with a source comment.
 - **Policy:** findings are plain data (`qready.findings.Finding`), so a team can post-process the
   CBOM or the findings to apply its own deadlines.

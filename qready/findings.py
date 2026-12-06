@@ -16,7 +16,7 @@ Priorities follow the order NIST IR 8547 (final, Oct 2026) and the "harvest now,
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 
 from .algorithms import BROKEN, HYBRID, SAFE, VULNERABLE, Algo, classify_group
@@ -46,6 +46,7 @@ class Finding:
     asset: str
     message: str
     transition: str = ""
+    confidence: str = "confirmed"  # observed directly (TLS, certificates, HSM) unless a code scan says otherwise
 
 
 def _cert_findings(cert: Certificate, source: str, where: str, now: datetime) -> list[Finding]:
@@ -136,9 +137,10 @@ def file_findings(certs: list[tuple[str, Certificate]], now: datetime | None = N
 
 
 def code_findings(usages: list[Usage]) -> list[Finding]:
-    """Findings for source call sites."""
+    """Findings for source call sites, each carrying the call site's confidence."""
     out = []
     for u in usages:
+        before = len(out)
         a: Algo = u.algo
         where = f"{u.path}:{u.line}"
         if a.status == BROKEN and a.primitive == "hash" and u.note == "usedforsecurity=False":
@@ -162,6 +164,8 @@ def code_findings(usages: list[Usage]) -> list[Finding]:
             out.append(Finding("P2", "code", where, a.name, f"quantum-vulnerable {a.primitive} ({u.api})", a.transition))
         elif a.status in (SAFE, HYBRID):
             out.append(Finding("P3", "code", where, a.name, f"post-quantum {a.primitive} ({u.api})", a.transition))
+        for k in range(before, len(out)):
+            out[k] = replace(out[k], confidence=u.confidence)
     return out
 
 

@@ -30,6 +30,9 @@ def render(findings: list[Finding], scope: dict[str, int], now: datetime | None 
         + ", ".join(f"{v} {k}" for k, v in scope.items() if v)
         + ". Transition dates from NIST IR 8547 (final, Oct 2026); categories from FIPS 203/204/205.",
         "",
+        "Confidence: _confirmed_ = observed directly or resolved through an import; _pattern_ = name match without"
+        " import resolution; _inferred_ = algorithm deduced from context.",
+        "",
         "| Priority | Findings |",
         "|---|---|",
         *[f"| {TITLES[p]} | {counts.get(p, 0)} |" for p in TITLES],
@@ -42,11 +45,12 @@ def render(findings: list[Finding], scope: dict[str, int], now: datetime | None 
         lines += [
             f"## {title}",
             "",
-            "| Source | Location | Asset | Finding | NIST transition |",
-            "|---|---|---|---|---|",
+            "| Source | Location | Asset | Finding | Confidence | NIST transition |",
+            "|---|---|---|---|---|---|",
         ]
         lines += [
-            f"| {f.source} | `{_esc(f.location)}` | {_esc(f.asset)} | {_esc(f.message)} | {_esc(f.transition)} |" for f in items
+            f"| {f.source} | `{_esc(f.location)}` | {_esc(f.asset)} | {_esc(f.message)} | {f.confidence} | {_esc(f.transition)} |"
+            for f in items
         ]
         lines.append("")
     return "\n".join(lines)

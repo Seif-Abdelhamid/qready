@@ -79,3 +79,9 @@ def test_demo_flags_p256_ca_for_chrome_deadline():
     pem = (Path(__file__).parent / "fixtures" / "p256-ca.pem").read_text()
     r = analyze_certificates(pem, now=datetime(2026, 12, 6, tzinfo=UTC))
     assert any(f["priority"] == "P0" and "Chrome" in f["message"] for f in r["findings"])
+
+
+def test_declared_non_security_hash_is_not_called_broken():
+    r = analyze_code("from hashlib import sha1\nsha1(b'x', usedforsecurity=False)\nsha1(b'y')\n", "python")
+    assert [u["status"] for u in r["usages"]] == ["non-security", "classically-broken"]
+    assert "not urgent" in r["usages"][0]["plain"] and r["usages"][0]["confidence"] == "confirmed"

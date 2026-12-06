@@ -13,6 +13,7 @@ const STATUS = {
   "quantum-safe": { cls: "safe", label: "post-quantum" },
   hybrid: { cls: "hybrid", label: "hybrid PQ" },
   symmetric: { cls: "safe", label: "fine (symmetric)" },
+  "non-security": { cls: "amber", label: "non-security use" },
   unknown: { cls: "amber", label: "unknown" },
 };
 
@@ -96,10 +97,12 @@ async function loadEngine() {
   try {
     py = await loadPyodide();
     await py.loadPackage("cryptography");
-    const files = await (await fetch("py/manifest.json")).json();
+    const files = await (await fetch("py/manifest.json", { cache: "no-store" })).json();
     py.FS.mkdirTree("/qready_site/qready");
-    for (const f of files) {
-      py.FS.writeFile(`/qready_site/qready/${f}`, await (await fetch(`py/qready/${f}`)).text());
+    for (const [f, v] of Object.entries(files)) {
+      const r = await fetch(`py/qready/${f}?v=${encodeURIComponent(v)}`);
+      if (!r.ok) throw new Error(`py/qready/${f}: HTTP ${r.status}`);
+      py.FS.writeFile(`/qready_site/qready/${f}`, await r.text());
     }
     py.runPython("import sys; sys.path.insert(0, '/qready_site'); import qready.webdemo as wd");
     status.textContent = "Engine ready. Real qready, running locally.";
@@ -171,7 +174,7 @@ function render(res) {
             (
               u,
             ) => `<div class="result"><div class="head"><span class="alg">line ${esc(u.line)} · ${esc(u.algorithm)}</span>${badge(u.status)}</div>
-        <p>${esc(u.plain)}</p><div class="meta">${esc(u.api)}</div></div>`,
+        <p>${esc(u.plain)}</p><div class="meta">${esc(u.api)}<br>confidence: ${esc(u.confidence)}${u.note ? " · " + esc(u.note) : ""}</div></div>`,
           )
           .join("")
       : '<div class="result"><p>No cryptographic calls recognised. (qready matches known APIs; algorithms chosen through variables are not visible to it.)</p></div>';

@@ -122,7 +122,7 @@ class CbomBuilder:
         """Record a source call site as evidence on its algorithm."""
         comp = self.components[self.algorithm(u.algo)]
         occ = comp.setdefault("evidence", {}).setdefault("occurrences", [])
-        ctx = f"{u.language}: {u.api}" + (f" ({u.note})" if u.note else "")
+        ctx = f"{u.language}: {u.api} [confidence: {u.confidence}]" + (f" ({u.note})" if u.note else "")
         occ.append({"location": u.path, "line": u.line, "additionalContext": ctx})
 
     def token_key(self, k: TokenKey, token: str) -> None:

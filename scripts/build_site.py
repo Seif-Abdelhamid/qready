@@ -11,7 +11,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -28,6 +30,16 @@ SAMPLES = {
 }
 
 
+def _stamp_assets() -> None:
+    """Point index.html at assets/<file>?v=<content hash> so a cached page never pairs with a newer script."""
+    index = DOCS / "index.html"
+    html = index.read_text()
+    for asset in ("assets/app.js", "assets/style.css"):
+        digest = hashlib.sha256((DOCS / asset).read_bytes()).hexdigest()[:16]
+        html = re.sub(re.escape(asset) + r'(\?v=[0-9a-f]*)?"', f'{asset}?v={digest}"', html)
+    index.write_text(html)
+
+
 def build(data: dict[str, Path | None]) -> None:
     py = DOCS / "py" / "qready"
     if py.exists():
@@ -36,9 +48,13 @@ def build(data: dict[str, Path | None]) -> None:
     files = sorted(p.name for p in (ROOT / "qready").glob("*.py"))
     for name in files:
         shutil.copy2(ROOT / "qready" / name, py / name)
-    (DOCS / "py" / "manifest.json").write_text(json.dumps(files, indent=1) + "\n")
+    # {module: content hash}; the page fetches the manifest uncached and each module as name?v=hash, so a
+    # browser holding cached old modules after a deploy can never mix them with new ones
+    manifest = {name: hashlib.sha256((ROOT / "qready" / name).read_bytes()).hexdigest()[:16] for name in files}
+    (DOCS / "py" / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     # GitHub Pages runs Jekyll by default, which drops files starting with "_" (e.g. __init__.py)
     (DOCS / ".nojekyll").write_text("")
+    _stamp_assets()
     (DOCS / "samples").mkdir(exist_ok=True)
     for dst, src in SAMPLES.items():
         shutil.copy2(ROOT / src, DOCS / "samples" / dst)

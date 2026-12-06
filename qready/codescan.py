@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .algorithms import Algo, classify_group, classify_public_key, classify_symmetric
+from .pyscan import scan_python
 
 SKIP_DIRS = {".git", "node_modules", "vendor", ".venv", "venv", "dist", "build", "__pycache__", ".tox", "target"}
 MAX_BYTES = 2_000_000
@@ -30,7 +31,8 @@ class Usage:
     language: str
     api: str  # the matched source text
     algo: Algo
-    note: str = ""  # context found on the same line, e.g. "usedforsecurity=False"
+    note: str = ""  # context, e.g. "usedforsecurity=False"
+    confidence: str = "pattern"  # confirmed | pattern | inferred (see qready.pyscan)
 
 
 Builder = Callable[[re.Match], Algo]
@@ -231,7 +233,11 @@ def iter_files(root: Path) -> Iterator[tuple[Path, str]]:
 
 
 def scan_text(text: str, language: str, path: str = "<memory>") -> list[Usage]:
-    """Every crypto call site in one file's text."""
+    """Every crypto call site in one file's text (Python via its syntax tree, other languages via patterns)."""
+    if language == "python":
+        tree_hits = scan_python(text, path)
+        if tree_hits is not None:
+            return [Usage(path, line, language, api, algo, note, conf) for line, api, algo, conf, note in tree_hits]
     found = []
     marker = COMMENT[language]
     for lineno, line in enumerate(text.splitlines(), 1):

@@ -244,3 +244,22 @@ def test_cli_refuses_tls_scan_with_unusable_openssl(monkeypatch, capsys):
     monkeypatch.setattr(cli, "probe", lambda t, openssl: pytest.fail("must not probe"))
     assert cli.main(["scan", "--tls", "lab:443"]) == 2
     assert "OpenSSL >= 3.5" in capsys.readouterr().err
+
+
+def test_confidence_flows_from_code_to_findings_report_and_cbom():
+    from qready.codescan import scan_text
+
+    us = scan_text(
+        "from cryptography.hazmat.primitives.asymmetric import padding\npadding.PSS(mgf=None, salt_length=0)\n"
+        "rsa.generate_private_key(key_size=2048)\n",
+        "python",
+    )
+    fs = code_findings(us)
+    assert [f.confidence for f in fs] == ["inferred", "pattern"]
+    assert "| inferred |" in render(fs, {"source call sites": 2})
+    b = CbomBuilder()
+    for u in us:
+        b.usage(u)
+    ctx = [o["additionalContext"] for c in b.document()["components"] for o in c.get("evidence", {}).get("occurrences", [])]
+    assert any("[confidence: inferred]" in c for c in ctx)
+    assert {f.confidence for f in endpoint_findings(endpoint(None, "X25519"))} == {"confirmed"}

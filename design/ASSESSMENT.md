@@ -90,8 +90,8 @@ build.
 
 | #   | Item                                                                                                                        | Pri   | Acceptance criteria                                                                                                                                       |
 | --- | --------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| B1  | Python AST scanner (stdlib `ast`): aliases, multi-line calls, constant key sizes, strings ignored                           | now   | Same or better precision on bench; recovers key sizes lost to multi-line calls in paramiko/jwcrypto; 0 matches inside strings/docstrings in a new fixture |
-| B2  | `confidence` on usages, findings and CBOM (`confirmed` / `inferred`, with reason)                                           | now   | Every finding carries it; regex-only algorithm guesses (e.g. `padding.PSS` → RSA) are `inferred`                                                          |
+| B1  | Python AST scanner (stdlib `ast`): aliases, multi-line calls, constant key sizes, strings ignored                           | **done** | Same or better precision on bench; recovers key sizes lost to multi-line calls in paramiko/jwcrypto; 0 matches inside strings/docstrings in a new fixture |
+| B2  | `confidence` on usages, findings and CBOM (`confirmed` / `inferred`, with reason)                                           | **done** | Every finding carries it; regex-only algorithm guesses (e.g. `padding.PSS` → RSA) are `inferred`                                                          |
 | B3  | Larger benchmark: ≥15 pinned projects, Java and JS included, separate dev and held-out sets, labels committed as JSON       | now   | `bench/labels/*.json` plus a script that computes precision and recall from them mechanically (no hand math)                                              |
 | B4  | Chain awareness: AKI/SKI linking; flag leaf certs whose issuer is a P-256 CA when the CA is only identified by AKI          | next  | Lab fixture with a P-256 intermediate; finding on the leaf                                                                                                |
 | B5  | Dependency manifests (requirements, pyproject, package-lock, go.mod, Maven/Gradle) → crypto libraries + PQ-capable versions | next  | Fixture manifests; CBOM `components` of type library with `dependencies`                                                                                  |
@@ -130,3 +130,14 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   review. Only the minimal snippet around a finding is sent: never secrets, keys, PINs or whole repositories.
   The API key lives in GitHub Actions secrets and is never committed.
 - **Public claims** stay with what primary sources say (no "RSA is broken").
+
+## 9. Progress log
+
+- **2026-12-06, B1 done.** `qready/pyscan.py`: Python call sites from the syntax tree. Compared with regex v3
+  on paramiko, PyJWT and jwcrypto: 0 call sites lost, 11 real ones gained, 2 key sizes recovered, 3 ECDH
+  exchanges no longer guessed as P-256 (`bench/RESULTS.md`, rules v4).
+- **2026-12-06, B2 done.** Every usage and finding carries `confirmed` / `pattern` / `inferred`. It shows in
+  the Markdown report column, the CBOM occurrence context and the web demo.
+- **2026-12-06, site reliability.** Demo modules and assets are fetched by content hash
+  (`py/manifest.json` = `{module: sha256[:16]}`, `assets/*?v=`), so a browser with cached files from an
+  earlier deploy cannot mix old and new code. Found when the local preview loaded a stale `codescan.py`.

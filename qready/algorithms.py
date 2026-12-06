@@ -120,6 +120,16 @@ def classify_public_key(algorithm: str, size: int | None = None, curve: str = ""
     return Algo(algorithm, "unknown", "unknown", UNKNOWN, None, 0, "not in catalogue")
 
 
+def ecdh_unknown() -> Algo:
+    """EC Diffie-Hellman whose curve cannot be read from the call site."""
+    return _vuln("ECDH", "ECDH", "key-agree", None)
+
+
+def dh_unknown() -> Algo:
+    """Finite-field Diffie-Hellman whose group size cannot be read from the call site."""
+    return _vuln("DH", "DH", "key-agree", None)
+
+
 def classify_signature(sig_alg: str) -> Algo:
     """Classify a certificate signature algorithm ("sha256WithRSAEncryption", "ML-DSA-65", ...)."""
     s = sig_alg.strip().lower()

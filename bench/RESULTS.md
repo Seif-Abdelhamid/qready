@@ -62,3 +62,21 @@ tuning set 29 call sites (paramiko 20, PyJWT 4, mkcert 5), former held-out set 2
 golang-jwt 8). All five projects scan in 1.2 s with 35 MB peak memory (macOS, Python 3.14). The
 precision/recall figures above rest on the manual labels; committing machine-readable labels so they can
 be recomputed is backlog item B3 in `design/ASSESSMENT.md`.
+
+## Rules v4: Python syntax-tree scanner (2026-12-06)
+
+`qready/pyscan.py` replaces the Python regex rules with `ast` analysis (import and alias resolution,
+multi-line calls, module constants, no matches inside strings). Regex v3 compared with v4 on the Python
+projects, every changed line reviewed by hand:
+
+| Project  | v3 regex | v4 syntax tree | Lost | New (all real call sites) | Corrected |
+| -------- | -------- | -------------- | ---- | ------------------------- | --------- |
+| paramiko | 20 | 29 | 0 | 9: `sha1(...)`/`md5(...)` imported as `from hashlib import sha1, md5` (8), `ec.derive_private_key` (1) | `ec.ECDH()` no longer guessed as P-256 (2); RSA-2048 key size read from a multi-line call (1) |
+| PyJWT    | 4  | 6  | 0 | 2: `ECDSA(...)` imported directly from `...asymmetric.ec` | — |
+| jwcrypto | 17 | 17 | 0 | 0 | `ec.ECDH()` no longer guessed as P-256 (1); RSA-1024 from a positional argument (1) |
+
+All five projects have now been looked at while developing rules, so **none of them is held out any more**.
+A fresh held-out set with committed labels is backlog item B3; until then these numbers describe the
+development set only. Each Python usage now carries a confidence (`confirmed` / `pattern` / `inferred`).
+In this run: paramiko 26 confirmed + 3 inferred, PyJWT 2 + 4, jwcrypto 9 + 9 (the inferred ones are RSA
+deduced from padding objects).

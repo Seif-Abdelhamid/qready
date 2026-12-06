@@ -1,5 +1,6 @@
 """The website's browser demo must run exactly the tested package (scripts/build_site.py copies it)."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -8,7 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_site_copy_matches_package():
     pkg = sorted(p.name for p in (ROOT / "qready").glob("*.py"))
-    assert json.loads((ROOT / "docs/py/manifest.json").read_text()) == pkg
+    manifest = json.loads((ROOT / "docs/py/manifest.json").read_text())
+    assert sorted(manifest) == pkg
+    for name, digest in manifest.items():
+        # each module URL carries its content hash, so a browser never mixes cached old and new modules
+        assert digest == hashlib.sha256((ROOT / "qready" / name).read_bytes()).hexdigest()[:16]
     for name in pkg:
         assert (ROOT / "docs/py/qready" / name).read_text() == (ROOT / "qready" / name).read_text(), (
             f"docs/py/qready/{name} is stale: run python scripts/build_site.py"
@@ -30,3 +35,10 @@ def test_site_data_present_and_consistent():
 def test_nojekyll_so_pages_serves_init_py():
     # without it GitHub Pages (Jekyll) 404s py/qready/__init__.py and the browser demo cannot import
     assert (ROOT / "docs" / ".nojekyll").exists()
+
+
+def test_index_references_current_asset_versions():
+    html = (ROOT / "docs/index.html").read_text()
+    for asset in ("assets/app.js", "assets/style.css"):
+        digest = hashlib.sha256((ROOT / "docs" / asset).read_bytes()).hexdigest()[:16]
+        assert f"{asset}?v={digest}" in html, f"{asset} version is stale: run python scripts/build_site.py"

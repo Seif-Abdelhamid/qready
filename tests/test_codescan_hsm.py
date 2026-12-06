@@ -110,7 +110,7 @@ def test_single_file_and_misc_patterns(tmp_path):
         "SHA-1",
         "MD5",
         "DH-2048",
-        "P-256",
+        "ECDH",
         "ECDSA",
     ]
     go = scan_text(
@@ -186,3 +186,62 @@ def test_list_token_keeps_pin_off_the_command_line(monkeypatch):
     list_token("/lib/softhsm2.so", "t")
     assert "s3cret-pin" not in " ".join(seen["cmd"])
     assert seen["cmd"][seen["cmd"].index("--pin") + 1] == "env:QREADY_PKCS11_PIN"
+
+
+PY_ALIASES = """
+\"\"\"Docstring mentioning hashlib.md5(x) and rsa.generate_private_key() is not code.\"\"\"
+from hashlib import md5 as legacy_hash
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa as r
+import oqs
+
+KEY_BITS = 4096
+NOTE = "hashlib.sha1(b'x') inside a string"
+
+
+def make():
+    k = r.generate_private_key(
+        public_exponent=65537,
+        key_size=KEY_BITS,
+    )
+    d = ec.generate_private_key(
+        ec.SECP521R1()
+    )
+    legacy_hash(b"x")
+    k.sign(b"m", padding.PSS(mgf=None, salt_length=0), hashes.SHA256())
+    algo = hashes.SHA1
+    kem = oqs.KeyEncapsulation("ML-KEM-768")
+    return k, d, algo, kem
+"""
+
+
+def test_python_syntax_tree_scan():
+    us = scan_text(PY_ALIASES, "python")
+    got = [(u.line, u.algo.name, u.confidence) for u in us]
+    assert got == [
+        (13, "RSA-4096", "confirmed"),  # alias + multi-line call + module constant
+        (17, "ECDSA-P-521", "confirmed"),  # curve on the next line
+        (20, "MD5", "confirmed"),  # from-import alias
+        (21, "RSA", "inferred"),  # deduced from the padding object
+        (22, "SHA-1", "confirmed"),  # uncalled hash class reference
+        (23, "ML-KEM-768", "confirmed"),  # liboqs
+    ]
+    assert us[3].note == "algorithm inferred from an RSA padding object"
+
+
+def test_python_wrapper_with_same_name_is_not_crypto():
+    assert scan_text("from mylib import rsa\nrsa.generate_private_key()\n", "python") == []
+
+
+def test_python_unparseable_file_falls_back_to_patterns():
+    us = scan_text("print 'py2'\nk = rsa.generate_private_key(key_size=1024)\n", "python")
+    assert [(u.algo.name, u.confidence) for u in us] == [("RSA-1024", "pattern")]
+
+
+def test_python_dh_group_size_and_unknown():
+    us = scan_text(
+        "from cryptography.hazmat.primitives.asymmetric import dh\n"
+        "dh.generate_parameters(generator=2, key_size=1024)\ndh.generate_parameters(2, n)\n",
+        "python",
+    )
+    assert [u.algo.name for u in us] == ["DH-1024", "DH"]

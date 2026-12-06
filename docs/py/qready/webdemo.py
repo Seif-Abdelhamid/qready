@@ -34,7 +34,17 @@ PLAIN = {
     BROKEN: "Already weak today, even without a quantum computer. Replace it now.",
     SAFE: "Post-quantum: built to resist quantum attacks.",
     HYBRID: "Hybrid post-quantum: safe if either the classical or the post-quantum part holds.",
+    "non-security": "Declared not used for security (usedforsecurity=False), e.g. a checksum or ID. NIST still"
+    " deprecates SHA-1 for all uses, so plan to replace it, but it is not urgent.",
 }
+
+
+def _usage_status(u) -> str:
+    """Status for a call site: a hash the code declares non-security is tracked, not "broken today"."""
+    if u.note == "usedforsecurity=False" and u.algo.primitive == "hash":
+        return "non-security"
+    return effective_status(u.algo)
+
 
 LANGS = {"python", "go", "java", "js"}
 
@@ -186,8 +196,10 @@ def analyze_code(source: str, language: str) -> dict:
                 "line": u.line,
                 "api": u.api,
                 "algorithm": u.algo.name,
-                "status": effective_status(u.algo),
-                "plain": PLAIN.get(effective_status(u.algo), ""),
+                "status": _usage_status(u),
+                "plain": PLAIN.get(_usage_status(u), ""),
+                "confidence": u.confidence,
+                "note": u.note,
             }
             for u in usages
         ],
