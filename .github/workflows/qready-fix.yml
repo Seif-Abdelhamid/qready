@@ -2,10 +2,16 @@
 # qready GitHub App. Started by hand only (Actions tab -> "qready fix" -> Run workflow), so only people with
 # write access to the repo can run it. Nothing is merged automatically; the PR is for human review.
 #
+# No Claude API key is stored anywhere: the job asks GitHub for a short-lived OIDC token (audience
+# https://api.anthropic.com) and qready trades it at Anthropic for a Claude token that lasts minutes
+# (Workload Identity Federation). Anthropic accepts it only if its federation rule matches this repo, the main
+# branch and this workflow.
+#
 # One-time setup (repo Settings -> Secrets and variables -> Actions):
-#   variable QREADY_APP_ID            the GitHub App's ID
-#   secret   QREADY_APP_PRIVATE_KEY   the App's private key (.pem contents)
-#   secret   ANTHROPIC_API_KEY        Claude API key used by `qready suggest`
+#   variables ANTHROPIC_FEDERATION_RULE_ID (fdrl_...), ANTHROPIC_ORGANIZATION_ID (UUID),
+#             ANTHROPIC_SERVICE_ACCOUNT_ID (svac_...), ANTHROPIC_WORKSPACE_ID (wrkspc_..., optional)
+#             QREADY_APP_ID (the GitHub App's ID)
+#   secret    QREADY_APP_PRIVATE_KEY (the App's private key, .pem contents)
 # The App needs Contents: read & write and Pull requests: read & write on this repository.
 name: qready fix
 
@@ -21,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # only to request the OIDC token that is exchanged for a short-lived Claude token
 
 concurrency:
   group: qready-fix-${{ github.ref }}
@@ -55,8 +62,17 @@ jobs:
       - name: Ask Claude and validate with qready
         id: suggest
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/gha-oidc.jwt
         run: |
+          # fresh GitHub OIDC token (valid ~5 minutes, single use), never printed
+          curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['value'])" > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          [ -n "$ANTHROPIC_WORKSPACE_ID" ] || unset ANTHROPIC_WORKSPACE_ID
           set +e
           qready suggest --code "$CODE_DIR" --location "$LOCATION" --out "$RUNNER_TEMP/fix.patch" --json "$RUNNER_TEMP/suggest.json"
           rc=$?

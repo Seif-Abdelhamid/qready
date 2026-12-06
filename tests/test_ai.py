@@ -120,3 +120,83 @@ def test_anthropic_provider_request_shape(monkeypatch):
     assert out == GOOD and seen["url"] == "https://api.anthropic.com/v1/messages"
     assert seen["body"]["model"] == "claude-opus-5-5" and seen["body"]["system"] == "sys"
     assert seen["headers"]["X-api-key"] == "test-key"
+
+
+def _fake_post(monkeypatch, replies):
+    """Record every POST and answer from ``replies`` (url -> JSON body)."""
+    sent = []
+
+    class Resp:
+        def __init__(self, body):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps(self.body).encode()
+
+    def fake_urlopen(req, timeout):
+        sent.append((req.full_url, dict(req.header_items()), json.loads(req.data)))
+        return Resp(replies[req.full_url])
+
+    monkeypatch.setattr("qready.ai.urllib.request.urlopen", fake_urlopen)
+    return sent
+
+
+FED_ENV = {
+    "ANTHROPIC_FEDERATION_RULE_ID": "fdrl_test",
+    "ANTHROPIC_ORGANIZATION_ID": "00000000-0000-0000-0000-000000000000",
+    "ANTHROPIC_SERVICE_ACCOUNT_ID": "svac_test",
+}
+
+
+def test_federation_exchanges_the_oidc_token_and_uses_a_bearer_token(tmp_path, monkeypatch):
+    from qready.ai import JWT_BEARER, provider_from_env
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_WORKSPACE_ID", raising=False)
+    for k, v in FED_ENV.items():
+        monkeypatch.setenv(k, v)
+    (tmp_path / "jwt").write_text("header.payload.sig\n")
+    monkeypatch.setenv("ANTHROPIC_IDENTITY_TOKEN_FILE", str(tmp_path / "jwt"))
+    sent = _fake_post(
+        monkeypatch,
+        {
+            "https://api.anthropic.com/v1/oauth/token": {"access_token": "sk-ant-oat01-short", "token_type": "Bearer"},
+            "https://api.anthropic.com/v1/messages": {"content": [{"type": "text", "text": GOOD}]},
+        },
+    )
+    provider = provider_from_env()
+    url, _, body = sent[0]
+    assert url.endswith("/v1/oauth/token") and body["grant_type"] == JWT_BEARER
+    assert body["assertion"] == "header.payload.sig" and body["federation_rule_id"] == "fdrl_test"
+    assert body["service_account_id"] == "svac_test" and "workspace_id" not in body
+    assert provider.complete("sys", "prompt") == GOOD
+    _, headers, _ = sent[1]
+    assert headers["Authorization"] == "Bearer sk-ant-oat01-short" and "X-api-key" not in headers
+
+
+def test_api_key_wins_over_federation_and_nothing_means_prompt_only(monkeypatch):
+    from qready.ai import provider_from_env
+
+    for k, v in FED_ENV.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("ANTHROPIC_IDENTITY_TOKEN", "header.payload.sig")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    p = provider_from_env()
+    assert p.api_key == "test-key" and not p.access_token  # no exchange was attempted (no fake urlopen installed)
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    monkeypatch.delenv("ANTHROPIC_IDENTITY_TOKEN")
+    assert provider_from_env() is None
+
+
+def test_exchange_without_access_token_is_an_error(monkeypatch):
+    from qready.ai import exchange_identity_token
+
+    _fake_post(monkeypatch, {"https://api.anthropic.com/v1/oauth/token": {"error": "x"}})
+    with pytest.raises(ValueError, match="access_token"):
+        exchange_identity_token("h.p.s", "fdrl_x", "org")

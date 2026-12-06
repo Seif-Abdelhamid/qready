@@ -11,8 +11,10 @@ The model proposes; deterministic checks decide. For one finding (``path:line``)
    rejected with the reason.
 4. **Nothing is written to the user's files.** The caller gets the validated patch to review and apply.
 
-The provider is pluggable (``complete(system, prompt) -> str``). The default is Anthropic's Messages API, used
-only when ``ANTHROPIC_API_KEY`` is set. Without a key, qready prints the redacted prompt (usable with any model).
+The provider is pluggable (``complete(system, prompt) -> str``). The default is Anthropic's Messages API. It
+authenticates with ``ANTHROPIC_API_KEY`` or, with no stored key at all, through Workload Identity Federation: an
+OIDC token from the CI platform (for example GitHub Actions) is exchanged at ``/v1/oauth/token`` for a short-lived
+access token (see :func:`provider_from_env`). With neither, qready prints the redacted prompt (usable with any model).
 """
 
 from __future__ import annotations
@@ -32,6 +34,9 @@ from .findings import code_findings
 
 DEFAULT_MODEL = "claude-opus-5-5"
 API_URL = "https://api.anthropic.com/v1/messages"
+TOKEN_URL = "https://api.anthropic.com/v1/oauth/token"  # noqa: S105  # nosec B105 - an endpoint URL, not a secret
+API_VERSION = "2026-10-21"
+JWT_BEARER = "urn:ietf:params:oauth:grant-type:jwt-bearer"
 WINDOW = 12
 
 SYSTEM = """You are a careful application-security engineer helping migrate cryptography.
@@ -75,14 +80,29 @@ class Provider(Protocol):
         ...
 
 
+def _post_json(url: str, body: dict, headers: dict, timeout: int) -> dict:
+    if not url.startswith("https://api.anthropic.com/"):
+        raise ValueError(f"refusing non-Anthropic URL {url}")
+    req = urllib.request.Request(  # noqa: S310 - https://api.anthropic.com/ only, checked above
+        url, data=json.dumps(body).encode(), headers={**headers, "content-type": "application/json"}, method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310  # nosec B310 - fixed https host, checked above
+        return json.loads(r.read())
+
+
 @dataclass
 class AnthropicProvider:
-    """Anthropic Messages API (standard library HTTP, fixed host)."""
+    """Anthropic Messages API (standard library HTTP, fixed host).
 
-    api_key: str
+    Exactly one of ``api_key`` (sent as ``x-api-key``) or ``access_token`` (a short-lived federated token, sent as
+    ``Authorization: Bearer``) is used.
+    """
+
+    api_key: str = ""
     model: str = DEFAULT_MODEL
     max_tokens: int = 2000
     timeout: int = 120
+    access_token: str = ""
 
     def complete(self, system: str, prompt: str) -> str:
         """POST one message and return the text of the reply."""
@@ -92,15 +112,29 @@ class AnthropicProvider:
             "system": system,
             "messages": [{"role": "user", "content": prompt}],
         }
-        req = urllib.request.Request(
-            API_URL,
-            data=json.dumps(body).encode(),
-            headers={"x-api-key": self.api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310  # nosec B310 - fixed https URL
-            data = json.loads(r.read())
+        auth = {"authorization": f"Bearer {self.access_token}"} if self.access_token else {"x-api-key": self.api_key}
+        data = _post_json(API_URL, body, {**auth, "anthropic-version": API_VERSION}, self.timeout)
         return "".join(part.get("text", "") for part in data.get("content", []) if part.get("type") == "text")
+
+
+def exchange_identity_token(
+    jwt: str, federation_rule_id: str, organization_id: str, service_account_id: str = "", workspace_id: str = ""
+) -> str:
+    """Workload Identity Federation: trade a CI platform's OIDC JWT for a short-lived Anthropic access token."""
+    body = {
+        "grant_type": JWT_BEARER,
+        "assertion": jwt,
+        "federation_rule_id": federation_rule_id,
+        "organization_id": organization_id,
+    }
+    if service_account_id:
+        body["service_account_id"] = service_account_id
+    if workspace_id:
+        body["workspace_id"] = workspace_id
+    token = _post_json(TOKEN_URL, body, {}, 30).get("access_token", "")
+    if not token:
+        raise ValueError("token exchange returned no access_token")
+    return token
 
 
 def _finding_at(root: Path, location: str) -> tuple[str, list]:
@@ -221,6 +255,26 @@ def suggest(root: str | Path, location: str, provider: Provider | None) -> Sugge
 
 
 def provider_from_env() -> Provider | None:
-    """Anthropic if ANTHROPIC_API_KEY is set (model from QREADY_AI_MODEL), else None."""
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    return AnthropicProvider(key, os.environ.get("QREADY_AI_MODEL", DEFAULT_MODEL)) if key else None
+    """Pick credentials from the environment, in the same order as Anthropic's SDKs.
+
+    1. ``ANTHROPIC_API_KEY``.
+    2. Workload Identity Federation: ``ANTHROPIC_FEDERATION_RULE_ID`` + ``ANTHROPIC_ORGANIZATION_ID`` + the OIDC JWT
+       in ``ANTHROPIC_IDENTITY_TOKEN_FILE`` (or ``ANTHROPIC_IDENTITY_TOKEN``); optional ``ANTHROPIC_SERVICE_ACCOUNT_ID``
+       and ``ANTHROPIC_WORKSPACE_ID``. The JWT is exchanged once, here, for a short-lived token.
+    3. Nothing: ``None`` (qready prints the prompt instead).
+
+    The model comes from ``QREADY_AI_MODEL`` (default ``claude-opus-5-5``).
+    """
+    env = os.environ
+    model = env.get("QREADY_AI_MODEL") or DEFAULT_MODEL
+    if env.get("ANTHROPIC_API_KEY"):
+        return AnthropicProvider(api_key=env["ANTHROPIC_API_KEY"], model=model)
+    rule, org = env.get("ANTHROPIC_FEDERATION_RULE_ID"), env.get("ANTHROPIC_ORGANIZATION_ID")
+    token_file = env.get("ANTHROPIC_IDENTITY_TOKEN_FILE")
+    jwt = Path(token_file).read_text().strip() if token_file else env.get("ANTHROPIC_IDENTITY_TOKEN", "").strip()
+    if rule and org and jwt:
+        access = exchange_identity_token(
+            jwt, rule, org, env.get("ANTHROPIC_SERVICE_ACCOUNT_ID", ""), env.get("ANTHROPIC_WORKSPACE_ID", "")
+        )
+        return AnthropicProvider(access_token=access, model=model)
+    return None

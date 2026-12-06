@@ -119,8 +119,15 @@ small interface, so any model can be plugged in.
 **As a pull request.** The workflow `.github/workflows/qready-fix.yml` runs the same check in GitHub Actions and,
 when the patch is validated, opens a pull request as a GitHub App (Actions tab, *qready fix*, *Run workflow*, give
 `PATH:LINE`). It only starts by hand, never merges, and the PR says that qready checked the finding, not the
-project's tests. Setup: create a GitHub App with *Contents* and *Pull requests* read & write, install it on the
-repository, then add the variable `QREADY_APP_ID` and the secrets `QREADY_APP_PRIVATE_KEY` and `ANTHROPIC_API_KEY`.
+project's tests. No Claude API key is stored: the job exchanges GitHub's short-lived OIDC token for a Claude token
+that lasts minutes ([Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions)).
+Setup: in the Claude Console, *Workload identity*, *Connect workload*, *GitHub Actions*, with a rule matching
+`repo:OWNER/REPO:ref:refs/heads/main` and the claim `workflow` = `qready fix`; then add the repository variables
+`ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` (and
+`ANTHROPIC_WORKSPACE_ID` if the rule covers several workspaces). For the pull request, create a GitHub App with
+*Contents* and *Pull requests* read & write, install it on the repository, and add the variable `QREADY_APP_ID` and
+the secret `QREADY_APP_PRIVATE_KEY`. Locally, `qready suggest` uses `ANTHROPIC_API_KEY` or the same federation
+variables.
 
 ## Guard pull requests: fail only on new problems
 

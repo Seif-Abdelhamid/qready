@@ -183,3 +183,9 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   with a short-lived installation token from `actions/create-github-app-token@v3.4.0`. The owner created the App
   (ID 6088235); the private key and the Claude API key are repo secrets the owner adds. The apply step was tested
   offline with a fake provider; the end-to-end run needs the secrets and is not verified yet.
+- **2026-12-06, B10d: no stored Claude key.** `qready suggest` also authenticates through Workload Identity
+  Federation (`ANTHROPIC_FEDERATION_RULE_ID` + `ANTHROPIC_ORGANIZATION_ID` + OIDC JWT, exchanged at
+  `/v1/oauth/token` per the Claude docs, then `Authorization: Bearer`); `ANTHROPIC_API_KEY` still wins when set,
+  as in the SDKs. The fix workflow requests GitHub's OIDC token (`id-token: write`, audience
+  `https://api.anthropic.com`) instead of reading an API key secret. Unit-tested with a fake transport; the live
+  exchange needs the owner's Console setup.
