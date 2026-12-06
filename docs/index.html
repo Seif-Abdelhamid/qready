@@ -11,7 +11,7 @@
     <meta property="og:title" content="qready: is your cryptography ready for what comes next?" />
     <meta
       property="og:description"
-      content="On Dec 2, 2026 the NSA and eight tech companies urged everyone to move to post-quantum cryptography. qready finds what has to change. Try it in your browser."
+      content="On Dec 2, 2026 the NSA, CISA and nine tech companies urged a faster move to post-quantum cryptography, and Chrome will distrust P-256 CAs on March 15, 2027. qready finds what has to change. Try it in your browser."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,9 +86,10 @@
         <div class="wrap">
           <div>
             <p class="lede">
-              On <strong>December 2, 2026</strong> the NSA and eight of the largest tech companies told organizations to
-              move off RSA and elliptic-curve cryptography <strong>as soon as possible</strong>. qready finds every
-              place that has to change in TLS, certificates, source code and HSMs, then ranks what to fix first.
+              On <strong>December 2, 2026</strong> the NSA, CISA and nine of the largest tech companies urged everyone to
+              move to NIST's post-quantum standards <strong>as soon as possible</strong>, and Chrome will stop trusting
+              P-256 certificate authorities on <strong>March 15, 2027</strong>. qready finds every place that has to
+              change in TLS, certificates, source code and HSMs, then ranks what to fix first.
             </p>
             <div class="buttons">
               <a class="btn primary" href="#demo">Try it live</a>
@@ -102,11 +103,14 @@
     <div class="strip">
       <div class="wrap">
         <div class="clock">
-          <div class="when">NIST IR 8547 · 112-bit RSA / ECC deprecated after 2030</div>
+          <div class="when">Chrome distrusts ECDSA P-256 CA keys · March 15, 2027</div>
+          <div class="num" id="c2027">—</div>
+          <p>Sites whose certificates chain to a P-256 CA will show a full-page warning. qready flags them as P0.</p>
+        </div>
+        <div class="clock">
+          <div class="when">NIST IR 8547 · all RSA / ECC deprecated after 2030</div>
           <div class="num" id="c2030">—</div>
-          <p>
-            RSA-2048 is that 112-bit case, and it is still the key in 75% of the new public certificates we sampled.
-          </p>
+          <p>Every key size, not just 112-bit. RSA-2048 is still the key in 75% of the new public certificates we sampled.</p>
         </div>
         <div class="clock">
           <div class="when">All quantum-vulnerable public-key crypto disallowed after 2035</div>
@@ -121,9 +125,11 @@
         <div class="eyebrow">Why now</div>
         <h2>The warning went out<br /><span class="o">December 2, 2026</span></h2>
         <p class="sub">
-          Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed a US government advisory to
-          move to NIST's post-quantum standards and accelerate the migration. The government said there is no immediate,
-          widespread threat, but asked for faster upgrades.
+          The NSA, CISA and the Office of the National Cyber Director said AI companies had disclosed discoveries that
+          affect some cryptography in use, that this is not an immediate and widespread threat, and that upgrades must
+          move faster. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle backed the call to
+          move to NIST's post-quantum standards as soon as possible. A day later Chrome set a date to distrust P-256
+          certificate authorities, and Cloudflare moved its own fully post-quantum target from 2029 to 2027.
         </p>
         <p class="quote">"Assume anything that uses RSA or Elliptic Curve cryptography."</p>
         <p class="cite">
@@ -151,7 +157,7 @@
             </div>
             <span class="num">02</span>
             <h3>Certificates</h3>
-            <p>RSA, ECDSA or ML-DSA; CAs valid past 2035; SHA-1; expiring soon.</p>
+            <p>RSA, ECDSA or ML-DSA; P-256 CAs Chrome will distrust; CAs valid past 2035; SHA-1; expiring soon.</p>
             <span class="arrow">↘</span>
           </div>
           <div class="feat">
@@ -354,8 +360,7 @@
             --fail-on P1   <span class="cm"># CI gate</span></pre>
           <div>
             <p class="sub" style="font-size: 15.5px">
-              A migration plan in four priorities: <span class="prio P0">P0</span> broken today (MD5/SHA-1, RSA-1024,
-              expiring certificates), <span class="prio P1">P1</span> quantum-vulnerable key exchange,
+              A migration plan in four priorities: <span class="prio P0">P0</span> broken today or soon (MD5/SHA-1, RSA-1024, expiring certificates, P-256 CAs Chrome will distrust), <span class="prio P1">P1</span> quantum-vulnerable key exchange,
               <span class="prio P2">P2</span> signatures, CAs and HSM keys, <span class="prio P3">P3</span> already
               post-quantum. Plus a CBOM your other tools can read.
             </p>
@@ -380,20 +385,21 @@
         </p>
         <ul>
           <li>
-            NIST IR 8547 (ipd),
-            <a href="https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf"
-              >Transition to Post-Quantum Cryptography Standards</a
-            >, Tables 2–4 · FIPS <a href="https://csrc.nist.gov/pubs/fips/203/final">203</a> /
+            NIST IR 8547 (final, Oct 2026),
+            <a href="https://doi.org/10.6028/NIST.IR.8547">Transition to Post-Quantum Cryptography Standards</a>,
+            Tables 2–8 · FIPS <a href="https://csrc.nist.gov/pubs/fips/203/final">203</a> /
             <a href="https://csrc.nist.gov/pubs/fips/204/final">204</a>
           </li>
           <li>
-            <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html">CNBC</a>
-            and
-            <a
-              href="https://thequantuminsider.com/2026/12/03/leading-tech-companies-back-faster-shift-to-post-quantum-cryptography/"
-              >The Quantum Insider</a
+            <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+              >ONCD, NSA and CISA joint statement</a
             >
-            on the Dec 2 joint statement
+            and the
+            <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">industry statement</a>
+            (Dec 2, 2026) ·
+            <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome Security</a>
+            on P-256 CA keys (Dec 3) ·
+            <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare, fully post-quantum in 2027</a> (Dec 3)
           </li>
           <li>
             <a href="https://tranco-list.eu/list/Y82ZG">Tranco list Y82ZG</a> ·

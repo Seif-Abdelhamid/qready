@@ -209,3 +209,25 @@ def test_cli_probe_and_token_paths(monkeypatch, tmp_path):
         ]
     )
     assert rc == 1 and "3 HSM keys" in out.read_text() and "1 TLS endpoints" in out.read_text()
+
+
+def test_p256_ca_key_hits_chrome_distrust_date():
+    # Chrome intends to stop trusting ECDSA P-256 CA keys on 2027-03-15 (Chrome Security, 2026-12-03)
+    ca = cert("p256ca")
+    before = file_findings([("ca.pem", ca)], now=datetime(2026, 12, 6, tzinfo=UTC))
+    p0 = [f for f in before if f.priority == "P0" and "Chrome" in f.message]
+    assert len(p0) == 1 and "99 days" in p0[0].message and "2027-03-15" in p0[0].message
+    after = file_findings([("ca.pem", ca)], now=datetime(2027, 4, 1, tzinfo=UTC))
+    assert any(f.priority == "P0" and "distrusts" in f.message for f in after)
+
+
+def test_p256_leaf_key_is_not_a_chrome_p0_but_is_noted():
+    fs = file_findings([("leaf.pem", cert("classic.lab"))], now=datetime(2026, 12, 6, tzinfo=UTC))
+    assert not [f for f in fs if f.priority == "P0" and "Chrome" in f.message]
+    p2 = [f for f in fs if f.priority == "P2"]
+    assert p2 and "Chrome recommends moving server keys off ECDSA P-256" in p2[0].message
+
+
+def test_p256_ca_in_tls_chain_is_flagged():
+    fs = endpoint_findings(endpoint("X25519MLKEM768", "X25519MLKEM768", chain=[cert("pqc.lab"), cert("p256ca")]))
+    assert any(f.priority == "P0" and "P-256 CA key" in f.message for f in fs)

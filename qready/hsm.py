@@ -67,7 +67,11 @@ def parse_objects(text: str) -> list[TokenKey]:
 
 
 def list_token(module: str, token_label: str, pin_env: str = "QREADY_PKCS11_PIN") -> list[TokenKey]:
-    """Run ``pkcs11-tool --list-objects`` against a token. The PIN comes from an environment variable."""
+    """Run ``pkcs11-tool --list-objects`` against a token.
+
+    The PIN stays in the environment: ``--pin env:NAME`` makes OpenSC read it there, so it never appears
+    on the command line (which other local users can read with ``ps``).
+    """
     pin = os.environ.get(pin_env)
     if not pin:
         raise RuntimeError(f"set {pin_env} to the token user PIN")
@@ -75,7 +79,7 @@ def list_token(module: str, token_label: str, pin_env: str = "QREADY_PKCS11_PIN"
     if not tool:
         raise RuntimeError("pkcs11-tool (OpenSC) not found on PATH")
     out = subprocess.run(
-        [tool, "--module", module, "--token-label", token_label, "--login", "--pin", pin, "--list-objects"],
+        [tool, "--module", module, "--token-label", token_label, "--login", "--pin", f"env:{pin_env}", "--list-objects"],
         capture_output=True,
         text=True,
         check=True,

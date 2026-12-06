@@ -55,7 +55,7 @@ def test_single_file_and_misc_patterns(tmp_path):
     f = tmp_path / "a.go"
     f.write_text("ecdh.P256()\necdh.X25519()\nmd5.Sum(b)\ndes.NewTripleDESCipher(k)\nrc4.NewCipher(k)\ned25519.GenerateKey(r)")
     names = [u.algo.name for u in scan(f)]
-    assert names == ["P-256", "X25519", "MD5", "DES", "RC4", "Ed25519"]
+    assert names == ["P-256", "X25519", "MD5", "3DES", "RC4", "Ed25519"]
     js = scan_text(
         'createECDH("prime256v1"); generateKeyPairSync("ed25519"); createHash("md5");'
         ' subtle.generateKey({ name: "RSA-PSS", modulusLength: 3072 }); createCipheriv("des-ede3", k, iv);'
@@ -68,7 +68,7 @@ def test_single_file_and_misc_patterns(tmp_path):
         "Ed25519",
         "MD5",
         "RSA-3072",
-        "DES",
+        "3DES",
         "X25519",
         "Ed25519",
         "ECDSA-P-521",
@@ -148,3 +148,41 @@ def test_list_token_needs_pin_env(monkeypatch):
         assert "QREADY_PKCS11_PIN" in str(exc)
     else:
         raise AssertionError("expected RuntimeError")
+
+
+def test_cipher_names_are_not_all_des():
+    js = "createCipheriv('rc4', k, '')\ncreateCipheriv('des-ede3-cbc', k, iv)\ncreateCipheriv('des-cbc', k, iv)\n"
+    assert [u.algo.name for u in scan_text(js, "js")] == ["RC4", "3DES", "DES"]
+    assert [u.algo.name for u in scan_text("DES3.new(k, DES3.MODE_CBC)\nDES.new(k, DES.MODE_ECB)\n", "python")] == ["3DES", "DES"]
+    go = "des.NewTripleDESCipher(k)\ndes.NewCipher(k)\n"
+    assert [u.algo.name for u in scan_text(go, "go")] == ["3DES", "DES"]
+
+
+def test_declared_non_security_hash_is_tracked_not_p0():
+    from qready.findings import code_findings
+
+    src = "a = hashlib.sha1(data, usedforsecurity=False)\nb = hashlib.md5(data)\n"
+    us = scan_text(src, "python")
+    assert us[0].note == "usedforsecurity=False" and us[1].note == ""
+    fs = code_findings(us)
+    assert [f.priority for f in fs] == ["P3", "P0"]
+    assert "declared non-security use" in fs[0].message and "NIST IR 8547" in fs[0].message
+
+
+def test_list_token_keeps_pin_off_the_command_line(monkeypatch):
+    import subprocess
+
+    from qready import hsm
+
+    seen = {}
+
+    def fake_run(cmd, **kw):
+        seen["cmd"] = cmd
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+
+    monkeypatch.setenv("QREADY_PKCS11_PIN", "s3cret-pin")
+    monkeypatch.setattr(hsm.shutil, "which", lambda _: "/usr/bin/pkcs11-tool")
+    monkeypatch.setattr(hsm.subprocess, "run", fake_run)
+    list_token("/lib/softhsm2.so", "t")
+    assert "s3cret-pin" not in " ".join(seen["cmd"])
+    assert seen["cmd"][seen["cmd"].index("--pin") + 1] == "env:QREADY_PKCS11_PIN"

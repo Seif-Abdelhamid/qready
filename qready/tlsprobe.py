@@ -30,6 +30,32 @@ class TargetError(ValueError):
     """Raised for a malformed target."""
 
 
+class ClientError(RuntimeError):
+    """The local OpenSSL cannot run the probe, so no conclusion about the server is possible."""
+
+
+MIN_OPENSSL = (3, 5)
+CLIENT_GROUP_ERRORS = ("Failed to set groups", "Error with command", "unknown group", "Call to SSL_CONF_cmd")
+
+
+def check_openssl(openssl: str = "openssl") -> None:
+    """Raise ClientError unless ``openssl`` is OpenSSL >= 3.5 (the first release that offers ML-KEM groups).
+
+    Without this, a client that cannot offer ML-KEM would make every server look classical-only.
+    """
+    try:
+        out = subprocess.run([openssl, "version"], capture_output=True, text=True, timeout=10, check=False).stdout
+    except (FileNotFoundError, PermissionError) as exc:
+        raise ClientError(f"OpenSSL binary {openssl!r} not found or not executable ({exc.__class__.__name__})") from exc
+    m = re.match(r"OpenSSL (\d+)\.(\d+)", out.strip())
+    if not m or (int(m.group(1)), int(m.group(2))) < MIN_OPENSSL:
+        found = out.strip().splitlines()[0] if out.strip() else "unknown version"
+        raise ClientError(
+            f"{openssl} is {found}; TLS probing needs OpenSSL >= 3.5 to offer ML-KEM groups "
+            "(pass --openssl /path/to/openssl, e.g. Homebrew openssl@3 or Debian 13)"
+        )
+
+
 @dataclass
 class Handshake:
     """Result of one s_client run."""
@@ -137,6 +163,8 @@ def probe(target: str, openssl: str = "openssl", timeout: int = 10) -> Endpoint:
     chain_text = ""
     for name, groups in (("pqc", PQC_GROUPS), ("classical", CLASSICAL_GROUPS), ("default", None)):
         hs, out = _s_client(openssl, host, port, groups, timeout)
+        if name == "pqc" and not hs.ok and any(e in out for e in CLIENT_GROUP_ERRORS):
+            raise ClientError(f"{openssl} cannot offer ML-KEM groups, so {target} cannot be judged; use OpenSSL >= 3.5")
         ep.handshakes[name] = hs
         if hs.ok and not chain_text:
             chain_text = out

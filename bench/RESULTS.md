@@ -54,3 +54,11 @@ the same call for both. It is still correctly flagged as quantum-vulnerable.
   real-project benchmark.
 - These numbers say nothing about the TLS, certificate or PKCS#11 parts; those are tested against
   the local lab (`lab/demo.sh`), which is synthetic by design.
+
+## Reproduction (2026-12-06)
+
+`bench/run.py` re-run from the pinned, hash-verified tarballs reproduces the rules-v3 hit lists exactly:
+tuning set 29 call sites (paramiko 20, PyJWT 4, mkcert 5), former held-out set 26 (jwcrypto 18,
+golang-jwt 8). All five projects scan in 1.2 s with 35 MB peak memory (macOS, Python 3.14). The
+precision/recall figures above rest on the manual labels; committing machine-readable labels so they can
+be recomputed is backlog item B3 in `design/ASSESSMENT.md`.

@@ -147,3 +147,39 @@ def test_scan_dir_skips_symlinks(tmp_path):
     found = scan_dir(str(tmp_path))
     assert [p for p, _ in found] == ["a.pem", "a.pem#1"]
     assert [p for p, _ in scan_dir(str(tmp_path / "a.pem"))] == ["a.pem", "a.pem#1"]
+
+
+def test_client_that_cannot_offer_mlkem_is_an_error_not_a_finding(monkeypatch):
+    # macOS /usr/bin/openssl is LibreSSL: it cannot offer ML-KEM groups, so the "pqc" handshake failing
+    # says nothing about the server. qready must refuse instead of reporting "no ML-KEM" (a false P1).
+    def fake_run(cmd, **kw):
+        if "-groups" in cmd and "MLKEM" in cmd[cmd.index("-groups") + 1]:
+            return subprocess.CompletedProcess(cmd, 0, "Failed to set groups 'X25519MLKEM768'\n", "")
+        return subprocess.CompletedProcess(cmd, 0, fx("sclient_x25519.txt"), "")
+
+    monkeypatch.setattr(tlsprobe.subprocess, "run", fake_run)
+    with pytest.raises(tlsprobe.ClientError, match="cannot offer ML-KEM"):
+        tlsprobe.probe("lab:443", openssl="/usr/bin/openssl")
+
+
+@pytest.mark.parametrize(
+    ("banner", "ok"),
+    [
+        ("OpenSSL 3.5.10 30 Sep 2026 (Library: OpenSSL 3.5.10)", True),
+        ("OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)", True),
+        ("OpenSSL 3.0.22 1 Jul 2026", False),
+        ("LibreSSL 3.3.6", False),
+    ],
+)
+def test_check_openssl_version(monkeypatch, banner, ok):
+    monkeypatch.setattr(tlsprobe.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, banner + "\n", ""))
+    if ok:
+        tlsprobe.check_openssl("openssl")
+    else:
+        with pytest.raises(tlsprobe.ClientError, match=r"OpenSSL >= 3\.5"):
+            tlsprobe.check_openssl("openssl")
+
+
+def test_check_openssl_missing_binary():
+    with pytest.raises(tlsprobe.ClientError, match="not found"):
+        tlsprobe.check_openssl("/nonexistent/openssl")

@@ -28,7 +28,7 @@ def render(findings: list[Finding], scope: dict[str, int], now: datetime | None 
         "",
         f"Generated {now:%Y-%m-%d %H:%M} UTC. Scope: "
         + ", ".join(f"{v} {k}" for k, v in scope.items() if v)
-        + ". Transition dates from NIST IR 8547 ipd; categories from FIPS 203/204/205.",
+        + ". Transition dates from NIST IR 8547 (final, Oct 2026); categories from FIPS 203/204/205.",
         "",
         "| Priority | Findings |",
         "|---|---|",

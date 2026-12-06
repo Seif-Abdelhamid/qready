@@ -22,7 +22,7 @@ from .codescan import scan
 from .findings import ORDER, code_findings, endpoint_findings, file_findings, hsm_findings, sort_findings
 from .hsm import list_token
 from .report import render
-from .tlsprobe import TargetError, parse_target, probe
+from .tlsprobe import ClientError, TargetError, check_openssl, parse_target, probe
 
 MAX_TARGETS = 256
 
@@ -64,6 +64,12 @@ def main(argv: list[str] | None = None) -> int:
     except (TargetError, OSError) as exc:
         print(f"qready: {exc}", file=sys.stderr)
         return 2
+    if targets:
+        try:
+            check_openssl(args.openssl)
+        except ClientError as exc:
+            print(f"qready: {exc}", file=sys.stderr)
+            return 2
     if bool(args.pkcs11_module) != bool(args.token):
         print("qready: --pkcs11-module and --token go together", file=sys.stderr)
         return 2

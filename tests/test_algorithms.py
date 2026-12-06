@@ -32,10 +32,12 @@ def test_ecc_strength_follows_sp800_57(order, bits):
 
 
 def test_ir8547_transition_text():
-    assert "deprecated after 2030" in ir8547_transition(112)
-    assert ir8547_transition(128) == "disallowed after 2035 (NIST IR 8547)"
+    # NIST IR 8547 final (Oct 2026), Tables 2 and 4: every quantum-vulnerable scheme at >= 112-bit
+    # strength is deprecated after 2030 and disallowed after 2035 (the 2024 draft spared >= 128-bit
+    # keys the 2030 deprecation)
+    for bits in (112, 128, 192, 256, None):
+        assert ir8547_transition(bits) == "deprecated after 2030, disallowed after 2035 (NIST IR 8547)"
     assert ir8547_transition(80).startswith("already disallowed")
-    assert ir8547_transition(None) == "disallowed after 2035 (NIST IR 8547)"
 
 
 def test_rsa_and_ecdsa_keys_are_quantum_vulnerable():

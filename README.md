@@ -15,9 +15,12 @@ qready scan --tls payments.internal:443 --code ./src --certs /etc/pki --pkcs11-m
 
 ## The problem
 
-NIST IR 8547 (initial public draft, Nov 2024) sets the timeline. RSA, ECDSA, EdDSA, DH and ECDH at
-112-bit strength are _deprecated after 2030_, and every quantum-vulnerable public-key algorithm is
-_disallowed after 2035_. Replacements are ML-KEM (FIPS 203) for key establishment and ML-DSA
+NIST IR 8547 (final, October 2026, [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547))
+sets the timeline. Every quantum-vulnerable RSA, ECDSA, EdDSA, DH and ECDH scheme, at any key size, is
+_deprecated after 2030_ and _disallowed after 2035_ (the 2024 draft had deprecated only the 112-bit
+sizes in 2030). A nearer date: Chrome intends to stop trusting ECDSA P-256 CA keys on
+**March 15, 2027** ([Chrome Security, Dec 3, 2026](https://blog.google/security/keeping-https-connections-safe-in-chrome/)),
+so certificates that chain to a P-256 CA need re-issuing before then. Replacements are ML-KEM (FIPS 203) for key establishment and ML-DSA
 (FIPS 204) / SLH-DSA (FIPS 205) for signatures.
 
 Migration starts with an inventory, and that inventory is scattered:
@@ -60,12 +63,16 @@ for deep TLS analysis use testssl.sh, and for build-aware Java analysis use sona
 
 **Priorities:**
 
-- **P0, fix now:** broken today (MD5/SHA-1, <112-bit keys, expired or expiring certificates, extractable HSM keys).
+- **P0, fix now:** broken today or on a fixed near-term date (MD5/SHA-1, <112-bit keys, expired or expiring certificates, extractable HSM keys, P-256 CA keys Chrome distrusts from 2027-03-15).
 - **P1, key exchange:** quantum-vulnerable key establishment (harvest-now-decrypt-later).
 - **P2, signatures and long-lived keys:** certificates, CAs, HSM signing keys.
 - **P3, tracked:** already quantum-safe or symmetric.
 
 `--fail-on P0|P1|P2` turns the scan into a CI gate.
+
+## Roadmap
+
+Current assessment, verified sources, audit findings and the prioritized backlog: [design/ASSESSMENT.md](design/ASSESSMENT.md).
 
 ## Architecture
 

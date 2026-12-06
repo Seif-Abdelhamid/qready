@@ -1,9 +1,11 @@
 """Turn inventory facts into prioritized findings (the migration plan).
 
-Priorities follow the order NIST IR 8547 ipd and the "harvest now, decrypt later" argument imply:
+Priorities follow the order NIST IR 8547 (final, Oct 2026) and the "harvest now, decrypt later" argument imply:
 
 - P0 fix now: classically broken or failing today (expired/expiring certificates, SHA-1/MD5, keys
-  below 112-bit strength, extractable HSM keys).
+  below 112-bit strength, extractable HSM keys), or with a fixed near-term break date: Chrome intends to
+  stop trusting ECDSA P-256 CA keys on 2027-03-15 (Chrome Security blog, "Keeping HTTPS Connections Safe
+  in Chrome", 2026-12-03), after which certificates chaining to such a CA get a full-page warning.
 - P1 key exchange: quantum-vulnerable key establishment on links that carry data worth decrypting
   later. Recorded traffic stays decryptable once a quantum computer exists, so this goes first.
 - P2 signatures and long-lived keys: quantum-vulnerable certificates, CA keys and HSM signing keys.
@@ -26,6 +28,12 @@ from .tlsprobe import Endpoint
 ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
 EXPIRY_WARN_DAYS = 30
 IR8547_DISALLOW = datetime(2036, 1, 1, tzinfo=UTC)  # "disallowed after 2035"
+CHROME_P256_CA_DISTRUST = datetime(2027, 3, 15, tzinfo=UTC)
+CHROME_P256_SOURCE = "Chrome intends to distrust ECDSA P-256 CA keys (Chrome Security, 2026-12-03)"
+
+
+def _is_p256(a: Algo) -> bool:
+    return a.family == "ECDSA" and a.curve == "P-256"
 
 
 @dataclass(frozen=True)
@@ -51,6 +59,16 @@ def _cert_findings(cert: Certificate, source: str, where: str, now: datetime) ->
     if cert.signature.status == BROKEN:
         out.append(Finding("P0", source, where, label, f"signed with {cert.signature.name}", cert.signature.transition))
     k = cert.key
+    if cert.is_ca and _is_p256(k):
+        left = (CHROME_P256_CA_DISTRUST - now).days
+        when = f"{CHROME_P256_CA_DISTRUST:%Y-%m-%d}"
+        msg = (
+            f"P-256 CA key: Chrome stops trusting it on {when} (in {left} days); certificates chaining to this CA"
+            " will show a full-page warning. Re-issue under a non-P-256 CA"
+            if left > 0
+            else f"P-256 CA key: Chrome distrusts ECDSA P-256 CA keys since {when}; re-issue under a non-P-256 CA"
+        )
+        out.append(Finding("P0", source, where, label, msg, CHROME_P256_SOURCE))
     if k.status == VULNERABLE and k.classical_bits is not None and k.classical_bits < 112:
         out.append(Finding("P0", source, where, label, f"{k.name} key below 112-bit strength", k.transition))
     elif k.status == VULNERABLE:
@@ -58,6 +76,8 @@ def _cert_findings(cert: Certificate, source: str, where: str, now: datetime) ->
         msg = f"{role} key {k.name} is quantum-vulnerable"
         if cert.is_ca and cert.not_after >= IR8547_DISALLOW:
             msg += f"; valid until {cert.not_after:%Y-%m-%d}, past the 2035 disallow date"
+        if not cert.is_ca and _is_p256(k):
+            msg += "; Chrome recommends moving server keys off ECDSA P-256"
         out.append(Finding("P2", source, where, label, msg, k.transition))
     elif k.status in (SAFE, HYBRID):
         out.append(Finding("P3", source, where, label, f"{k.name} key (quantum-safe)", k.transition))
@@ -121,7 +141,18 @@ def code_findings(usages: list[Usage]) -> list[Finding]:
     for u in usages:
         a: Algo = u.algo
         where = f"{u.path}:{u.line}"
-        if a.status == BROKEN:
+        if a.status == BROKEN and a.primitive == "hash" and u.note == "usedforsecurity=False":
+            out.append(
+                Finding(
+                    "P3",
+                    "code",
+                    where,
+                    a.name,
+                    f"{a.name}: declared non-security use ({u.note}); still deprecated for all uses by NIST IR 8547",
+                    a.transition,
+                )
+            )
+        elif a.status == BROKEN:
             out.append(Finding("P0", "code", where, a.name, f"{a.name} in use ({u.api})", a.transition))
         elif a.status == VULNERABLE and a.classical_bits is not None and a.classical_bits < 112:
             out.append(Finding("P0", "code", where, a.name, f"{a.name} below 112-bit strength ({u.api})", a.transition))

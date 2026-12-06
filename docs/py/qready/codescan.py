@@ -30,6 +30,7 @@ class Usage:
     language: str
     api: str  # the matched source text
     algo: Algo
+    note: str = ""  # context found on the same line, e.g. "usedforsecurity=False"
 
 
 Builder = Callable[[re.Match], Algo]
@@ -140,7 +141,8 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
         (re.compile(r"\bhashes\.MD5\b"), _sym("md5")),
         (re.compile(r"\bdh\.generate_parameters\("), _grp("DH2048")),
         (re.compile(r"\bec\.ECDH\("), _grp("secp256r1")),
-        (re.compile(r"\b(?:DES|DES3)\.new\("), _sym("des")),
+        (re.compile(r"\bDES3\.new\("), _sym("3des")),
+        (re.compile(r"\bDES\.new\("), _sym("des")),
         (re.compile(r"\bARC4\.new\("), _sym("rc4")),
     ],
     "go": [
@@ -156,7 +158,8 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
         (re.compile(r"\bsha1\.(?:New|Sum)\("), _sym("sha1")),
         (re.compile(r"mlkem\.GenerateKey(?P<n>768|1024)\("), lambda m: classify_group("MLKEM" + m.group("n"))),
         (re.compile(r"tls\.X25519MLKEM768\b"), _grp("X25519MLKEM768")),
-        (re.compile(r"\bdes\.New(?:TripleDES)?Cipher\("), _sym("des")),
+        (re.compile(r"\bdes\.NewTripleDESCipher\("), _sym("3des")),
+        (re.compile(r"\bdes\.NewCipher\("), _sym("des")),
         (re.compile(r"\brc4\.NewCipher\("), _sym("rc4")),
     ],
     "java": [
@@ -205,11 +208,15 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
             ),
             _js_subtle,
         ),
-        (re.compile(r"createCipheriv\(" + B + r"['\"](?:des|des-ede3|rc4)"), _sym("des")),
+        (re.compile(r"createCipheriv\(" + B + r"['\"]des-ede3"), _sym("3des")),
+        (re.compile(r"createCipheriv\(" + B + r"['\"]des(?!-ede)"), _sym("des")),
+        (re.compile(r"createCipheriv\(" + B + r"['\"]rc4"), _sym("rc4")),
     ],
 }
 
 COMMENT = {"python": "#", "go": "//", "java": "//", "js": "//"}
+# Python 3.9+ hashlib flag: the caller declares the hash is not used for security (checksums, cache keys)
+NON_SECURITY = re.compile(r"usedforsecurity\s*=\s*False")
 
 
 def iter_files(root: Path) -> Iterator[tuple[Path, str]]:
@@ -231,8 +238,9 @@ def scan_text(text: str, language: str, path: str = "<memory>") -> list[Usage]:
         if line.lstrip().startswith((marker, "*", "/*")):
             continue
         hits = [(m.start(), m, build) for pattern, build in RULES[language] for m in pattern.finditer(line)]
+        note = "usedforsecurity=False" if language == "python" and NON_SECURITY.search(line) else ""
         for _, m, build in sorted(hits, key=lambda h: h[0]):
-            found.append(Usage(path, lineno, language, m.group(0).strip()[:120], build(m)))
+            found.append(Usage(path, lineno, language, m.group(0).strip()[:120], build(m), note))
     return found
 
 

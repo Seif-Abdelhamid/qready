@@ -1,0 +1,127 @@
+# qready: Phase 0 assessment (2026-12-06)
+
+What qready is today, what was verified, what was wrong, what changed in this pass, and what comes next.
+It is written against the repository at this commit, and every claim about the code points at a file.
+
+## 1. Baseline, reproduced
+
+| Check                             | Result (2026-12-06, macOS, Python 3.14, OpenSSL 4.1.0)                                                                                                                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit + lab tests before this pass | 92 passed (89 unit, 3 lab with `QREADY_LAB=1`)                                                                                                                                                                             |
+| Unit + lab tests after this pass  | 106 passed (103 unit, 3 lab)                                                                                                                                                                                               |
+| Coverage                          | 97% (`--cov=qready`)                                                                                                                                                                                                       |
+| ruff, bandit, pip-audit           | clean                                                                                                                                                                                                                      |
+| CI (GitHub Actions)               | green on `main` (unit on 3.12/3.13, bandit + pip-audit, lab job on `debian:trixie`)                                                                                                                                        |
+| Source benchmark (`bench/run.py`) | reproduces the published rules-v3 hit lists exactly: tuning set 29 call sites (paramiko 20, PyJWT 4, mkcert 5), former held-out set 26 (jwcrypto 18, golang-jwt 8). Wall time 1.2 s, peak RSS 35 MB for all five projects. |
+
+The 100% / 62% held-out numbers in `bench/RESULTS.md` come from a manual labeling of those hit lists and
+cannot be re-derived mechanically. The hit lists they came from are reproduced exactly. The 26/29 (v3) run is
+not a held-out result, and RESULTS.md already says so.
+
+## 2. Industry and standards facts, verified at the source
+
+| Claim                                          | Status                                                                                                                                                                                                                                                                                                            | Primary source                                                              |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| NIST IR 8547 final published Oct 2026          | **Confirmed.** Approved by the NIST ERB 2026-10-21, dated October 2026                                                                                                                                                                                                                                            | doi:10.6028/NIST.IR.8547 (PDF read; csrc.nist.gov returned 503)             |
+| IR 8547 final changed the transition table     | **Confirmed.** Every quantum-vulnerable signature (ECDSA/RSA ≥112-bit, EdDSA ≥128-bit) and key-establishment scheme (FF/EC DH and MQV, RSA, ≥112-bit) is "Deprecated after 2030, Disallowed after 2035". The 2024 draft had deprecated only the 112-bit sizes in 2030.                                            | IR 8547 Tables 2, 4                                                         |
+| SHA-1                                          | Deprecated for all remaining uses; disallowed in FIPS-validated modules after 2030                                                                                                                                                                                                                                | IR 8547 Table 8, note 4                                                     |
+| ML-KEM-768 default; HQC                        | NIST recommends ML-KEM-768 as the default; HQC selected, approved after publication                                                                                                                                                                                                                               | IR 8547 §4.1.2                                                              |
+| ML-DSA-44 category                             | 2, reduced to 1 with an approved RBG below 192 bits                                                                                                                                                                                                                                                               | IR 8547 Table 3, note 2                                                     |
+| Dec 2, 2026 government statement               | **Confirmed.** Issued by ONCD, NSA and CISA. AI companies disclosed "discoveries that impact the security of some cryptography currently in use"; current assessment: "do not present an immediate and widespread threat". It contains no deadlines, does not name RSA or ECC, and places no vendor requirements. | cisa.gov joint statement                                                    |
+| Industry joint statement                       | **Nine** signatories: Amazon, Anthropic, Apple, Cloudflare, Google, **Meta**, Microsoft, OpenAI, Oracle (several articles say eight)                                                                                                                                                                              | anthropic.com/news/joint-statement-post-quantum-cryptography                |
+| Anthropic + OpenAI statement (Dec 5)           | Researchers at both companies separately found weaknesses "in some of the cryptography that protects the internet"; NIST PQC standards unaffected; both moving own migration to H1 2027                                                                                                                           | anthropic.com/news/joint-statement-cryptography                             |
+| Cloudflare 2029 → 2027, "Project Quantum Leap" | **Confirmed.** Dec 3, 2026. Internal CA PQ by end of 2026; MTC issuance ready Q1 2027; PQ JWT/TLS/SSH Q2 2027; "mandate that critical vendors use post-quantum cryptography"; 73% of human connections already PQ                                                                                                 | blog.cloudflare.com/project-quantum-leap                                    |
+| Chrome distrusts P-256 CA keys                 | **Confirmed.** "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256". Chains to such a CA get a full-page interstitial. Server (leaf) keys are only "strongly encouraged" to migrate. P-256 key exchange is not mentioned.                                  | blog.google/security/keeping-https-connections-safe-in-chrome (Dec 3, 2026) |
+| "RSA/ECC are broken"                           | **Not established.** No primary source says so. A Schneier report that P-256 "had been broken" is unconfirmed, and he says he does not know the details. qready must not claim it.                                                                                                                                | n/a                                                                         |
+| Mozilla / Apple / Microsoft P-256 response     | Not found in primary sources (Mozilla dev-security-policy has threads, unread)                                                                                                                                                                                                                                    | follow up                                                                   |
+
+## 3. Repository audit
+
+Module by module. Readiness: **solid** = tested against real inputs, **works** = tested on fixtures only,
+**limited** = known structural gap.
+
+| Module                       | Readiness       | Evidence and issues                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `qready/algorithms.py`       | solid after fix | Catalogue of public-key, group and symmetric classifications. **Was wrong:** it used the IR 8547 _draft_ transition (≥128-bit keys "disallowed after 2035" only). Fixed to the final text.                                                                                                                                                                                                                                                                                                |
+| `qready/tlsprobe.py`         | solid after fix | Three `s_client` handshakes; checks the _negotiated_ group, which catches TLS 1.2 DHE fallback. **Was wrong:** with a client that cannot offer ML-KEM (macOS `/usr/bin/openssl` is LibreSSL 3.3.6, which prints `Failed to set groups`), every server was reported as having no PQ key exchange, a false P1. Fixed: `check_openssl()` requires OpenSSL ≥ 3.5, and `probe()` raises `ClientError` on client-side group errors. Remaining: no SNI-less or ALPN variants; one vantage point. |
+| `qready/certs.py`            | works           | Parses `openssl x509 -text`. Remaining: no chain building or path validation, no CRL/OCSP, no AKI/SKI linking (needed for "which CA issued this leaf" when the CA is not in the file).                                                                                                                                                                                                                                                                                                    |
+| `qready/codescan.py`         | limited         | Line-based regex. **Was wrong:** Node `createCipheriv('rc4')` and `des-ede3`, PyCryptodome `DES3`, Go `NewTripleDESCipher` were all labeled DES. Fixed. Added same-line context (`usedforsecurity=False`). Structural gaps (measured in bench): multi-line calls lose key sizes; aliases (`import ... as`) are missed; generic `.sign()`/`.exchange()` are missed without types; strings and docstrings can match.                                                                        |
+| `qready/findings.py`         | solid after fix | P0–P3 plan. Added: Chrome P-256 CA distrust as P0 with a countdown; leaf P-256 note; declared non-security SHA-1/MD5 drops to P3 with the IR 8547 note. Remaining: no confidence (confirmed vs inferred) field; HSM "extractable" is P0 regardless of wrapping policy.                                                                                                                                                                                                                    |
+| `qready/hsm.py`              | works           | Metadata only, never key material. **Was a security issue:** the token PIN was passed as `--pin <PIN>` on the command line, readable by local users via `ps`. Fixed: `--pin env:QREADY_PKCS11_PIN`, verified against a real SoftHSM2 token (correct PIN lists keys; wrong PIN gives `CKR_PIN_INCORRECT`).                                                                                                                                                                                 |
+| `qready/cbom.py`             | solid           | CycloneDX 1.6, schema-validated in tests. Remaining: no `dependencies` graph, no `confidence` on occurrences.                                                                                                                                                                                                                                                                                                                                                                             |
+| `qready/report.py`, `cli.py` | works           | Markdown report, `--fail-on` gate, explicit targets, ≤256 per run. CLI now exits 2 with a clear message on unusable OpenSSL.                                                                                                                                                                                                                                                                                                                                                              |
+| `qready/webdemo.py`, `docs/` | works           | Pyodide demo runs the real package; `tests/test_site.py` fails if the copy drifts. Site facts corrected (nine signatories, issuers, IR 8547 final, Chrome deadline).                                                                                                                                                                                                                                                                                                                      |
+| `bench/`                     | works           | Pinned, hash-verified tarballs. Too small (5 projects, 2 languages benchmarked). Java and JS are covered only by fixtures.                                                                                                                                                                                                                                                                                                                                                                |
+| CI                           | solid           | Lab job builds a real ML-DSA PKI, SoftHSM2 and TLS servers on Debian 13.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+Security posture of the scanner: no shell invocation, validated literal targets, symlinks skipped, size caps,
+`tarfile` `filter="data"`, and fixed-host downloads with SHA-256 pins. The PIN on argv was the one real
+exposure, and it is fixed.
+
+## 4. Competitive landscape (public documentation; no hands-on runs yet)
+
+| Tool                                                            | What it covers (per its docs)                                                                                                                                                                                        | Gap qready can fill                                                                                  |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| CBOMkit (sonar-cryptography, cbomkit-lib/action, cbomkit-theia) | AST-based source detection via SonarQube rules for Java (JCA) and Python (pyca), with a Go rule repo listed; theia scans container images and directories (certificates, Java security config); CycloneDX 1.6 output | No live TLS probing, no HSM inventory, no migration plan with NIST dates; needs SonarQube for source |
+| testssl.sh / sslyze / sslscan                                   | Deep TLS configuration testing; sslscan 2.2.0 lists X25519MLKEM768; testssl handles PQ handshakes if its OpenSSL does                                                                                                | No CBOM, no code/HSM inventory, no prioritized migration plan                                        |
+| IBM Quantum Safe Explorer / Remediator                          | Static analysis of source and object code → CBOM; VS Code extension; Remediator for proxy and hybrid patterns                                                                                                        | Commercial; not open source                                                                          |
+| SandboxAQ AQtive Guard                                          | Network, application and filesystem analyzers; inventory dashboard; managed service                                                                                                                                  | Commercial                                                                                           |
+| Keyfactor (InfoSec Global AgileSec)                             | Enterprise crypto discovery and inventory                                                                                                                                                                            | Commercial; details not verified                                                                     |
+
+These capability statements come from vendor and secondary pages. A hands-on comparison on the same corpus is
+backlog item B7. qready's defensible niche is **one open-source CLI that probes live TLS, certificates, code
+and HSM tokens, writes one schema-valid CBOM, and orders the work by dated, sourced deadlines** (IR 8547, the
+Chrome P-256 CA date). The next differentiator should be the **migration step** (section 7), which none of
+the open tools above do.
+
+## 5. Decisions taken in this pass
+
+- Keep the zero-infrastructure CLI as the core. No database, queue or service was added, because nothing yet
+  needs one.
+- Encode only primary-source facts in rules; every dated rule cites its source in `findings.py` and
+  `algorithms.py`.
+- Website design stays in its current visual language (black and teal, wide display type, live data
+  panels), per the owner's direction. The navy palette in the expansion brief is not used.
+
+## 6. Prioritized backlog
+
+Priority: **now** = next work session, **next** = Phase 1, **later** = needs owner decision or a bigger
+build.
+
+| #   | Item                                                                                                                        | Pri   | Acceptance criteria                                                                                                                                       |
+| --- | --------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1  | Python AST scanner (stdlib `ast`): aliases, multi-line calls, constant key sizes, strings ignored                           | now   | Same or better precision on bench; recovers key sizes lost to multi-line calls in paramiko/jwcrypto; 0 matches inside strings/docstrings in a new fixture |
+| B2  | `confidence` on usages, findings and CBOM (`confirmed` / `inferred`, with reason)                                           | now   | Every finding carries it; regex-only algorithm guesses (e.g. `padding.PSS` → RSA) are `inferred`                                                          |
+| B3  | Larger benchmark: ≥15 pinned projects, Java and JS included, separate dev and held-out sets, labels committed as JSON       | now   | `bench/labels/*.json` plus a script that computes precision and recall from them mechanically (no hand math)                                              |
+| B4  | Chain awareness: AKI/SKI linking; flag leaf certs whose issuer is a P-256 CA when the CA is only identified by AKI          | next  | Lab fixture with a P-256 intermediate; finding on the leaf                                                                                                |
+| B5  | Dependency manifests (requirements, pyproject, package-lock, go.mod, Maven/Gradle) → crypto libraries + PQ-capable versions | next  | Fixture manifests; CBOM `components` of type library with `dependencies`                                                                                  |
+| B6  | Policy file (`qready.toml`): approved/deprecated algorithms, dates, exceptions with expiry                                  | next  | Policy changes the plan deterministically; exception without expiry rejected                                                                              |
+| B7  | Hands-on comparison vs CBOMkit (sonar-cryptography) and sslscan on the B3 corpus                                            | next  | Table of measured differences, reproducible script                                                                                                        |
+| B8  | First migration recipe: TLS config (nginx/OpenSSL) to offer `X25519MLKEM768` first, validated in the lab before and after   | next  | Patch generated for a lab nginx config; lab test shows PQ negotiated after and classical clients still connect                                            |
+| B9  | GitHub Action (composite) running `qready scan --fail-on` and uploading the CBOM                                            | next  | Example workflow in README; used in qready's own CI                                                                                                       |
+| B10 | Backend, dashboard, GitHub App, AI-assisted patches, scheduled monitoring                                                   | later | Needs owner decisions: hosting cost, AI provider, data handling (see §8)                                                                                  |
+
+## 7. Smallest meaningful end-to-end migration demo
+
+Scope it to **B8 + B9**, which is achievable without any hosted infrastructure:
+
+1. A fixture repository has an nginx TLS config and a Python service.
+2. `qready scan` (in a GitHub Action) finds: P1 classical-only key exchange on the lab endpoint, a P0 P-256 CA
+   in the chain, and a P2 RSA signing key in code.
+3. `qready migrate tls-groups` produces a reviewable diff to the nginx config (`ssl_ecdh_curve
+X25519MLKEM768:X25519:prime256v1`).
+4. The lab job runs before and after: the PQ handshake now negotiates X25519MLKEM768, a classical-only client
+   still connects, and the CBOM shows the change.
+5. The Action opens a PR **only on the fixture repo**, with the evidence attached. No auto-merge.
+
+This proves discover → explain → change → validate → evidence on one narrow, well-understood migration.
+Signature, JWT and CA migrations stay advisory until compatibility analysis exists.
+
+## 8. Decisions that need the owner
+
+- **Hosted platform** (FastAPI + PostgreSQL + dashboard + GitHub App): roughly $41–218/month by the brief's own
+  estimate, unverified. Not started.
+- **AI provider for patch suggestions**: which provider, and whether code may leave the machine at all. A
+  local-only default is recommended.
+- **GitHub App permissions**: read-only by default; write only for the fixture repo in the demo.
+- **Public claims**: the website must keep to what primary sources say (no "RSA is broken").

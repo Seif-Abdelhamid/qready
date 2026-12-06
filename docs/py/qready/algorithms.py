@@ -1,10 +1,13 @@
 """Algorithm catalogue: classical strength, quantum status and NIST transition for each family.
 
-Sources (checked 2026-12-05):
-- NIST IR 8547 ipd, "Transition to Post-Quantum Cryptography Standards" (Nov 2024), Tables 2-5:
-  quantum-vulnerable RSA/ECDSA/EdDSA signatures and DH/ECDH key establishment are deprecated after
-  2030 at 112-bit strength and disallowed after 2035 at any strength; ML-DSA-44/65/87 are security
-  categories 2/3/5, SLH-DSA 128/192/256 are 1/3/5.
+Sources (checked 2026-12-06):
+- NIST IR 8547 (final, October 2026, https://doi.org/10.6028/NIST.IR.8547), Tables 2-5: every
+  quantum-vulnerable RSA/ECDSA/EdDSA signature and finite-field/EC DH and RSA key-establishment scheme
+  at >= 112-bit strength is deprecated after 2030 and disallowed after 2035, whatever its size (the
+  2024 draft had spared >= 128-bit keys the 2030 deprecation). ML-DSA-44/65/87 are security categories
+  2/3/5 (ML-DSA-44 drops to 1 with an RBG below 192 bits), SLH-DSA 128/192/256 are 1/3/5,
+  ML-KEM-512/768/1024 are 1/3/5 and ML-KEM-768 is NIST's recommended default. SHA-1 is deprecated for
+  all remaining uses and disallowed in FIPS-validated modules after 2030 (Table 8, note 4).
 - FIPS 203 (ML-KEM-512/768/1024 = categories 1/3/5), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA).
 - NIST SP 800-57 Part 1 Rev. 5 Table 2: RSA/DH 2048 = 112 bits, 3072 = 128, 7680 = 192, 15360 = 256;
   ECC key size 224-255 = 112, 256-383 = 128, 384-511 = 192, 512+ = 256.
@@ -57,12 +60,10 @@ def ecc_bits(order_bits: int) -> int:
 
 
 def ir8547_transition(classical_bits: int | None) -> str:
-    """Transition text NIST IR 8547 ipd gives quantum-vulnerable public-key schemes."""
+    """Transition NIST IR 8547 (final) gives quantum-vulnerable public-key schemes, at any size >= 112 bits."""
     if classical_bits is not None and classical_bits < 112:
         return "already disallowed (below 112-bit strength)"
-    if classical_bits == 112:
-        return "deprecated after 2030, disallowed after 2035 (NIST IR 8547)"
-    return "disallowed after 2035 (NIST IR 8547)"
+    return "deprecated after 2030, disallowed after 2035 (NIST IR 8547)"
 
 
 _CURVES = {
@@ -166,7 +167,12 @@ def classify_group(group: str) -> Algo:
 # AES-128+ and SHA-256+ need no PQC migration; MD5/SHA-1/DES/RC4 are already broken classically.
 _SYMMETRIC = {
     "md5": ("MD5", "hash", BROKEN, "broken (collisions); replace now"),
-    "sha1": ("SHA-1", "hash", BROKEN, "collisions; disallowed for signatures (SP 800-131A)"),
+    "sha1": (
+        "SHA-1",
+        "hash",
+        BROKEN,
+        "collisions; disallowed for signatures (SP 800-131A); deprecated for all uses, out of FIPS modules after 2030 (IR 8547)",
+    ),
     "des": ("DES", "block-cipher", BROKEN, "broken (56-bit key); replace now"),
     "3des": ("3DES", "block-cipher", BROKEN, "disallowed for encryption after 2023 (SP 800-131A)"),
     "rc4": ("RC4", "stream-cipher", BROKEN, "broken; replace now"),

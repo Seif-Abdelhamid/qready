@@ -71,3 +71,11 @@ def test_old_cryptography_without_public_key_algorithm_oid():
 def test_weak_classical_key_is_broken_today():
     r = analyze_code((F / "code" / "tls.go").read_text(), "go")
     assert r["usages"][0]["algorithm"] == "RSA-1024" and r["usages"][0]["status"] == "classically-broken"
+
+
+def test_demo_flags_p256_ca_for_chrome_deadline():
+    from datetime import UTC, datetime
+
+    pem = (Path(__file__).parent / "fixtures" / "p256-ca.pem").read_text()
+    r = analyze_certificates(pem, now=datetime(2026, 12, 6, tzinfo=UTC))
+    assert any(f["priority"] == "P0" and "Chrome" in f["message"] for f in r["findings"])

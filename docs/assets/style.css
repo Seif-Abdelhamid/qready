@@ -1120,3 +1120,10 @@ footer ul {
 }
 
 .stat .fig { white-space: nowrap; font-size: clamp(40px, 4.6vw, 66px); }
+
+.strip .wrap { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .strip .wrap { grid-template-columns: 1fr; } }
+.strip .clock { min-width: 0; padding-right: 18px; }
+.strip .clock + .clock { padding-left: 26px; }
+.strip .clock .num { font-size: clamp(20px, 2.15vw, 31px); white-space: nowrap; }
+.strip .clock .num span { margin: 0 6px 0 3px; }

@@ -54,6 +54,7 @@ function clocks() {
   const tick = () => {
     const now = Date.now();
     for (const [id, iso] of [
+      ["#c2027", "2027-03-15T00:00:00Z"],
       ["#c2030", "2031-01-01T00:00:00Z"],
       ["#c2035", "2036-01-01T00:00:00Z"],
     ]) {
