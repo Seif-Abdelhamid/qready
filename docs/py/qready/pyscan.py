@@ -229,6 +229,24 @@ def _resolve(node: ast.AST, imports: dict[str, str]) -> tuple[str, str] | None:
     return None
 
 
+HMAC_FUNCS = {"hmac.new", "hmac.digest", "hmac.HMAC"}
+
+
+def _hmac_args(calls: list[ast.Call], imports: dict[str, str]) -> set[int]:
+    """ids of the nodes passed as the hash to hmac.new / hmac.digest / hmac.HMAC (positional 3rd or digestmod=)."""
+    out: set[int] = set()
+    for c in calls:
+        parts = _dotted(c.func)
+        if not parts or parts[0] not in imports:
+            continue
+        if ".".join([imports[parts[0]], *parts[1:]]) not in HMAC_FUNCS:
+            continue
+        if len(c.args) >= 3:
+            out.add(id(c.args[2]))
+        out.update(id(k.value) for k in c.keywords if k.arg == "digestmod")
+    return out
+
+
 def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Algo, str, str]] | None:
     """Crypto call sites as (line, api text, algorithm, confidence, note); None if the file does not parse."""
     try:
@@ -242,6 +260,7 @@ def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Alg
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
     for n in calls:
         callee_ids.add(id(n.func))
+    hmac_ids = _hmac_args(calls, imports)
     # hashes.SHA1 is also used uncalled (as a class passed to a constructor), so attribute references count too
     refs = [n for n in ast.walk(tree) if isinstance(n, ast.Attribute | ast.Name) and id(n) not in callee_ids]
     for node, func, args, kwargs in [(n, n.func, n.args, {k.arg: k.value for k in n.keywords if k.arg}) for n in calls] + [
@@ -251,8 +270,10 @@ def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Alg
         if not res:
             continue
         key, conf = res
-        if node is func and not key.startswith("cryptography.hazmat.primitives.hashes."):
-            continue  # an uncalled reference only counts for hash classes (hashes.SHA1 passed as a class)
+        if node is func and not key.startswith(("cryptography.hazmat.primitives.hashes.", "hashlib.md5", "hashlib.sha1")):
+            # an uncalled reference only counts for hash classes and constructors passed as a value:
+            # hashes.SHA1 given to a constructor, hashlib.sha1 given to hmac.new(key, msg, hashlib.sha1) / digestmod=
+            continue
         build, override = RULES[key]
         call = Call(node, list(args), kwargs, consts)
         algo = build(call)
@@ -263,6 +284,8 @@ def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Alg
             flag = kwargs.get("usedforsecurity")
             if isinstance(flag, ast.Constant) and flag.value is False:
                 note = "usedforsecurity=False"
+            elif id(node) in hmac_ids:
+                note = "hmac"
         if override == "inferred":
             conf = "inferred"
             note = note or "algorithm inferred from an RSA padding object"
@@ -286,8 +309,8 @@ def _docstring_ids(tree: ast.Module) -> set[int]:
 def _literal_hits(tree: ast.Module, lines: list[str], hits: dict) -> None:
     """B11: exact algorithm-name string literals (e.g. a cipher table entry 'TripleDES') as inferred usages.
 
-    Docstrings and f-string fragments are prose, not configuration, so they are skipped, as are lines that
-    already have a direct hit.
+    Docstrings and f-string fragments are prose, not configuration, so they are skipped, as is a literal naming
+    the same algorithm as a direct hit on its line (a different algorithm on that line is still reported).
     """
     from .codescan import classify_literal  # local import: codescan imports this module
 
@@ -295,15 +318,15 @@ def _literal_hits(tree: ast.Module, lines: list[str], hits: dict) -> None:
     for node in ast.walk(tree):
         if isinstance(node, ast.JoinedStr):
             skip.update(id(v) for v in node.values)
-    hit_lines = {line for line, _ in hits}
+    direct = {(h[0], h[2].name) for h in hits.values()}
     seen: set[tuple[int, str]] = set()
     for node in ast.walk(tree):
         if not (isinstance(node, ast.Constant) and isinstance(node.value, str)) or id(node) in skip:
             continue
-        if node.lineno in hit_lines or len(node.value) > 48:
+        if len(node.value) > 48:
             continue
         algo = classify_literal(node.value, "python")
-        if algo is None or (node.lineno, algo.name) in seen:
+        if algo is None or (node.lineno, algo.name) in seen or (node.lineno, algo.name) in direct:
             continue
         seen.add((node.lineno, algo.name))
         text = repr(node.value)

@@ -14,144 +14,6 @@
    "note": ""
   },
   {
-   "loc": "asyncssh/dsa.py:231",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/dsa.py:248",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/encryption.py:359",
-   "algo": "RC4",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/kex.py:137",
-   "algo": "MD5",
-   "label": "tp",
-   "note": ""
-  },
-  {
-   "loc": "asyncssh/pbe.py:314",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:484",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:536",
-   "algo": "DES",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:541",
-   "algo": "DES",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:541",
-   "algo": "MD5",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:542",
-   "algo": "DES",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:542",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:544",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:545",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:546",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:547",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:547",
-   "algo": "RC4",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:556",
-   "algo": "DES",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/pbe.py:565",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/public_key.py:119",
-   "algo": "MD5",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/public_key.py:119",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/public_key.py:534",
-   "algo": "MD5",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/rsa.py:35",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
-   "loc": "asyncssh/rsa.py:42",
-   "algo": "SHA-1",
-   "label": "tp",
-   "note": "string literal naming an algorithm the code uses or supports"
-  },
-  {
    "loc": "asyncssh/crypto/cipher.py:58",
    "algo": "DES",
    "label": "tp",
@@ -312,6 +174,234 @@
    "algo": "RSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "asyncssh/dsa.py:231",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/dsa.py:248",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/encryption.py:359",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/kex.py:137",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/kex_dh.py:800",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "diffie-hellman-group-exchange-sha1 registered with sha1 (hash passed as a value) [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/kex_dh.py:821",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "group14-sha1 kex table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/kex_dh.py:822",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "group1-sha1 kex table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/kex_rsa.py:175",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "rsa1024-sha1 kex table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/known_hosts.py:108",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "hmac.new(salt, host, sha1) for hashed known_hosts [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:182",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "hmac-sha1-etm MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:183",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "hmac-md5-etm MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:186",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "hmac-sha1-96-etm MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:187",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "hmac-md5-96-etm MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:197",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "hmac-sha1 MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:203",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "hmac-md5 MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:206",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "hmac-sha1-96 MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/mac.py:207",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "hmac-md5-96 MAC table entry [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/pbe.py:314",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:417",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "PBKDF1 with md5 for PKCS#5 v1 encryption [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/pbe.py:438",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "PBKDF1 with md5 for decryption [rules v7.1: hash constructor passed as a value]"
+  },
+  {
+   "loc": "asyncssh/pbe.py:484",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:536",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:541",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:541",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:542",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:542",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:544",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:545",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:546",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:547",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:547",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:556",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:565",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/public_key.py:119",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/public_key.py:119",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/public_key.py:534",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/rsa.py:35",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/rsa.py:42",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
   }
  ],
  "audit": {

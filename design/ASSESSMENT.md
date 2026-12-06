@@ -189,3 +189,15 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   as in the SDKs. The fix workflow requests GitHub's OIDC token (`id-token: write`, audience
   `https://api.anthropic.com`) instead of reading an API key secret. Unit-tested with a fake transport; the live
   exchange needs the owner's Console setup.
+- **2026-12-06, rules v7.1 (dev only).** Found while testing the fix workflow: `hmac.new(key, msg, hashlib.sha1)`,
+  `digestmod=hashlib.md5` and `sha1`/`md5` passed as values in algorithm tables were not reported (only calls and
+  `hashes.SHA1` references counted). They are now, and a hash passed to `hmac.new`/`hmac.digest`/`hmac.HMAC` is rated
+  P2, not P0, because HMAC does not rely on collision resistance (still deprecated by IR 8547). A string literal is
+  now suppressed only when a direct hit on the same line names the same algorithm, so `('des-cbc', ..., md5)` keeps
+  its DES. Effect on the labelled sets: 15 new true positives in asyncssh (held-out-2, a dev set since v5), no new
+  false positives, held-out-3/4 unchanged. Published held-out numbers are not changed by this; a v7.x claim needs
+  held-out-5.
+- **2026-12-06, live check of the fix workflow.** First dispatch on the planted MD5 in
+  `tests/fixtures/code/payments.py:7`: the GitHub OIDC token was exchanged (Console: Authenticated, service account
+  `qready-fix`), Claude answered, and correctly declined (NO_SAFE_CHANGE: the checksum may be compared with stored
+  values). `examples/ai-fix-demo/webhook.py` is a case where the change is safe (sign and verify in one module).

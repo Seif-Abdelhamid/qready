@@ -169,6 +169,28 @@ def test_declared_non_security_hash_is_tracked_not_p0():
     assert "declared non-security use" in fs[0].message and "NIST IR 8547" in fs[0].message
 
 
+def test_hash_passed_to_hmac_is_found_and_rated_p2_not_p0():
+    from qready.findings import code_findings
+
+    src = (
+        "import hashlib, hmac\n"
+        "a = hmac.new(k, m, hashlib.sha1).hexdigest()\n"
+        "b = hmac.new(k, m, digestmod=hashlib.md5)\n"
+        "c = hmac.digest(k, m, hashlib.sha256)\n"
+        "table = {'sha1': hashlib.sha1}\n"
+        "d = hashlib.sha1(m)\n"
+    )
+    us = scan_text(src, "python")
+    assert [(u.line, u.algo.name, u.note) for u in us] == [
+        (2, "SHA-1", "hmac"),
+        (3, "MD5", "hmac"),
+        (5, "SHA-1", ""),
+        (6, "SHA-1", ""),
+    ]
+    assert [f.priority for f in code_findings(us)] == ["P2", "P2", "P0", "P0"]
+    assert "HMAC" in code_findings(us)[0].message
+
+
 def test_list_token_keeps_pin_off_the_command_line(monkeypatch):
     import subprocess
 

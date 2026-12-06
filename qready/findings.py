@@ -175,6 +175,20 @@ def code_findings(usages: list[Usage]) -> list[Finding]:
                     a.transition,
                 )
             )
+        elif a.status == BROKEN and a.primitive == "hash" and u.note == "hmac":
+            # HMAC security rests on the hash being a PRF, not on collision resistance, so HMAC-SHA1/MD5 is not
+            # broken today; it is still deprecated for all uses by IR 8547 and leaves FIPS modules after 2030.
+            out.append(
+                Finding(
+                    "P2",
+                    "code",
+                    where,
+                    a.name,
+                    f"{a.name} as an HMAC hash ({u.api}): not broken today (HMAC does not need collision resistance), "
+                    "but deprecated by NIST IR 8547; move to HMAC-SHA-256",
+                    a.transition,
+                )
+            )
         elif a.status == BROKEN:
             out.append(Finding("P0", "code", where, a.name, f"{a.name} in use ({u.api})", a.transition))
         elif a.status == VULNERABLE and a.classical_bits is not None and a.classical_bits < 112:
