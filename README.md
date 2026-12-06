@@ -1,5 +1,8 @@
 # qready
 
+**Website and live demo: https://seif-abdelhamid.github.io/qready/.** The demo runs the real package in your
+browser, so you can check your own browser's key exchange or analyze a certificate or code with no install.
+
 **A quantum-readiness crypto inventory.** qready finds where quantum-vulnerable cryptography lives
 in TLS endpoints you own, in source code, in certificate files and in PKCS#11 HSM tokens. It writes
 one CycloneDX 1.6 **CBOM** (cryptographic bill of materials) and a migration plan ordered the way
@@ -129,6 +132,33 @@ The lab run produces 46 findings (9 P0, 5 P1, 22 P2, 10 P3) and a 50-component C
 against the CycloneDX 1.6 schema. **These are synthetic lab results**: they show the checks behave
 as designed, not how common these states are in real deployments. CI runs the same lab in a
 Debian 13 container (OpenSSL 3.5) on every push.
+
+## Real-world findings (measured 2026-12-06)
+
+Three measurements, all reproducible with the scripts in `bench/` (raw results in `bench/results/`):
+
+| What | Result |
+|---|---|
+| **Top-100 websites** ([Tranco list Y82ZG](https://tranco-list.eu/list/Y82ZG), 2026-12-05), `bench/web_survey.py` | 76 answered on the domain or `www.`. **48 of 76 (63%) negotiate hybrid X25519MLKEM768** with a modern client; 28 do not. **0 of 76 use a post-quantum certificate**: leaf keys are RSA-2048 (40), ECDSA P-256 (34), P-384 (1), RSA-4096 (1). 9 of 76 still answer with TLS 1.2. |
+| **Certificate Transparency**, newest 4,000 entries of Cloudflare's Nimbus2026 log, `bench/ct_sample.py` | **4,000 of 4,000 quantum-vulnerable**: RSA-2048 3,011 (75%), ECDSA P-384 526, P-256 382, RSA-4096 74, RSA-3072 7. 98% are valid for 47 days or less. |
+| **18 open-source security libraries** (JWT/JOSE, SSH, ACME, PKI; Python, Go, Java, JS), `bench/oss_survey.py` | 133 crypto call sites outside tests, 87 quantum-vulnerable, 46 MD5/SHA-1/RC4/3DES, **0 post-quantum**. |
+
+**How to read them.** Key exchange on the web is well under way, mostly where large CDNs and browsers
+already ship ML-KEM hybrids. Signatures have not started anywhere we looked. That is the split
+qready's P1/P2 priorities describe.
+
+Limits:
+- The website survey is one vantage point (New Jersey), at one time, using OpenSSL 4.1's three ML-KEM
+  hybrids. CDNs can answer differently elsewhere.
+- 24 of the 100 Tranco entries are CDN or DNS infrastructure that served no HTTPS on the domain or its `www`.
+- In the code survey a call site is an inventory entry, not a vulnerability. Most SHA-1 hits are
+  certificate key IDs (allowed by RFC 5280) or a deliberately bundled legacy TLS stack (cfssl's scanner).
+- Projects with few or zero hits (jjwt, java-jwt, node-jsonwebtoken, Caddy) choose algorithms
+  through variables or wrapper libraries, which pattern matching cannot see.
+
+**Authorization.** The website survey was a one-time, read-only run: three ClientHellos per site, the
+same ones a modern browser sends, sequential with a pause, no vulnerability testing. It was approved
+by the project owner and recorded before it ran. The CT and code surveys read public data only.
 
 ## Measured results: source scanner on real code
 

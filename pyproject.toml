@@ -26,7 +26,7 @@ markers = ["lab: needs OpenSSL >= 3.5 (ML-KEM/ML-DSA) and the local lab (set QRE
 line-length = 130
 target-version = "py312"
 # planted insecure code the scanner must find
-extend-exclude = ["tests/fixtures"]
+extend-exclude = ["tests/fixtures", "docs/samples", "docs/py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]

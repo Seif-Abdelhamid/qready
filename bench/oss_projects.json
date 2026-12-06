@@ -1,0 +1,20 @@
+[
+ {"repo": "paramiko/paramiko", "tag": "3.5.1", "lang": "Python", "what": "SSH library"},
+ {"repo": "jpadilla/pyjwt", "tag": "2.10.1", "lang": "Python", "what": "JWT library"},
+ {"repo": "latchset/jwcrypto", "tag": "v1.5.6", "lang": "Python", "what": "JOSE library"},
+ {"repo": "mpdavis/python-jose", "tag": "3.3.0", "lang": "Python", "what": "JOSE library"},
+ {"repo": "lepture/authlib", "tag": "v1.3.2", "lang": "Python", "what": "OAuth/OIDC library"},
+ {"repo": "certbot/certbot", "tag": "v2.11.0", "lang": "Python", "what": "ACME client"},
+ {"repo": "FiloSottile/mkcert", "tag": "v1.4.4", "lang": "Go", "what": "local CA tool"},
+ {"repo": "golang-jwt/jwt", "tag": "v5.2.1", "lang": "Go", "what": "JWT library"},
+ {"repo": "cloudflare/cfssl", "tag": "v1.6.5", "lang": "Go", "what": "PKI toolkit"},
+ {"repo": "smallstep/certificates", "tag": "v0.27.5", "lang": "Go", "what": "private CA"},
+ {"repo": "caddyserver/caddy", "tag": "v2.8.4", "lang": "Go", "what": "web server with automatic TLS"},
+ {"repo": "go-acme/lego", "tag": "v4.19.2", "lang": "Go", "what": "ACME client"},
+ {"repo": "jwtk/jjwt", "tag": "0.12.6", "lang": "Java", "what": "JWT library"},
+ {"repo": "auth0/java-jwt", "tag": "4.4.0", "lang": "Java", "what": "JWT library"},
+ {"repo": "auth0/node-jsonwebtoken", "tag": "v9.0.2", "lang": "JavaScript", "what": "JWT library"},
+ {"repo": "digitalbazaar/forge", "tag": "v1.3.1", "lang": "JavaScript", "what": "TLS/PKI in JS"},
+ {"repo": "panva/jose", "tag": "v5.9.6", "lang": "JavaScript", "what": "JOSE library"},
+ {"repo": "openpgpjs/openpgpjs", "tag": "v6.0.1", "lang": "JavaScript", "what": "OpenPGP library"}
+]

@@ -1,0 +1,67 @@
+{
+ "log": "https://ct.cloudflare.com/logs/nimbus2026/",
+ "tree_size": 6866926962,
+ "sth_timestamp": "2026-12-06T01:23:07.376000+00:00",
+ "range": [
+  6866922962,
+  6866926961
+ ],
+ "entries": 4000,
+ "parse_failures": 0,
+ "leaf_keys": [
+  [
+   "RSA-2048",
+   3011
+  ],
+  [
+   "ECDSA-P-384",
+   526
+  ],
+  [
+   "ECDSA-P-256",
+   382
+  ],
+  [
+   "RSA-4096",
+   74
+  ],
+  [
+   "RSA-3072",
+   7
+  ]
+ ],
+ "signature_families": [
+  [
+   "RSA",
+   3107
+  ],
+  [
+   "ECDSA",
+   893
+  ]
+ ],
+ "key_status": [
+  [
+   "quantum-vulnerable",
+   4000
+  ]
+ ],
+ "validity": [
+  [
+   "<=47 days",
+   3932
+  ],
+  [
+   "<=100 days",
+   64
+  ],
+  [
+   ">200 days",
+   2
+  ],
+  [
+   "<=200 days",
+   2
+  ]
+ ]
+}

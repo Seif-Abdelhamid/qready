@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qready: quantum-readiness crypto inventory</title>
+    <meta
+      name="description"
+      content="Find the RSA and elliptic-curve cryptography a quantum computer (or a new attack) could break, in TLS, certificates, code and HSMs. Live demo runs in your browser."
+    />
+    <meta property="og:title" content="qready: is your cryptography ready for what comes next?" />
+    <meta
+      property="og:description"
+      content="On Dec 2, 2026 the NSA and eight tech companies urged everyone to move to post-quantum cryptography. qready finds what has to change. Try it in your browser."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Martian+Mono:wght@400&family=Michroma&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232ff6e1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <nav class="top">
+      <div class="wrap">
+        <a class="brand" href="#"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v18M3 12h18" stroke="#2ff6e1" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="#2ff6e1" stroke-opacity=".35" /></svg
+          >QREADY</a
+        >
+        <ul>
+          <li><a href="#why">Why now</a></li>
+          <li><a href="#demo">Live demo</a></li>
+          <li><a href="#results">Findings</a></li>
+          <li><a href="#how">Install</a></li>
+        </ul>
+        <a class="cta-teal" href="https://github.com/Seif-Abdelhamid/qready">Get the code</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-title wrap" aria-label="Quantum-ready? Most are not.">
+        <div class="l1">Quantum-ready?</div>
+        <div class="l2">Most <b>aren't.</b></div>
+      </div>
+      <div class="orb-ring" aria-hidden="true"></div>
+      <div class="orb" aria-hidden="true"></div>
+
+      <aside class="hud" aria-live="polite">
+        <div class="hud-card">
+          <div class="ttl">Your browser <i>live</i></div>
+          <div id="bv-big">Checking…</div>
+          <div id="bv-kex">&nbsp;</div>
+          <div class="legend" id="bv-note" style="display: block">
+            Asks pq.cloudflareresearch.com which key exchange your browser just used. Nothing stored.
+          </div>
+        </div>
+        <div class="hud-card">
+          <div class="ttl">Top-100 sites <i>measured</i></div>
+          <div class="kpis">
+            <div class="kpi">
+              <small>Hybrid ML-KEM</small><b><span class="hybrid">48</span><em> / 76</em></b>
+            </div>
+            <div class="kpi">
+              <small>PQ certificates</small><b><span class="vuln">0</span><em> / 76</em></b>
+            </div>
+          </div>
+          <div class="minibars" id="hud-kex"></div>
+        </div>
+        <div class="hud-card">
+          <div class="ttl">4,000 newest certificates <i>CT log</i></div>
+          <div class="heat" id="heat" aria-label="100 cells, each 1% of the sample"></div>
+          <div class="legend">
+            <span class="r">RSA</span><span class="e">ECDSA</span><span class="p">post-quantum (0)</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="hero-bottom">
+        <div class="wrap">
+          <div>
+            <p class="lede">
+              On <strong>December 2, 2026</strong> the NSA and eight of the largest tech companies told organizations to
+              move off RSA and elliptic-curve cryptography <strong>as soon as possible</strong>. qready finds every
+              place that has to change in TLS, certificates, source code and HSMs, then ranks what to fix first.
+            </p>
+            <div class="buttons">
+              <a class="btn primary" href="#demo">Try it live</a>
+              <a class="btn" href="#results">See the data</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="strip">
+      <div class="wrap">
+        <div class="clock">
+          <div class="when">NIST IR 8547 · 112-bit RSA / ECC deprecated after 2030</div>
+          <div class="num" id="c2030">—</div>
+          <p>
+            RSA-2048 is that 112-bit case, and it is still the key in 75% of the new public certificates we sampled.
+          </p>
+        </div>
+        <div class="clock">
+          <div class="when">All quantum-vulnerable public-key crypto disallowed after 2035</div>
+          <div class="num" id="c2035">—</div>
+          <p>Certificate authorities, HSM keys and firmware signing keys take years to replace.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="why" class="reveal">
+      <div class="wrap">
+        <div class="eyebrow">Why now</div>
+        <h2>The warning went out<br /><span class="o">December 2, 2026</span></h2>
+        <p class="sub">
+          Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed a US government advisory to
+          move to NIST's post-quantum standards and accelerate the migration. The government said there is no immediate,
+          widespread threat, but asked for faster upgrades.
+        </p>
+        <p class="quote">"Assume anything that uses RSA or Elliptic Curve cryptography."</p>
+        <p class="cite">
+          Matthew Prince, Cloudflare CEO, on X, Dec 2–3, 2026, as reported by
+          <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html">CNBC</a>
+          and <a href="https://qz.com/cloudflare-ceo-prince-do-not-ignore-encryption-warning-120326">Quartz</a>
+        </p>
+
+        <div class="rail">
+          <div class="feat on">
+            <div class="ico">
+              <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16M7 7l10 10" /></svg>
+            </div>
+            <span class="num">01</span>
+            <h3>Key exchange</h3>
+            <p>Hybrid ML-KEM or not? Three handshakes per endpoint, including the TLS 1.2 fallback trap.</p>
+            <span class="arrow">↘</span>
+          </div>
+          <div class="feat">
+            <div class="ico">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="1" />
+                <path d="M8 10h8M8 14h5" />
+              </svg>
+            </div>
+            <span class="num">02</span>
+            <h3>Certificates</h3>
+            <p>RSA, ECDSA or ML-DSA; CAs valid past 2035; SHA-1; expiring soon.</p>
+            <span class="arrow">↘</span>
+          </div>
+          <div class="feat">
+            <div class="ico">
+              <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg>
+            </div>
+            <span class="num">03</span>
+            <h3>Source code</h3>
+            <p>Every crypto call with file and line in Python, Go, Java and JavaScript.</p>
+            <span class="arrow">↘</span>
+          </div>
+          <div class="feat">
+            <div class="ico">
+              <svg viewBox="0 0 24 24">
+                <rect x="5" y="9" width="14" height="11" rx="1" />
+                <path d="M8 9V6a4 4 0 018 0v3" />
+              </svg>
+            </div>
+            <span class="num">04</span>
+            <h3>HSM keys</h3>
+            <p>PKCS#11 token inventory: key types, sizes, never-extractable flags.</p>
+            <span class="arrow">↘</span>
+          </div>
+          <div class="feat">
+            <div class="ico">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 4h9l3 3v13H6z" />
+                <path d="M9 11h6M9 15h6" />
+              </svg>
+            </div>
+            <span class="num">05</span>
+            <h3>One CBOM</h3>
+            <p>CycloneDX 1.6 cryptographic bill of materials plus a P0–P3 migration plan.</p>
+            <span class="arrow">↘</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="reveal">
+      <div class="wrap center">
+        <div class="eyebrow">Live demo · runs in your browser</div>
+        <h2>Check something <span class="o">yourself</span></h2>
+        <p class="sub">
+          This page runs the real qready Python package, the same code the tests and CI check, inside your browser with
+          Pyodide. Nothing you paste leaves your machine. Not technical? Pick a sample.
+        </p>
+        <div class="btabs" role="tablist">
+          <button class="btab" role="tab" aria-selected="true" data-mode="cert">Certificate</button>
+          <button class="btab" role="tab" aria-selected="false" data-mode="code">Source code</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="demo">
+          <div class="panel">
+            <div class="samples" id="samples"></div>
+            <label for="input" class="drop" id="hint">Paste a PEM certificate (or drop a .pem/.crt file here).</label>
+            <textarea id="input" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+            <div class="row">
+              <select id="lang" hidden aria-label="Language">
+                <option value="python">Python</option>
+                <option value="go">Go</option>
+                <option value="java">Java</option>
+                <option value="js">JavaScript / TypeScript</option>
+              </select>
+              <button class="btn primary" id="run">Analyze</button>
+              <span class="status" id="status">Loading the qready engine…</span>
+            </div>
+          </div>
+          <div class="panel out" id="out">
+            <div class="empty">
+              Results appear here: a plain-English verdict for each item,<br />the migration priority, and a
+              downloadable CycloneDX CBOM.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="reveal">
+      <div class="wrap">
+        <div class="eyebrow">Measured · December 6, 2026</div>
+        <h2>Key exchange is moving.<br /><span class="o">Signatures haven't started.</span></h2>
+        <p class="sub">Three independent measurements, reproducible with the scripts in the repository.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="fig">
+              <span class="hybrid" id="s-pq">48</span><small> / <span id="s-reach">76</span></small>
+            </div>
+            <div class="cap">
+              top-100 websites (Tranco) that answered negotiated
+              <strong>hybrid post-quantum key exchange</strong> (X25519MLKEM768).
+            </div>
+            <div class="src">TLS handshakes · <span id="s-when">2026-12-06</span></div>
+          </div>
+          <div class="stat">
+            <div class="fig">
+              <span class="vuln">0</span><small> / <span id="s-certs">76</span></small>
+            </div>
+            <div class="cap">
+              of those sites use a <strong>post-quantum certificate</strong>. Every leaf still signs with RSA or ECDSA.
+            </div>
+            <div class="src">Same survey · leaf certificates</div>
+          </div>
+          <div class="stat">
+            <div class="fig">
+              <span class="vuln" id="ct-v">4,000</span><small> / <span id="ct-n">4,000</span></small>
+            </div>
+            <div class="cap">
+              newest certificates in Cloudflare's public CT log are <strong>quantum-vulnerable</strong>;
+              <span id="ct-rsa">75%</span> are RSA-2048.
+            </div>
+            <div class="src">CT log Nimbus2026 · public data</div>
+          </div>
+        </div>
+        <div class="charts">
+          <div>
+            <h3>Key exchange a modern client gets</h3>
+            <div id="bars-kex"></div>
+            <h3 style="margin-top: 28px">Leaf certificate keys</h3>
+            <div id="bars-leaf"></div>
+          </div>
+          <div>
+            <h3>18 open-source security libraries</h3>
+            <p class="sub" style="font-size: 14.5px; margin-top: 0">
+              <strong id="oss-sites">133</strong> crypto call sites outside tests in
+              <strong id="oss-proj">18</strong> projects (JWT, JOSE, SSH, ACME, PKI). Post-quantum:
+              <strong class="vuln" id="oss-pq">0</strong>.
+            </p>
+            <div id="bars-oss"></div>
+          </div>
+        </div>
+        <details>
+          <summary>Per-site results (top 100)</summary>
+          <table id="site-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Site</th>
+                <th>Key exchange</th>
+                <th>TLS</th>
+                <th>Leaf key</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+        <p class="caveat">
+          <strong>Read these honestly.</strong> One vantage point (New Jersey) at one time. CDNs can answer differently
+          elsewhere, and results change as sites deploy. 24 of the 100 Tranco entries are CDN or DNS infrastructure that
+          served no HTTPS on the domain or its www. "No post-quantum key exchange" means none of OpenSSL 4.1's ML-KEM
+          hybrids were accepted. In the code survey a call site is an inventory entry, not a vulnerability: many SHA-1
+          uses are certificate key IDs or deliberate legacy-protocol support, and projects that choose algorithms
+          through variables show few hits. The website survey was a single, read-only handshake run per site, done once
+          with the project owner's approval.
+        </p>
+        <div class="proof">
+          <div>
+            <div class="n">ACCURACY</div>
+            <h3>100% precision, held-out</h3>
+            <p>
+              On real open-source code it was not tuned on, all 18 findings were real cryptographic calls; recall was
+              62% before fixing the gaps it exposed.
+              <a href="https://github.com/Seif-Abdelhamid/qready/blob/main/bench/RESULTS.md">Method</a>.
+            </p>
+          </div>
+          <div>
+            <div class="n">LAB</div>
+            <h3>Real PQC, not mocks</h3>
+            <p>
+              CI builds an ML-DSA-87/65 CA, a CRL, a SoftHSM2 token with non-extractable keys and five TLS servers, and
+              checks each verdict on every push.
+            </p>
+          </div>
+          <div>
+            <div class="n">STANDARDS</div>
+            <h3>Schema-valid CBOM</h3>
+            <p>
+              CycloneDX 1.6 output validated against the official schema in tests, with NIST categories and IR 8547
+              dates on every algorithm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="reveal">
+      <div class="wrap">
+        <div class="eyebrow">Use it on your own systems</div>
+        <h2>One command.<br /><span class="o">One inventory.</span></h2>
+        <div class="split">
+          <pre><span class="cm"># Python 3.12+, OpenSSL 3.5+ for TLS checks</span>
+<span class="kw">pip install</span> git+https://github.com/Seif-Abdelhamid/qready
+
+<span class="kw">qready scan</span> --tls api.internal:443 \
+            --code ./src \
+            --certs /etc/pki \
+            --pkcs11-module libsofthsm2.so --token signing \
+            --cbom cbom.json --report plan.md \
+            --fail-on P1   <span class="cm"># CI gate</span></pre>
+          <div>
+            <p class="sub" style="font-size: 15.5px">
+              A migration plan in four priorities: <span class="prio P0">P0</span> broken today (MD5/SHA-1, RSA-1024,
+              expiring certificates), <span class="prio P1">P1</span> quantum-vulnerable key exchange,
+              <span class="prio P2">P2</span> signatures, CAs and HSM keys, <span class="prio P3">P3</span> already
+              post-quantum. Plus a CBOM your other tools can read.
+            </p>
+            <p class="sub" style="font-size: 15.5px">
+              Only scan systems you own or are authorized to test. Targets are taken literally: no ranges, at most 256
+              per run.
+            </p>
+            <div class="buttons">
+              <a class="btn primary" href="https://github.com/Seif-Abdelhamid/qready">Read the code</a
+              ><a class="btn" href="https://github.com/Seif-Abdelhamid/qready#limitations">Limitations</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Built by <a href="https://github.com/Seif-Abdelhamid">Seif Abdelhamid</a> · MIT license · independent project;
+          the companies named here did not review or endorse it.
+        </p>
+        <ul>
+          <li>
+            NIST IR 8547 (ipd),
+            <a href="https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf"
+              >Transition to Post-Quantum Cryptography Standards</a
+            >, Tables 2–4 · FIPS <a href="https://csrc.nist.gov/pubs/fips/203/final">203</a> /
+            <a href="https://csrc.nist.gov/pubs/fips/204/final">204</a>
+          </li>
+          <li>
+            <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html">CNBC</a>
+            and
+            <a
+              href="https://thequantuminsider.com/2026/12/03/leading-tech-companies-back-faster-shift-to-post-quantum-cryptography/"
+              >The Quantum Insider</a
+            >
+            on the Dec 2 joint statement
+          </li>
+          <li>
+            <a href="https://tranco-list.eu/list/Y82ZG">Tranco list Y82ZG</a> ·
+            <a href="https://ct.cloudflare.com/logs/nimbus2026/">Cloudflare Nimbus2026 CT log</a> · browser check via
+            <a href="https://pq.cloudflareresearch.com/">pq.cloudflareresearch.com</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

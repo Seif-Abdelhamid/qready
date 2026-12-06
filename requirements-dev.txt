@@ -5,3 +5,4 @@ pytest-cov==7.1.0
 referencing==0.37.0
 ruff==0.17.6
 pip-audit==2.10.1
+cryptography==51.0.1

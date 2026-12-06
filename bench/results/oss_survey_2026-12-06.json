@@ -1,0 +1,456 @@
+[
+ {
+  "repo": "paramiko/paramiko",
+  "tag": "3.5.1",
+  "lang": "Python",
+  "what": "SSH library",
+  "sha256": "364658d3cabb7bf5a9e4dbbf7fdb8f9ef646c6af06a15c5a2cf8305666d5635a",
+  "call_sites": 16,
+  "quantum_vulnerable": 12,
+  "classically_broken": 4,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "SHA-1",
+    4
+   ],
+   [
+    "ECDSA",
+    4
+   ],
+   [
+    "RSA",
+    3
+   ],
+   [
+    "X25519",
+    2
+   ],
+   [
+    "P-256",
+    2
+   ],
+   [
+    "DSA",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "jpadilla/pyjwt",
+  "tag": "2.10.1",
+  "lang": "Python",
+  "what": "JWT library",
+  "sha256": "f48fa1fe8305d417ec3b1f9ad68d9c45db1f944da557d48e75e35947553e662b",
+  "call_sites": 4,
+  "quantum_vulnerable": 4,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    4
+   ]
+  ]
+ },
+ {
+  "repo": "latchset/jwcrypto",
+  "tag": "v1.5.6",
+  "lang": "Python",
+  "what": "JOSE library",
+  "sha256": "14f0673131e3612cdef22c81b84db4c32a9ee4d94c0053579c92e3af613ab51f",
+  "call_sites": 16,
+  "quantum_vulnerable": 14,
+  "classically_broken": 2,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    10
+   ],
+   [
+    "ECDSA",
+    3
+   ],
+   [
+    "SHA-1",
+    2
+   ],
+   [
+    "P-256",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "mpdavis/python-jose",
+  "tag": "3.3.0",
+  "lang": "Python",
+  "what": "JOSE library",
+  "sha256": "046843dc7dd8ddb66642d045b20be47d8d50bbd4181de23827bf692a22e464ff",
+  "call_sites": 9,
+  "quantum_vulnerable": 7,
+  "classically_broken": 2,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    5
+   ],
+   [
+    "ECDSA",
+    2
+   ],
+   [
+    "SHA-1",
+    2
+   ]
+  ]
+ },
+ {
+  "repo": "lepture/authlib",
+  "tag": "v1.3.2",
+  "lang": "Python",
+  "what": "OAuth/OIDC library",
+  "sha256": "8a6a7e4bc869491cafac524ec32e9f22ecb5de97801033b7b1e75a0824d5bf6f",
+  "call_sites": 17,
+  "quantum_vulnerable": 11,
+  "classically_broken": 6,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    9
+   ],
+   [
+    "SHA-1",
+    6
+   ],
+   [
+    "P-256",
+    1
+   ],
+   [
+    "ECDSA",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "certbot/certbot",
+  "tag": "v2.11.0",
+  "lang": "Python",
+  "what": "ACME client",
+  "sha256": "93764a18e0b19fe5fc7471a02a2df1937c40eb65c86b3f9ea11b40416c1541dc",
+  "call_sites": 4,
+  "quantum_vulnerable": 1,
+  "classically_broken": 3,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "MD5",
+    2
+   ],
+   [
+    "ECDSA",
+    1
+   ],
+   [
+    "SHA-1",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "FiloSottile/mkcert",
+  "tag": "v1.4.4",
+  "lang": "Go",
+  "what": "local CA tool",
+  "sha256": "32bd5519581bf0b03f53e5b22721692b99f39ab5b161dc27532c51eafa512ca9",
+  "call_sites": 5,
+  "quantum_vulnerable": 3,
+  "classically_broken": 2,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "SHA-1",
+    2
+   ],
+   [
+    "ECDSA-P-256",
+    1
+   ],
+   [
+    "RSA-3072",
+    1
+   ],
+   [
+    "RSA-2048",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "golang-jwt/jwt",
+  "tag": "v5.2.1",
+  "lang": "Go",
+  "what": "JWT library",
+  "sha256": "76d1c81a7cd38ed03309f770f60ac3417f16c75b4c53a0c01bb783863783fef0",
+  "call_sites": 7,
+  "quantum_vulnerable": 7,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    4
+   ],
+   [
+    "ECDSA",
+    2
+   ],
+   [
+    "Ed25519",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "cloudflare/cfssl",
+  "tag": "v1.6.5",
+  "lang": "Go",
+  "what": "PKI toolkit",
+  "sha256": "b682452402f403b6ee668bb042bd9b753fe48df84fa7a18a1c32606ffd4918af",
+  "call_sites": 35,
+  "quantum_vulnerable": 13,
+  "classically_broken": 22,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "SHA-1",
+    12
+   ],
+   [
+    "MD5",
+    8
+   ],
+   [
+    "RSA",
+    5
+   ],
+   [
+    "ECDSA-P-256",
+    2
+   ],
+   [
+    "ECDSA",
+    2
+   ],
+   [
+    "RC4",
+    1
+   ],
+   [
+    "DES",
+    1
+   ],
+   [
+    "Ed25519",
+    1
+   ],
+   [
+    "ECDSA-P224",
+    1
+   ],
+   [
+    "ECDSA-P-384",
+    1
+   ],
+   [
+    "ECDSA-P-521",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "smallstep/certificates",
+  "tag": "v0.27.5",
+  "lang": "Go",
+  "what": "private CA",
+  "sha256": "286b7f50ceee3d7cbaf2d5011fae9b90e5c93e7caf2f2a8fc6003e9a977b9beb",
+  "call_sites": 6,
+  "quantum_vulnerable": 5,
+  "classically_broken": 1,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "ECDSA",
+    1
+   ],
+   [
+    "RSA",
+    1
+   ],
+   [
+    "Ed25519",
+    1
+   ],
+   [
+    "SHA-1",
+    1
+   ],
+   [
+    "P-256",
+    1
+   ],
+   [
+    "ECDSA-P-256",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "caddyserver/caddy",
+  "tag": "v2.8.4",
+  "lang": "Go",
+  "what": "web server with automatic TLS",
+  "sha256": "5c2e95ad9e688a18dd9d9099c8c132331e01e0bebd401183e8d9123372cf4fcc",
+  "call_sites": 0,
+  "quantum_vulnerable": 0,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": []
+ },
+ {
+  "repo": "go-acme/lego",
+  "tag": "v4.19.2",
+  "lang": "Go",
+  "what": "ACME client",
+  "sha256": "c6741f3ae0f17370b1b400ed170fd070575c55ba6bc2aa71d90738f3f0a719d9",
+  "call_sites": 10,
+  "quantum_vulnerable": 6,
+  "classically_broken": 4,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "SHA-1",
+    3
+   ],
+   [
+    "ECDSA-P-256",
+    1
+   ],
+   [
+    "ECDSA-P-384",
+    1
+   ],
+   [
+    "RSA-2048",
+    1
+   ],
+   [
+    "RSA-3072",
+    1
+   ],
+   [
+    "RSA-4096",
+    1
+   ],
+   [
+    "RSA-8192",
+    1
+   ],
+   [
+    "MD5",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "jwtk/jjwt",
+  "tag": "0.12.6",
+  "lang": "Java",
+  "what": "JWT library",
+  "sha256": "1023282268572528d0f35b24b226fc26e022e584ad53f2d9ac115c835caa9280",
+  "call_sites": 0,
+  "quantum_vulnerable": 0,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": []
+ },
+ {
+  "repo": "auth0/java-jwt",
+  "tag": "4.4.0",
+  "lang": "Java",
+  "what": "JWT library",
+  "sha256": "dc5d9809df1e6cc094e9ccf8e793d7ea5b5388b057eb35640e7f7c59e843b48c",
+  "call_sites": 0,
+  "quantum_vulnerable": 0,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": []
+ },
+ {
+  "repo": "auth0/node-jsonwebtoken",
+  "tag": "v9.0.2",
+  "lang": "JavaScript",
+  "what": "JWT library",
+  "sha256": "c2a715ebc072de24809539e8074c3de04b7e86c4f1608f7c59cc2047dd0b78be",
+  "call_sites": 0,
+  "quantum_vulnerable": 0,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": []
+ },
+ {
+  "repo": "digitalbazaar/forge",
+  "tag": "v1.3.1",
+  "lang": "JavaScript",
+  "what": "TLS/PKI in JS",
+  "sha256": "b330b05ef109a00fc96ae188a3a9ac6c9053a511957a5c9534f7635fefee45a2",
+  "call_sites": 2,
+  "quantum_vulnerable": 2,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    2
+   ]
+  ]
+ },
+ {
+  "repo": "panva/jose",
+  "tag": "v5.9.6",
+  "lang": "JavaScript",
+  "what": "JOSE library",
+  "sha256": "79b53cccc297742cc90c87e641eb886c67fb2be8b3ffdedd85183938ad65e02f",
+  "call_sites": 1,
+  "quantum_vulnerable": 1,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "ECDSA",
+    1
+   ]
+  ]
+ },
+ {
+  "repo": "openpgpjs/openpgpjs",
+  "tag": "v6.0.1",
+  "lang": "JavaScript",
+  "what": "OpenPGP library",
+  "sha256": "5f69336881122e340c6dbacb0c452e1570554c2111f029e1ef0a734c72dedbd3",
+  "call_sites": 1,
+  "quantum_vulnerable": 1,
+  "classically_broken": 0,
+  "post_quantum": 0,
+  "algorithms": [
+   [
+    "RSA",
+    1
+   ]
+  ]
+ }
+]
