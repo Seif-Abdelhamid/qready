@@ -34,7 +34,7 @@ def _stamp_assets() -> None:
     """Point index.html at assets/<file>?v=<content hash> so a cached page never pairs with a newer script."""
     index = DOCS / "index.html"
     html = index.read_text()
-    for asset in ("assets/app.js", "assets/style.css"):
+    for asset in ("assets/app.js", "assets/style.css", "assets/globe.js"):
         digest = hashlib.sha256((DOCS / asset).read_bytes()).hexdigest()[:16]
         html = re.sub(re.escape(asset) + r'(\?v=[0-9a-f]*)?"', f'{asset}?v={digest}"', html)
     index.write_text(html)

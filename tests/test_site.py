@@ -39,6 +39,6 @@ def test_nojekyll_so_pages_serves_init_py():
 
 def test_index_references_current_asset_versions():
     html = (ROOT / "docs/index.html").read_text()
-    for asset in ("assets/app.js", "assets/style.css"):
+    for asset in ("assets/app.js", "assets/style.css", "assets/globe.js"):
         digest = hashlib.sha256((ROOT / "docs" / asset).read_bytes()).hexdigest()[:16]
         assert f"{asset}?v={digest}" in html, f"{asset} version is stale: run python scripts/build_site.py"

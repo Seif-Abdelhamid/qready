@@ -19,7 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Martian+Mono:wght@400&family=Michroma&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/style.css?v=12dfe63baee44ec1" />
+    <link rel="stylesheet" href="assets/style.css?v=04ff7e9b71dbd738" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232ff6e1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
@@ -49,8 +49,19 @@
         <div class="l1">Quantum-ready?</div>
         <div class="l2">Most <b>aren't.</b></div>
       </div>
-      <div class="orb-ring" aria-hidden="true"></div>
-      <div class="orb" aria-hidden="true"></div>
+      <div class="globe-wrap">
+        <canvas
+          id="globe"
+          role="img"
+          aria-label="Rotating globe with key exchanges between internet hubs: teal arcs are post-quantum, red arcs are classical and can be recorded now"
+        ></canvas>
+        <div id="globe-tip" class="globe-tip" hidden></div>
+        <div class="globe-legend" aria-hidden="true">
+          <span class="lg-pq">hybrid ML-KEM · 48 of 76 top sites</span>
+          <span class="lg-cl">classical · recordable now</span>
+          <span class="lg-note">drag to spin · hover an arc</span>
+        </div>
+      </div>
 
       <aside class="hud" aria-live="polite">
         <div class="hud-card">
@@ -411,6 +422,10 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script src="assets/globe.js?v=8aabe6e68469e45d"></script>
     <script src="assets/app.js?v=d7c7701ddfeadcab"></script>
   </body>
 </html>
