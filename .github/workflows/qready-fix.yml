@@ -10,7 +10,7 @@
 # One-time setup (repo Settings -> Secrets and variables -> Actions):
 #   variables ANTHROPIC_FEDERATION_RULE_ID (fdrl_...), ANTHROPIC_ORGANIZATION_ID (UUID),
 #             ANTHROPIC_SERVICE_ACCOUNT_ID (svac_...), ANTHROPIC_WORKSPACE_ID (wrkspc_..., optional)
-#             QREADY_APP_ID (the GitHub App's ID)
+#             QREADY_APP_CLIENT_ID (the GitHub App's Client ID, Iv23...)
 #   secret    QREADY_APP_PRIVATE_KEY (the App's private key, .pem contents)
 # The App needs Contents: read & write and Pull requests: read & write on this repository.
 name: qready fix
@@ -102,7 +102,7 @@ jobs:
         id: app
         uses: actions/create-github-app-token@v3.4.0
         with:
-          app-id: ${{ vars.QREADY_APP_ID }}
+          client-id: ${{ vars.QREADY_APP_CLIENT_ID }}
           private-key: ${{ secrets.QREADY_APP_PRIVATE_KEY }}
 
       - name: Open the pull request as the App

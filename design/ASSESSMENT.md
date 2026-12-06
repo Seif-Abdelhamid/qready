@@ -201,3 +201,7 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   `tests/fixtures/code/payments.py:7`: the GitHub OIDC token was exchanged (Console: Authenticated, service account
   `qready-fix`), Claude answered, and correctly declined (NO_SAFE_CHANGE: the checksum may be compared with stored
   values). `examples/ai-fix-demo/webhook.py` is a case where the change is safe (sign and verify in one module).
+- **2026-12-06, end-to-end PR verified.** Dispatching *qready fix* on `examples/ai-fix-demo/webhook.py:13`: GitHub
+  OIDC token exchanged for a Claude token (no stored key), Claude proposed HMAC-SHA256, qready validated it (finding
+  gone, no new P0/P1), and the `qready-bot` GitHub App opened PR #1 with a one-line diff. The App token step now
+  uses `client-id` (the `app-id` input is deprecated).

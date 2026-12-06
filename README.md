@@ -125,7 +125,7 @@ Setup: in the Claude Console, *Workload identity*, *Connect workload*, *GitHub A
 `repo:OWNER/REPO:ref:refs/heads/main` and the claim `workflow` = `qready fix`; then add the repository variables
 `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` (and
 `ANTHROPIC_WORKSPACE_ID` if the rule covers several workspaces). For the pull request, create a GitHub App with
-*Contents* and *Pull requests* read & write, install it on the repository, and add the variable `QREADY_APP_ID` and
+*Contents* and *Pull requests* read & write, install it on the repository, and add the variable `QREADY_APP_CLIENT_ID` (the App's Client ID) and
 the secret `QREADY_APP_PRIVATE_KEY`. Locally, `qready suggest` uses `ANTHROPIC_API_KEY` or the same federation
 variables.
 
