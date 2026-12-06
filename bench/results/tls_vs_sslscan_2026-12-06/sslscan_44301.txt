@@ -1,0 +1,109 @@
+Version: 2.1.5
+OpenSSL 3.5.10 1 Dec 2026
+
+Connected to 127.0.0.1
+
+Testing SSL server 127.0.0.1 on port 44301 using SNI name 127.0.0.1
+
+  SSL/TLS Protocols:
+SSLv2     disabled
+SSLv3     disabled
+TLSv1.0   disabled
+TLSv1.1   disabled
+TLSv1.2   enabled
+TLSv1.3   enabled
+
+  TLS Fallback SCSV:
+Server supports TLS Fallback SCSV
+
+  TLS renegotiation:
+Session renegotiation not supported
+
+  TLS Compression:
+Compression disabled
+
+  Heartbleed:
+TLSv1.3 not vulnerable to heartbleed
+TLSv1.2 not vulnerable to heartbleed
+
+  Supported Server Cipher(s):
+Preferred TLSv1.3  128 bits  TLS_AES_128_GCM_SHA256        Curve 25519 DHE 253
+Accepted  TLSv1.3  256 bits  TLS_AES_256_GCM_SHA384        Curve 25519 DHE 253
+Accepted  TLSv1.3  256 bits  TLS_CHACHA20_POLY1305_SHA256  Curve 25519 DHE 253
+Preferred TLSv1.2  256 bits  ECDHE-ECDSA-AES256-GCM-SHA384 Curve 25519 DHE 253
+Accepted  TLSv1.2  256 bits  ECDHE-ECDSA-CHACHA20-POLY1305 Curve 25519 DHE 253
+Accepted  TLSv1.2  128 bits  ECDHE-ECDSA-AES128-GCM-SHA256 Curve 25519 DHE 253
+Accepted  TLSv1.2  256 bits  ECDHE-ECDSA-AES256-SHA384     Curve 25519 DHE 253
+Accepted  TLSv1.2  128 bits  ECDHE-ECDSA-AES128-SHA256     Curve 25519 DHE 253
+Accepted  TLSv1.2  256 bits  ECDHE-ECDSA-AES256-SHA        Curve 25519 DHE 253
+Accepted  TLSv1.2  128 bits  ECDHE-ECDSA-AES128-SHA        Curve 25519 DHE 253
+
+  Server Key Exchange Group(s):
+TLSv1.3  128 bits  secp256r1 (NIST P-256)
+TLSv1.3  128 bits  x25519
+TLSv1.2  128 bits  secp256r1 (NIST P-256)
+
+  SSL Certificate: 
+    Certificate blob:
+-----BEGIN CERTIFICATE-----
+MIICrTCCAZWgAwIBAgIUQjyld8SBx+RVdgejeKCckelxqTMwDQYJKoZIhvcNAQEL
+BQAwLTETMBEGA1UECgwKcXJlYWR5IGxhYjEWMBQGA1UEAwwNY2xhc3NpY2FsLWlu
+dDAeFw0yNjEyMDYxOTU5MDBaFw0yNzAzMDYxOTU5MDBaMCsxEzARBgNVBAoMCnFy
+ZWFkeSBsYWIxFDASBgNVBAMMC2NsYXNzaWMubGFiMFkwEwYHKoZIzj0CAQYIKoZI
+zj0DAQcDQgAEKk+golsEuWEdQwbStqtyKmY/HG2GE74IecD8vei+qIaO4Z3ghtvx
+RM+gJUYP5wCL7zbJNmMxPaglguqZFXJV/aOBkTCBjjAJBgNVHRMEAjAAMA4GA1Ud
+DwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAcBgNVHREEFTATggtjbGFz
+c2ljLmxhYocEfwAAATAdBgNVHQ4EFgQUztDwJ+ijLL5Y1dSrErjhLRt8YOIwHwYD
+VR0jBBgwFoAU4qS/lUxCQHof4W0s46wLE+7AK0EwDQYJKoZIhvcNAQELBQADggEB
+AHMJPVOjdtuZPl2PgeKp/X/WDsdm7XWI6C0kXCkC++K9yTpeJEyeFRF6unoUtEsv
+nvyEWwmMcocphnuGzK1nueUCNaD7LbsdHHl7/TESlOx5vbfpQ1NUHRagJMr2/f7l
+NtpQbO8/CN8fMJxTmtfw0stPd6/wZQ5H7zRMB7x1DUfkAsMiPMQw/eh4328ILR54
+jwlno0E+5600Ri+rLdnR91rkfpMFG8CltT/LKi2EgS53Hflhuu3MOl1wsfa35z7G
+W/BkHoNebBTF2A5ax93iJnoWl+OO+pS/PRYSB1Phz8STDSXg449fjYeA+3wT3Bz5
+5vNKkzliyWT8CnWLZe/WxmQ=
+-----END CERTIFICATE-----
+    Version: 2
+    Serial Number: 42:3c:a5:77:c4:81:c7:e4:55:76:07:a3:78:a0:9c:91:e9:71:a9:33
+    Signature Algorithm: sha256WithRSAEncryption
+    Issuer: /O=qready lab/CN=classical-int
+    Not valid before: Dec  6 19:59:00 2026 GMT
+    Not valid after: Mar  6 19:59:00 2027 GMT
+    Subject: /O=qready lab/CN=classic.lab
+    Public Key Algorithm: NULL
+    EC Public Key:
+      Public-Key: (256 bit)
+      pub:
+          04:2a:4f:a0:a2:5b:04:b9:61:1d:43:06:d2:b6:ab:
+          72:2a:66:3f:1c:6d:86:13:be:08:79:c0:fc:bd:e8:
+          be:a8:86:8e:e1:9d:e0:86:db:f1:44:cf:a0:25:46:
+          0f:e7:00:8b:ef:36:c9:36:63:31:3d:a8:25:82:ea:
+          99:15:72:55:fd
+      ASN1 OID: prime256v1
+      NIST CURVE: P-256
+    X509v3 Extensions:
+      X509v3 Basic Constraints: 
+        CA:FALSE
+      X509v3 Key Usage: critical
+        Digital Signature
+      X509v3 Extended Key Usage: 
+        TLS Web Server Authentication
+      X509v3 Subject Alternative Name: 
+        DNS:classic.lab, IP Address:127.0.0.1
+      X509v3 Subject Key Identifier: 
+        CE:D0:F0:27:E8:A3:2C:BE:58:D5:D4:AB:12:B8:E1:2D:1B:7C:60:E2
+      X509v3 Authority Key Identifier: 
+        E2:A4:BF:95:4C:42:40:7A:1F:E1:6D:2C:E3:AC:0B:13:EE:C0:2B:41
+  Verify m:
+    unable to get local issuer certificate
+
+  SSL Certificate:
+Signature Algorithm: sha256WithRSAEncryption
+ECC Curve Name:      prime256v1
+ECC Key Strength:    128
+
+Subject:  classic.lab
+Altnames: DNS:classic.lab, IP Address:127.0.0.1
+Issuer:   classical-int
+
+Not valid before: Dec  6 19:59:00 2026 GMT
+Not valid after:  Mar  6 19:59:00 2027 GMT

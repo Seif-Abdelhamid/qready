@@ -47,7 +47,7 @@
    "loc": "src/joserfc/_rfc7518/jwe_algs.py:323",
    "algo": "SHA-1",
    "label": "tp",
-   "note": ""
+   "note": "second hashes.SHA1() in padding.OAEP(MGF1(SHA1), SHA1)"
   },
   {
    "loc": "src/joserfc/_rfc7518/jwe_algs.py:329",
@@ -84,6 +84,30 @@
    "algo": "RSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/rsa_key.py:51",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from JWK numbers [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/rsa_key.py:54",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA private key from JWK numbers [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/rsa_key.py:66",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA private key from JWK numbers [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/rsa_key.py:94",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from JWK numbers [rules v8, found first by CBOMkit]"
   }
  ],
  "audit": {

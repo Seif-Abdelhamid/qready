@@ -362,6 +362,18 @@
    "note": ""
   },
   {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:59",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "BouncyCastle Ed25519Signer [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:61",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": "BouncyCastle Ed448Signer [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:68",
    "algo": "Ed25519",
    "label": "tp",
@@ -434,6 +446,18 @@
    "note": ""
   },
   {
+   "loc": "src/main/java/com/jcraft/jsch/jce/BlowfishCBC.java:63",
+   "algo": "Blowfish",
+   "label": "tp",
+   "note": "Blowfish-CBC cipher [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/BlowfishCTR.java:63",
+   "algo": "Blowfish",
+   "label": "tp",
+   "note": "Blowfish-CTR cipher [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "src/main/java/com/jcraft/jsch/jce/DH.java:52",
    "algo": "DH",
    "label": "tp",
@@ -456,6 +480,12 @@
    "algo": "ECDH",
    "label": "tp",
    "note": "name corrected (X25519 -> ECDH) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ECDHN.java:67",
+   "algo": "ECDSA",
+   "label": "tp-mislabeled",
+   "note": "EC KeyFactory used for ECDH, reported as ECDSA [rules v8, found first by CBOMkit]"
   },
   {
    "loc": "src/main/java/com/jcraft/jsch/jce/KeyPairGenDSA.java:48",
@@ -528,6 +558,12 @@
    "algo": "ECDSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java:59",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "EC KeyFactory for ECDSA signatures [rules v8, found first by CBOMkit]"
   },
   {
    "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:50",

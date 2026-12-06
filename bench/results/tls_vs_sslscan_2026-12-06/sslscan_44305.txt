@@ -1,0 +1,131 @@
+Version: 2.1.5
+OpenSSL 3.5.10 1 Dec 2026
+
+Connected to 127.0.0.1
+
+Testing SSL server 127.0.0.1 on port 44305 using SNI name 127.0.0.1
+
+  SSL/TLS Protocols:
+SSLv2     disabled
+SSLv3     disabled
+TLSv1.0   disabled
+TLSv1.1   disabled
+TLSv1.2   enabled
+TLSv1.3   disabled
+
+  TLS Fallback SCSV:
+Server supports TLS Fallback SCSV
+
+  TLS renegotiation:
+Session renegotiation not supported
+
+  TLS Compression:
+Compression disabled
+
+  Heartbleed:
+TLSv1.2 not vulnerable to heartbleed
+
+  Supported Server Cipher(s):
+Preferred TLSv1.2  256 bits  ECDHE-RSA-AES256-GCM-SHA384   Curve P-256 DHE 256
+Accepted  TLSv1.2  256 bits  DHE-RSA-AES256-GCM-SHA384     DHE 2048 bits
+Accepted  TLSv1.2  256 bits  ECDHE-RSA-CHACHA20-POLY1305   Curve P-256 DHE 256
+Accepted  TLSv1.2  256 bits  DHE-RSA-CHACHA20-POLY1305     DHE 2048 bits
+Accepted  TLSv1.2  128 bits  ECDHE-RSA-AES128-GCM-SHA256   Curve P-256 DHE 256
+Accepted  TLSv1.2  128 bits  DHE-RSA-AES128-GCM-SHA256     DHE 2048 bits
+Accepted  TLSv1.2  256 bits  ECDHE-RSA-AES256-SHA384       Curve P-256 DHE 256
+Accepted  TLSv1.2  256 bits  DHE-RSA-AES256-SHA256         DHE 2048 bits
+Accepted  TLSv1.2  128 bits  ECDHE-RSA-AES128-SHA256       Curve P-256 DHE 256
+Accepted  TLSv1.2  128 bits  DHE-RSA-AES128-SHA256         DHE 2048 bits
+Accepted  TLSv1.2  256 bits  ECDHE-RSA-AES256-SHA          Curve P-256 DHE 256
+Accepted  TLSv1.2  256 bits  DHE-RSA-AES256-SHA            DHE 2048 bits
+Accepted  TLSv1.2  128 bits  ECDHE-RSA-AES128-SHA          Curve P-256 DHE 256
+Accepted  TLSv1.2  128 bits  DHE-RSA-AES128-SHA            DHE 2048 bits
+Accepted  TLSv1.2  256 bits  AES256-GCM-SHA384            
+Accepted  TLSv1.2  128 bits  AES128-GCM-SHA256            
+Accepted  TLSv1.2  256 bits  AES256-SHA256                
+Accepted  TLSv1.2  128 bits  AES128-SHA256                
+Accepted  TLSv1.2  256 bits  AES256-SHA                   
+Accepted  TLSv1.2  128 bits  AES128-SHA                   
+
+  Server Key Exchange Group(s):
+TLSv1.2  128 bits  secp256r1 (NIST P-256)
+
+  SSL Certificate: 
+    Certificate blob:
+-----BEGIN CERTIFICATE-----
+MIIDdTCCAl2gAwIBAgIUQjyld8SBx+RVdgejeKCckelxqTYwDQYJKoZIhvcNAQEL
+BQAwLTETMBEGA1UECgwKcXJlYWR5IGxhYjEWMBQGA1UEAwwNY2xhc3NpY2FsLWlu
+dDAeFw0yNjEyMDYxOTU5MDBaFw0yNzAzMDYxOTU5MDBaMCkxEzARBgNVBAoMCnFy
+ZWFkeSBsYWIxEjAQBgNVBAMMCXRsczEyLmxhYjCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBALjzSyJy8kJNKOweofBsvVlNRRFk9HVvTgNyjjQhfs6tQWbg
+GTKUoWpl9wj+gbUFCFd/HfIqYfLmeMJb7cZphrfFVY2wRYK1OZK46iefAj7fj/+x
+rqUUK7WathnUIPdWnkAsDQEcTr/Jjtao9Vf66UzLPM/03OsjSoUpAut0Qt/rlbz8
+42hrwo+C4An2fnZCjfhknIbsAxOKxcGeNZe8oZRqpxA6HofpXkmScnauIB1VCZbF
+BH889hLkuRbGZn0SWHdGrE2M18JA2f6tNs0kOEm8tRbuDzu29MUaobLwy+rBgBLV
+NeKlMCPcFdOmtMEY+8WUxQ9ENeEmkrZxgiGcV80CAwEAAaOBkDCBjTAJBgNVHRME
+AjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAbBgNVHREE
+FDASggpsZWdhY3kubGFihwR/AAABMB0GA1UdDgQWBBRh/s3imIj7hRiguVu5daRn
+/yu+MjAfBgNVHSMEGDAWgBTipL+VTEJAeh/hbSzjrAsT7sArQTANBgkqhkiG9w0B
+AQsFAAOCAQEAs7xf7PEwDtYMFKcja5XwVsk4PbOCuxQojzwAxvvP7cvYezGCKIIF
+GFZBHFKxib350WucP5+ftp4vYl+fQ19K9MrSEJkKAFm7YfW1oxiZQkCEgswC3CTK
+HEYS+rs0EEfc85/cSTLPvxLNkAXVPJUcV0fPNtp2FKW4/jAkMH48UmUwphMdZDv4
+TafXnuUwTjrthGZ7Fqw/3+bvff2YX+Y2l+N3FSCP6kckaXWbxrbxm3ln/iXW6DAm
+7dhcTiWpLGoYzqcYkLwIZR0d/FwOpExUodxhYqvjJ90qcGvKyRrRG6PM5z0AUSdz
+bS+mkKWkNnKUOURh2K9QqFJ6ziJAuRpqBg==
+-----END CERTIFICATE-----
+    Version: 2
+    Serial Number: 42:3c:a5:77:c4:81:c7:e4:55:76:07:a3:78:a0:9c:91:e9:71:a9:36
+    Signature Algorithm: sha256WithRSAEncryption
+    Issuer: /O=qready lab/CN=classical-int
+    Not valid before: Dec  6 19:59:00 2026 GMT
+    Not valid after: Mar  6 19:59:00 2027 GMT
+    Subject: /O=qready lab/CN=tls12.lab
+    Public Key Algorithm: NULL
+    RSA Public Key: (2048 bit)
+      RSA Public-Key: (2048 bit)
+      Modulus:
+          00:b8:f3:4b:22:72:f2:42:4d:28:ec:1e:a1:f0:6c:
+          bd:59:4d:45:11:64:f4:75:6f:4e:03:72:8e:34:21:
+          7e:ce:ad:41:66:e0:19:32:94:a1:6a:65:f7:08:fe:
+          81:b5:05:08:57:7f:1d:f2:2a:61:f2:e6:78:c2:5b:
+          ed:c6:69:86:b7:c5:55:8d:b0:45:82:b5:39:92:b8:
+          ea:27:9f:02:3e:df:8f:ff:b1:ae:a5:14:2b:b5:9a:
+          b6:19:d4:20:f7:56:9e:40:2c:0d:01:1c:4e:bf:c9:
+          8e:d6:a8:f5:57:fa:e9:4c:cb:3c:cf:f4:dc:eb:23:
+          4a:85:29:02:eb:74:42:df:eb:95:bc:fc:e3:68:6b:
+          c2:8f:82:e0:09:f6:7e:76:42:8d:f8:64:9c:86:ec:
+          03:13:8a:c5:c1:9e:35:97:bc:a1:94:6a:a7:10:3a:
+          1e:87:e9:5e:49:92:72:76:ae:20:1d:55:09:96:c5:
+          04:7f:3c:f6:12:e4:b9:16:c6:66:7d:12:58:77:46:
+          ac:4d:8c:d7:c2:40:d9:fe:ad:36:cd:24:38:49:bc:
+          b5:16:ee:0f:3b:b6:f4:c5:1a:a1:b2:f0:cb:ea:c1:
+          80:12:d5:35:e2:a5:30:23:dc:15:d3:a6:b4:c1:18:
+          fb:c5:94:c5:0f:44:35:e1:26:92:b6:71:82:21:9c:
+          57:cd
+      Exponent: 65537 (0x10001)
+    X509v3 Extensions:
+      X509v3 Basic Constraints: 
+        CA:FALSE
+      X509v3 Key Usage: critical
+        Digital Signature
+      X509v3 Extended Key Usage: 
+        TLS Web Server Authentication
+      X509v3 Subject Alternative Name: 
+        DNS:legacy.lab, IP Address:127.0.0.1
+      X509v3 Subject Key Identifier: 
+        61:FE:CD:E2:98:88:FB:85:18:A0:B9:5B:B9:75:A4:67:FF:2B:BE:32
+      X509v3 Authority Key Identifier: 
+        E2:A4:BF:95:4C:42:40:7A:1F:E1:6D:2C:E3:AC:0B:13:EE:C0:2B:41
+  Verify m:
+    unable to get local issuer certificate
+
+  SSL Certificate:
+Signature Algorithm: sha256WithRSAEncryption
+RSA Key Strength:    2048
+
+Subject:  tls12.lab
+Altnames: DNS:legacy.lab, IP Address:127.0.0.1
+Issuer:   classical-int
+
+Not valid before: Dec  6 19:59:00 2026 GMT
+Not valid after:  Mar  6 19:59:00 2027 GMT

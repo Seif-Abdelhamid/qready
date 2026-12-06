@@ -1,0 +1,121 @@
+{
+  "scope": {
+    "TLS endpoints": 5,
+    "source call sites": 0,
+    "certificate files": 0,
+    "HSM keys": 0,
+    "dependency manifests": 0
+  },
+  "findings": [
+    {
+      "priority": "P0",
+      "source": "tls",
+      "location": "127.0.0.1:44304",
+      "asset": "cert CN=expiring.lab,O=qready lab",
+      "message": "expires in 4 days (2026-12-11); renew",
+      "transition": "",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P1",
+      "source": "tls",
+      "location": "127.0.0.1:44301",
+      "asset": "key exchange",
+      "message": "no ML-KEM hybrid key exchange (negotiates X25519; protocol TLSv1.3); recorded traffic is exposed to harvest-now-decrypt-later",
+      "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P1",
+      "source": "tls",
+      "location": "127.0.0.1:44305",
+      "asset": "key exchange",
+      "message": "no ML-KEM hybrid key exchange (negotiates prime256v1; protocol TLSv1.2; a client offering only ML-KEM groups fell back to DH-2048); recorded traffic is exposed to harvest-now-decrypt-later; hybrid ML-KEM groups need TLS 1.3",
+      "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P2",
+      "source": "tls",
+      "location": "127.0.0.1:44301",
+      "asset": "cert CN=classic.lab,O=qready lab",
+      "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+      "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P2",
+      "source": "tls",
+      "location": "127.0.0.1:44303",
+      "asset": "cert CN=hybridkex.lab,O=qready lab",
+      "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+      "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P2",
+      "source": "tls",
+      "location": "127.0.0.1:44304",
+      "asset": "cert CN=expiring.lab,O=qready lab",
+      "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+      "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P2",
+      "source": "tls",
+      "location": "127.0.0.1:44305",
+      "asset": "cert CN=tls12.lab,O=qready lab",
+      "message": "leaf key RSA-2048 is quantum-vulnerable",
+      "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P3",
+      "source": "tls",
+      "location": "127.0.0.1:44302",
+      "asset": "cert CN=pqc.lab,O=qready lab",
+      "message": "ML-DSA-65 key (quantum-safe)",
+      "transition": "FIPS 204",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P3",
+      "source": "tls",
+      "location": "127.0.0.1:44302",
+      "asset": "key exchange",
+      "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+      "transition": "",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P3",
+      "source": "tls",
+      "location": "127.0.0.1:44303",
+      "asset": "key exchange",
+      "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+      "transition": "",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P3",
+      "source": "tls",
+      "location": "127.0.0.1:44304",
+      "asset": "key exchange",
+      "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+      "transition": "",
+      "confidence": "confirmed",
+      "exception": ""
+    }
+  ]
+}

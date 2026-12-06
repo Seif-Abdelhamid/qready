@@ -26,6 +26,12 @@
    "note": ""
   },
   {
+   "loc": "webauthn/helpers/decoded_public_key_to_cryptography.py:66",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from COSE numbers [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "webauthn/helpers/decoded_public_key_to_cryptography.py:79",
    "algo": "Ed25519",
    "label": "tp",

@@ -1,0 +1,99 @@
+Version: 2.1.5
+OpenSSL 3.5.10 1 Dec 2026
+
+Connected to 127.0.0.1
+
+Testing SSL server 127.0.0.1 on port 44304 using SNI name 127.0.0.1
+
+  SSL/TLS Protocols:
+SSLv2     disabled
+SSLv3     disabled
+TLSv1.0   disabled
+TLSv1.1   disabled
+TLSv1.2   disabled
+TLSv1.3   enabled
+
+  TLS Fallback SCSV:
+Server supports TLS Fallback SCSV
+
+  TLS renegotiation:
+Session renegotiation not supported
+
+  TLS Compression:
+Compression disabled
+
+  Heartbleed:
+TLSv1.3 not vulnerable to heartbleed
+
+  Supported Server Cipher(s):
+Preferred TLSv1.3  128 bits  TLS_AES_128_GCM_SHA256       
+Accepted  TLSv1.3  256 bits  TLS_AES_256_GCM_SHA384       
+Accepted  TLSv1.3  256 bits  TLS_CHACHA20_POLY1305_SHA256 
+
+  Server Key Exchange Group(s):
+TLSv1.3  128 bits  x25519
+
+  SSL Certificate: 
+    Certificate blob:
+-----BEGIN CERTIFICATE-----
+MIICrzCCAZegAwIBAgIUQjyld8SBx+RVdgejeKCckelxqTUwDQYJKoZIhvcNAQEL
+BQAwLTETMBEGA1UECgwKcXJlYWR5IGxhYjEWMBQGA1UEAwwNY2xhc3NpY2FsLWlu
+dDAeFw0yNjEyMDYxOTU5MDBaFw0yNjEyMTExOTU5MDBaMCwxEzARBgNVBAoMCnFy
+ZWFkeSBsYWIxFTATBgNVBAMMDGV4cGlyaW5nLmxhYjBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABISOiS+9cfIqrgLpvw7hnz2eVE40L18AXIVL+1aLfV4uaedDXAk3
+U9FJs8O8wml/PzNVO+Jwc4z7llUh9SZ2g3ejgZIwgY8wCQYDVR0TBAIwADAOBgNV
+HQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwHQYDVR0RBBYwFIIMZXhw
+aXJpbmcubGFihwR/AAABMB0GA1UdDgQWBBTyX2rDnTW63ww3rH44PD9YvCrNETAf
+BgNVHSMEGDAWgBTipL+VTEJAeh/hbSzjrAsT7sArQTANBgkqhkiG9w0BAQsFAAOC
+AQEAEtazd2h1Dm4JfTyB9GyxjD7fpKNoxf947okXxlgGfh9GVXYJfzO8VirWACZ5
+u6S/nQFDvMDUZ1JPGrNIjyZxLVF22AmIzZKvxjRYqJwna5CjpjkwsHCZS5ejvLuQ
+XTSXMfGyaUzbZGIvfvWQLyrIgiPq0mLSdGnKDRNLZwkEeue0zf4Rtg4NOFx7amzI
+B5lGmwMo/h41aSzroKDCdJj5RFEFdtaXGISOvzPx2R7cVPmiY/dGsdaxOwozkC4O
+zj3a5Ils0wN2RV6Fk4Ta7COf0e3blbYGC+kRNe6cn1ikzVtza6Dj6JOvQBWd2aDG
+es5E2ITG3ZHTTkQxBWusy5E0kg==
+-----END CERTIFICATE-----
+    Version: 2
+    Serial Number: 42:3c:a5:77:c4:81:c7:e4:55:76:07:a3:78:a0:9c:91:e9:71:a9:35
+    Signature Algorithm: sha256WithRSAEncryption
+    Issuer: /O=qready lab/CN=classical-int
+    Not valid before: Dec  6 19:59:00 2026 GMT
+    Not valid after: Dec 11 19:59:00 2026 GMT
+    Subject: /O=qready lab/CN=expiring.lab
+    Public Key Algorithm: NULL
+    EC Public Key:
+      Public-Key: (256 bit)
+      pub:
+          04:84:8e:89:2f:bd:71:f2:2a:ae:02:e9:bf:0e:e1:
+          9f:3d:9e:54:4e:34:2f:5f:00:5c:85:4b:fb:56:8b:
+          7d:5e:2e:69:e7:43:5c:09:37:53:d1:49:b3:c3:bc:
+          c2:69:7f:3f:33:55:3b:e2:70:73:8c:fb:96:55:21:
+          f5:26:76:83:77
+      ASN1 OID: prime256v1
+      NIST CURVE: P-256
+    X509v3 Extensions:
+      X509v3 Basic Constraints: 
+        CA:FALSE
+      X509v3 Key Usage: critical
+        Digital Signature
+      X509v3 Extended Key Usage: 
+        TLS Web Server Authentication
+      X509v3 Subject Alternative Name: 
+        DNS:expiring.lab, IP Address:127.0.0.1
+      X509v3 Subject Key Identifier: 
+        F2:5F:6A:C3:9D:35:BA:DF:0C:37:AC:7E:38:3C:3F:58:BC:2A:CD:11
+      X509v3 Authority Key Identifier: 
+        E2:A4:BF:95:4C:42:40:7A:1F:E1:6D:2C:E3:AC:0B:13:EE:C0:2B:41
+  Verify m:
+    unable to get local issuer certificate
+
+  SSL Certificate:
+Signature Algorithm: sha256WithRSAEncryption
+ECC Curve Name:      prime256v1
+ECC Key Strength:    128
+
+Subject:  expiring.lab
+Altnames: DNS:expiring.lab, IP Address:127.0.0.1
+Issuer:   classical-int
+
+Not valid before: Dec  6 19:59:00 2026 GMT
+Not valid after:  Dec 11 19:59:00 2026 GMT

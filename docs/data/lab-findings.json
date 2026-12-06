@@ -142,6 +142,16 @@
       "source": "tls",
       "location": "127.0.0.1:44305",
       "asset": "key exchange",
+      "message": "accepts static-RSA key transport (AES256-GCM-SHA384): no forward secrecy, so anyone who later obtains the server key, by theft or a quantum computer, decrypts every recorded session; disable TLS_RSA_* suites",
+      "transition": "removed from TLS 1.3 (RFC 8446); RSA deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P1",
+      "source": "tls",
+      "location": "127.0.0.1:44305",
+      "asset": "key exchange",
       "message": "no ML-KEM hybrid key exchange (negotiates prime256v1; protocol TLSv1.2; a client offering only ML-KEM groups fell back to DH-2048); recorded traffic is exposed to harvest-now-decrypt-later; hybrid ML-KEM groups need TLS 1.3",
       "transition": "deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
       "confidence": "confirmed",
@@ -593,6 +603,16 @@
       "location": "127.0.0.1:44304",
       "asset": "key exchange",
       "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+      "transition": "",
+      "confidence": "confirmed",
+      "exception": ""
+    },
+    {
+      "priority": "P3",
+      "source": "tls",
+      "location": "127.0.0.1:44305",
+      "asset": "key exchange",
+      "message": "accepts finite-field DHE (2048-bit, DHE-RSA-AES256-GCM-SHA384): quantum-vulnerable like ECDH and has no ML-KEM hybrid; tracked with the key-exchange finding",
       "transition": "",
       "confidence": "confirmed",
       "exception": ""

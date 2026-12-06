@@ -115,3 +115,80 @@ v7 fixes the held-out-4 gaps: X-Wing, Tink's `ecdsa`/`ed25519`/`mldsa` packages,
 On the three earlier rounds, now development sets, v7 scores: held-out-2 P 97.5% / R 100%, held-out-3 P 100% /
 R 99.5%, held-out-4 P 99.0% / R 99.0%. **These are tuned numbers, not claims.** The published accuracy stays at
 v6 on held-out-4 until a fresh held-out-5 is pinned and scanned.
+
+## Hands-on comparison: CBOMkit and sslscan (2026-12-06, backlog B7)
+
+### Source code: qready vs IBM CBOMkit (sonar-cryptography)
+
+**Setup.** The official image `ghcr.io/cbomkit/cbomkit-action:v2.3.0` (sonar-cryptography 1.7.0 line) on the 17
+labelled Python, Java and Go projects from held-out sets 2 to 4, source only (`CBOMKIT_JAVA_REQUIRE_BUILD=false`;
+qready does not build either). Command per project:
+
+    docker run --rm --platform linux/amd64 -v "$SRC":/ws:ro -v "$OUT":/out -e GITHUB_WORKSPACE=/ws \
+      -e GITHUB_OUTPUT=/out/gh_output -e CBOMKIT_OUTPUT_DIR=/out -e CBOMKIT_GENERATE_MODULE_CBOMS=false \
+      -e CBOMKIT_JAVA_REQUIRE_BUILD=false ghcr.io/cbomkit/cbomkit-action:v2.3.0
+
+`bench/compare_cbomkit.py` scores both tools against the same ground truth: qready's committed labels plus every
+CBOMkit-only site, each reviewed by hand in `bench/reviews/cbomkit-review.json` (the script refuses to run while a
+CBOMkit site is unreviewed). Scope is what qready inventories: public-key, broken or deprecated, and post-quantum
+algorithms; CBOMkit's 122 strong-symmetric sites (AES, SHA-2, HMAC-SHA-2, ...) are counted but left out.
+Output: `bench/results/cbomkit_compare_2026-12-06.json`.
+
+| | qready (rules v7.1) | CBOMkit v2.3.0 |
+|---|---|---|
+| Projects completed | 17 of 17 | 16 of 17 (smbj: `StackOverflowError`, also with `-Xss512m` and a 1 GB stack ulimit) |
+| In-scope sites reported (16 projects) | 457 | 121 |
+| Precision | 98.9% (5 fp) | 100% (1 site with the wrong algorithm: an ML-KEM key reported as Ed25519/X25519) |
+| Found, of 496 sites whose algorithm is visible at the call site | 452 (91.1%) | 118 (23.8%) |
+| Found, of 163 sites whose algorithm is not visible (`key.sign(...)`, wrappers) | 0 (out of reach by design) | 3 |
+| Found by both / only one | 79 both; 373 only qready | 42 only CBOMkit |
+
+**Where CBOMkit is ahead.** It inventories strong symmetric crypto too, follows some values through code (3
+`generic` calls resolved; `getKeyFactory(KeyAlgorithm.RSA)` constants resolved), and found 42 real sites qready
+misses: pyca `RSAPublicNumbers`/`RSAPrivateNumbers`/`DSAPublicNumbers` key construction (Python), Java
+`KeyFactory.getInstance("EC")` and keys built through constants, BouncyCastle `Ed25519Signer`/`Ed448Signer`,
+Blowfish and `Mac.getInstance("HmacSHA1")`. These are backlog B14.
+
+**Where qready is ahead.** About four times the coverage of visible algorithm choices, Go coverage (CBOMkit found
+42 of 182 Go sites, qready 173), weak hashes and legacy ciphers in Python tables, and no crashes.
+
+**Why these numbers favour qready, and how much to trust them.** (1) The ground truth began from qready's labels
+and audit greps, written in qready's API vocabulary; CBOMkit-only finds were added, but a site neither tool nor the
+greps found is not counted. (2) qready's rules were tuned on these projects (they are development sets now); its
+independent number remains the held-out-4 result above. (3) CBOMkit's README says Java results improve when the
+project is built first; this run is source only, as is qready's. Treat the table as a like-for-like snapshot of
+the two tools on the same code, not as an accuracy claim for either.
+
+### TLS: qready vs sslscan 2.1.5
+
+**Setup.** `bench/tls_vs_sslscan.sh` in `debian:trixie` (OpenSSL 3.5.10, sslscan 2.1.5 from Debian): start the
+five lab servers, run `sslscan --show-certificate` on each, then one `qready scan`. Raw output:
+`bench/results/tls_vs_sslscan_2026-12-06/`.
+
+| Lab server | Truth | sslscan 2.1.5 | qready |
+|---|---|---|---|
+| 44301 classic | X25519 / P-256 only, ECDSA P-256 leaf, RSA chain | groups x25519 + P-256, all suites; leaf key type shown as `NULL` | P1 no ML-KEM; P2 ECDSA-P-256 leaf (Chrome) |
+| 44302 pqc | X25519MLKEM768, ML-DSA-65 chain | **every protocol "disabled"**, no suites or groups; reads the ML-DSA-65 certificate | P3 X25519MLKEM768; P3 ML-DSA-65 key |
+| 44303 hybridkex | X25519MLKEM768 + X25519 | **lists only x25519** | P3 X25519MLKEM768; P2 P-256 leaf |
+| 44304 expiring | as 44303, expires in 5 days | lists only x25519; shows the dates | P0 expires in 4 days; P3 X25519MLKEM768 |
+| 44305 tls12 | TLS 1.2 only, P-256, RSA-2048 | every suite incl. DHE-2048 and static-RSA key transport (`AES256-SHA`, ...) | P1 no ML-KEM; P2 RSA-2048 |
+
+sslscan does not see post-quantum key exchange at all, which is the question a migration starts with. It is the
+better tool for a full cipher-suite inventory. At the time of this run qready did not flag static-RSA key transport
+or finite-field DHE on TLS 1.2 servers; it does since B15 (same day), using two extra TLS 1.2 handshakes.
+
+## Rules v8 (development numbers only, 2026-12-06)
+
+v8 adds what the CBOMkit comparison exposed (backlog B14): pyca `RSAPublicNumbers`/`RSAPrivateNumbers`/
+`DSAPublicNumbers`/`DSAPrivateNumbers` key construction, Java `KeyFactory.getInstance("EC"|"Ed25519"|...)`,
+BouncyCastle `new Ed25519Signer()`/`new Ed448Signer()`, `Cipher.getInstance("Blowfish/...")` (64-bit block,
+Sweet32) and `Mac.getInstance("HmacSHA1"|"HmacMD5")` (rated P2 like Python HMAC). An RSA use inferred from a padding
+object is no longer reported a second time when the same call expression already reports the key
+(`RSAPublicNumbers(...).public_key().verify(..., padding.PKCS1v15(), ...)`). Rules v7.1 (same day) added hash
+constructors passed as values (`hmac.new(k, m, hashlib.sha1)`, algorithm tables) and HMAC-aware priority.
+
+Development scores after relabelling with the reviewed CBOMkit sites: held-out-2 P 97.7% / R 100%, held-out-3
+P 100% / R 99.5%, held-out-4 P 99.0% / R 99.0% (`bench/results/heldout{2,3,4}_rules-v8_dev.json`). With v8 the
+comparison script reports 99 sites found by both tools and 22 found only by CBOMkit (sites reached through
+constants such as `getKeyFactory(KeyAlgorithm.RSA)`, plus data-flow cases). The table above is the v7.1 snapshot.
+None of this is an accuracy claim: the published number stays at v6 on held-out-4 until held-out-5.

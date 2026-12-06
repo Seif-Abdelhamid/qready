@@ -230,6 +230,12 @@
    "note": ""
   },
   {
+   "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyFile.java:345",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "HMAC-SHA1 MAC over the PuTTY key file [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/V1PuTTYSecretKeyDerivationFunction.java:35",
    "algo": "SHA-1",
    "label": "tp",

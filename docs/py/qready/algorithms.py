@@ -242,6 +242,12 @@ _SYMMETRIC = {
     "des": ("DES", "block-cipher", BROKEN, "broken (56-bit key); replace now"),
     "3des": ("3DES", "block-cipher", BROKEN, "disallowed for encryption after 2023 (SP 800-131A)"),
     "rc4": ("RC4", "stream-cipher", BROKEN, "broken; replace now"),
+    "blowfish": (
+        "Blowfish",
+        "block-cipher",
+        BROKEN,
+        "64-bit block (birthday attacks after ~32 GB, Sweet32); not NIST approved; replace with AES",
+    ),
     "sha256": ("SHA-256", "hash", SYMMETRIC, "no PQC change needed"),
     "sha384": ("SHA-384", "hash", SYMMETRIC, "no PQC change needed"),
     "sha512": ("SHA-512", "hash", SYMMETRIC, "no PQC change needed"),

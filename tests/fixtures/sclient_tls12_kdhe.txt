@@ -1,0 +1,86 @@
+Connecting to 127.0.0.1
+depth=0 O=qready lab, CN=tls12.lab
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 O=qready lab, CN=tls12.lab
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 O=qready lab, CN=tls12.lab
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:O=qready lab, CN=tls12.lab
+   i:O=qready lab, CN=classical-int
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  6 20:05:54 2026 GMT; NotAfter: Mar  6 20:05:54 2027 GMT
+-----BEGIN CERTIFICATE-----
+MIIDdTCCAl2gAwIBAgIUMHSTGx9St+krJmvtNh55uKgOoRQwDQYJKoZIhvcNAQEL
+BQAwLTETMBEGA1UECgwKcXJlYWR5IGxhYjEWMBQGA1UEAwwNY2xhc3NpY2FsLWlu
+dDAeFw0yNjEyMDYyMDA1NTRaFw0yNzAzMDYyMDA1NTRaMCkxEzARBgNVBAoMCnFy
+ZWFkeSBsYWIxEjAQBgNVBAMMCXRsczEyLmxhYjCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBAN6Y9BGkDG8Y9sO3MMvo9GX4lz0ZhMU+fRResUcDufR6RV46
+4sUB7IpJ8fnEZZcNZC9LsPHHvjmBoiqteK0l5Bnj5MneGlmq6vU+/Zvdo+euzPXr
+n2CsfuPL2loFbfYrJt93HX3aA4clt9LSYHFiVEl+r+fbSMdwRc/HPk9T4q7LXk4z
+Mzb4cDt0cveuNUucF2f60cMcKKSFxBQrduCBp2yUsGAZ+5AxCliNMKoN1ULSxzog
+06GDU6XjUPNNy6jjV+S4NcHcA1bDZ0TzA2WzZRMY6ryuX95KpejNRBA8Q7Jc734x
+ftM6xdQ0Rm4O1JO1VNISNJyQw4X5KPZJFanq50MCAwEAAaOBkDCBjTAJBgNVHRME
+AjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAbBgNVHREE
+FDASggpsZWdhY3kubGFihwR/AAABMB0GA1UdDgQWBBSLWZzTIlwmlA0IaR6AZenc
+ocTQHzAfBgNVHSMEGDAWgBTl/T2lG5uIm2fSZdZtVPDY3BGjKDANBgkqhkiG9w0B
+AQsFAAOCAQEAdfbeaOFiLbHW2OceviKzyaNNYxdFSbklBXeObe5JxssIUluXGCRW
+DAQMAe8V5A0yfVZKi7OSqBIkg065Ih/7X+LGOo+sFKC47lWccnQ0bPTMXLpwrjWe
+BewIamaaJiHfefRe9a8RZ5KIgP1zJTcqSpt4dK2N8yYkWDMAR1SgOtI0m98L3llj
+shQUi4fUuqwLtk9yTIV78oc8zGKLO9DpmynIsk7yu+xXhCORcfUheu5EelfnuQyI
+hPS+0mHhH+62Zm+wSsEoKQTXJq9zp/GZeMYLc1wi7ciKbXWvRHr/ITNyyyUmh0JY
+qOyYupMhrWbA2U6uSEtuWmSsxw0Ka8sMmg==
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=O=qready lab, CN=tls12.lab
+issuer=O=qready lab, CN=classical-int
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: DH, 2048 bits
+---
+SSL handshake has read 2005 bytes and written 533 bytes
+Verification error: unable to verify the first certificate
+---
+New, TLSv1.2, Cipher is DHE-RSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : DHE-RSA-AES256-GCM-SHA384
+    Session-ID: 3EA90B40B20926B1D776C6F5FD512B437FD6111D5F5A0AD70BFCAC04E509313B
+    Session-ID-ctx: 
+    Master-Key: 9E484B47D013F40FE797C3A1C143351245F0F9243B6B1FE7E1D12B4D24C53DEBE6CA8D1B3A48AC78D317931F9B1CE38F
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - 14 be b6 04 90 cf 22 d3-5d 68 23 0b 63 7c e4 59   ......".]h#.c|.Y
+    0010 - 3e 51 00 fc 15 1b 76 5f-37 10 bd a9 06 9c d8 af   >Q....v_7.......
+    0020 - d7 53 ef bd 19 81 a6 b1-e6 0e 82 a3 47 02 e4 72   .S..........G..r
+    0030 - 40 43 82 51 b1 29 1e 9e-db 87 48 9d 4a 0b 12 4d   @C.Q.)....H.J..M
+    0040 - 2a 25 42 6e 72 21 bb 70-ce 7f 43 43 2d b0 30 d0   *%Bnr!.p..CC-.0.
+    0050 - 01 9f 6d 5c 83 94 89 f3-b1 52 0f d6 da 82 6f aa   ..m\.....R....o.
+    0060 - 5b b4 84 5c c1 79 45 5c-59 23 e2 50 67 f5 81 4f   [..\.yE\Y#.Pg..O
+    0070 - bf 35 85 83 b6 f1 b5 92-5c f7 37 2d 32 21 64 e6   .5......\.7-2!d.
+    0080 - f2 91 fb 81 ca 94 5c 3c-ee 22 4e 7c 07 7d b9 0c   ......\<."N|.}..
+    0090 - 4c 6e 7a 39 f0 c7 74 27-a7 ab d4 28 85 62 e2 5d   Lnz9..t'...(.b.]
+    00a0 - 78 53 44 d0 3a 3d 0f 2f-0a d0 1c fa dd 7b 2b 9a   xSD.:=./.....{+.
+
+    Start Time: 1796587556
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: yes
+---
+DONE

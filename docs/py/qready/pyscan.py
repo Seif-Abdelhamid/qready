@@ -116,6 +116,11 @@ RULES: dict[str, Rule] = {
     f"{C}.ec.ECDSA": (lambda c: classify_public_key("ec", None, "unknown"), None),
     f"{C}.ec.ECDH": (lambda c: ecdh_unknown(), None),
     f"{C}.dsa.generate_private_key": (lambda c: classify_public_key("dsa", c.int(0, "key_size")), None),
+    # keys built from their numbers (JWK/COSE/SSH import): the algorithm is fixed by the class
+    f"{C}.rsa.RSAPublicNumbers": (lambda c: classify_public_key("rsa"), None),
+    f"{C}.rsa.RSAPrivateNumbers": (lambda c: classify_public_key("rsa"), None),
+    f"{C}.dsa.DSAPublicNumbers": (lambda c: classify_public_key("dsa"), None),
+    f"{C}.dsa.DSAPrivateNumbers": (lambda c: classify_public_key("dsa"), None),
     f"{C}.dh.generate_parameters": (
         lambda c: classify_group(f"DH{c.int(1, 'key_size')}") if c.int(1, "key_size") else dh_unknown(),
         None,
@@ -261,11 +266,31 @@ def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Alg
     for n in calls:
         callee_ids.add(id(n.func))
     hmac_ids = _hmac_args(calls, imports)
+    parent: dict[int, ast.AST] = {}
+    for n in ast.walk(tree):
+        for ch in ast.iter_child_nodes(n):
+            parent[id(ch)] = n
+
+    def outer_call(n: ast.AST) -> int | None:
+        """id of the outermost call expression containing ``n`` within its statement (None outside any call)."""
+        top = None
+        cur = parent.get(id(n))
+        while cur is not None and not isinstance(cur, ast.stmt):
+            if isinstance(cur, ast.Call):
+                top = id(cur)
+            cur = parent.get(id(cur))
+        return top
+
+    per_stmt: set[tuple[int, str]] = set()
+    inferred: list[tuple[tuple[int, str], tuple[int, int], tuple[int, str, Algo, str, str]]] = []
     # hashes.SHA1 is also used uncalled (as a class passed to a constructor), so attribute references count too
     refs = [n for n in ast.walk(tree) if isinstance(n, ast.Attribute | ast.Name) and id(n) not in callee_ids]
-    for node, func, args, kwargs in [(n, n.func, n.args, {k.arg: k.value for k in n.keywords if k.arg}) for n in calls] + [
+    candidates = [(n, n.func, n.args, {k.arg: k.value for k in n.keywords if k.arg}) for n in calls] + [
         (n, n, [], {}) for n in refs
-    ]:
+    ]
+    # source order, so the per-statement de-duplication below keeps the first (outermost-left) report
+    candidates.sort(key=lambda c: (c[0].lineno, c[0].col_offset))
+    for node, func, args, kwargs in candidates:
         res = _resolve(func, imports)
         if not res:
             continue
@@ -291,7 +316,18 @@ def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Alg
             note = note or "algorithm inferred from an RSA padding object"
         line = node.lineno
         text = (lines[line - 1].strip() if 0 < line <= len(lines) else key)[:120]
+        top = outer_call(node)
+        if conf == "inferred" and top is not None:
+            inferred.append(((top, algo.name), (line, node.col_offset), (line, text, algo, conf, note)))
+            continue
+        if top is not None:
+            per_stmt.add((top, algo.name))
         hits.setdefault((line, node.col_offset), (line, text, algo, conf, note))
+    for once, pos, hit in inferred:
+        # an algorithm inferred from a padding object is dropped when the same call expression already reports
+        # it directly: RSAPublicNumbers(...).public_key().verify(sig, msg, padding.PKCS1v15(), ...) is one RSA use
+        if once not in per_stmt:
+            hits.setdefault(pos, hit)
     _literal_hits(tree, lines, hits)
     return [hits[k] for k in sorted(hits)]
 

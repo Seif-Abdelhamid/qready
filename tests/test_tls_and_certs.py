@@ -87,8 +87,28 @@ def test_probe_runs_three_handshakes_and_parses_chain(monkeypatch):
     monkeypatch.setattr(tlsprobe.subprocess, "run", fake_run)
     monkeypatch.setattr(tlsprobe, "parse_pem", lambda pem, openssl: parse_text(fx("x509_classic.lab.txt")))
     ep = probe("127.0.0.1:44302")
-    assert len(calls) == 3 and all("-showcerts" in c for c in calls)
+    assert len(calls) == 5 and all("-showcerts" in c for c in calls)
+    assert [c[c.index("-cipher") + 1] for c in calls[3:]] == ["kRSA:@SECLEVEL=0", "kDHE:@SECLEVEL=0"]
     assert ep.pqc_supported and ep.reachable and len(ep.chain) == len(split_pem(pqc_out)) == 2
+
+
+def test_tls12_static_rsa_and_dhe_are_reported():
+    from qready.findings import endpoint_findings
+    from qready.tlsprobe import Endpoint
+
+    krsa = parse_s_client(fx("sclient_tls12_krsa.txt"))
+    kdhe = parse_s_client(fx("sclient_tls12_kdhe.txt"))
+    assert krsa.ok and krsa.cipher == "AES256-GCM-SHA384" and kdhe.ok and kdhe.group == "DH-2048"
+    ep = Endpoint("lab:44305", "lab", 44305)
+    ep.handshakes = {"default": parse_s_client(fx("sclient_tls12_ecdh.txt")), "rsa_kx": krsa, "dhe": kdhe}
+    fs = {f.message.split(" (")[0]: f.priority for f in endpoint_findings(ep)}
+    assert fs["accepts static-RSA key transport"] == "P1" and fs["accepts finite-field DHE"] == "P3"
+    weak = Handshake(True, "TLSv1.2", "DHE-RSA-AES128-SHA", "DH-1024")
+    ep.handshakes = {"default": parse_s_client(fx("sclient_tls12_ecdh.txt")), "dhe": weak}
+    assert any(f.priority == "P0" and "1024-bit" in f.message for f in endpoint_findings(ep))
+    # refused legacy handshakes (a TLS 1.3-only server) add nothing and do not make a dead host "reachable"
+    ep.handshakes = {"pqc": Handshake(False), "rsa_kx": krsa}
+    assert not ep.reachable
 
 
 def test_probe_timeout(monkeypatch):

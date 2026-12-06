@@ -8,6 +8,13 @@ Each target is probed with ``openssl s_client`` three times:
 3. ``default``: OpenSSL's default group list (hybrid first in OpenSSL >= 3.5), i.e. what a modern
    client actually gets.
 
+When the endpoint answered, two TLS 1.2 checks follow (both are refused by a TLS 1.3-only server):
+
+4. ``rsa_kx``: only static-RSA key-transport suites (``kRSA``). Accepting one means no forward secrecy.
+5. ``dhe``: only finite-field DHE suites (``kDHE``), to see the DH group size.
+
+Both allow ``@SECLEVEL=0`` so that weak parameters are observed rather than refused by the local client.
+
 Targets are explicit ``host:port`` pairs; there is no range or list expansion. Only scan systems you
 own or are authorized to test.
 """
@@ -95,8 +102,8 @@ class Endpoint:
 
     @property
     def reachable(self) -> bool:
-        """True when any handshake completed."""
-        return any(h.ok for h in self.handshakes.values())
+        """True when one of the three main handshakes completed (the TLS 1.2 legacy checks do not count)."""
+        return any(h.ok for k, h in self.handshakes.items() if k in ("pqc", "classical", "default"))
 
 
 def parse_target(target: str) -> tuple[str, int]:
@@ -144,10 +151,17 @@ def parse_s_client(out: str) -> Handshake:
     )
 
 
-def _s_client(openssl: str, host: str, port: int, groups: str | None, timeout: int) -> tuple[Handshake, str]:
+LEGACY = (("rsa_kx", "kRSA:@SECLEVEL=0"), ("dhe", "kDHE:@SECLEVEL=0"))
+
+
+def _s_client(
+    openssl: str, host: str, port: int, groups: str | None, timeout: int, cipher: str | None = None
+) -> tuple[Handshake, str]:
     cmd = [openssl, "s_client", "-connect", f"{host}:{port}", "-servername", host, "-showcerts"]
     if groups:
         cmd += ["-groups", groups]
+    if cipher:
+        cmd += ["-tls1_2", "-cipher", cipher]
     try:
         res = subprocess.run(cmd, input="", capture_output=True, text=True, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:
@@ -168,5 +182,8 @@ def probe(target: str, openssl: str = "openssl", timeout: int = 10) -> Endpoint:
         ep.handshakes[name] = hs
         if hs.ok and not chain_text:
             chain_text = out
+    if ep.reachable:
+        for name, cipher in LEGACY:
+            ep.handshakes[name], _ = _s_client(openssl, host, port, None, timeout, cipher)
     ep.chain = [parse_pem(p, openssl) for p in split_pem(chain_text)]
     return ep

@@ -85,6 +85,10 @@ def _grp(name: str) -> Builder:
     return _const(lambda: classify_group(name))
 
 
+def _java_hmac(m: re.Match) -> Algo:
+    return classify_symmetric("md5" if m.group("h") == "MD5" else "sha1")
+
+
 def _java_kpg(m: re.Match) -> Algo:
     alg = m.group("alg").upper().replace("_", "-")
     if alg in ("RSA", "RSASSA-PSS"):
@@ -243,6 +247,11 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
             lambda m: classify_group(f"MLKEM{m.group('n')}") if m.group("n") else mlkem_unknown(),
         ),
         (re.compile(r"Cipher\.getInstance\(" + B + r"\"RC4[/\"]"), _sym("rc4")),
+        (re.compile(r"Cipher\.getInstance\(" + B + r"\"Blowfish[/\"]"), _sym("blowfish")),
+        (re.compile(r"\bKeyFactory\.getInstance\(" + B + r"\"(?P<alg>EC|Ed25519|Ed448|EdDSA|X25519|X448|XDH)\""), _java_kpg),
+        (re.compile(r"\bnew Ed25519Signer\("), _pk("ed25519")),
+        (re.compile(r"\bnew Ed448Signer\("), _pk("ed448")),
+        (re.compile(r"\bMac\.getInstance\(" + B + r"\"Hmac(?P<h>SHA1|MD5)\""), _java_hmac),
     ],
     "js": [
         (
@@ -427,7 +436,8 @@ def scan_text(text: str, language: str, path: str = "<memory>") -> list[Usage]:
         hits = [(m.start(), m, build) for pattern, build in RULES[language] for m in pattern.finditer(target)]
         note = "usedforsecurity=False" if language == "python" and NON_SECURITY.search(line) else ""
         for _, m, build in sorted(hits, key=lambda h: h[0]):
-            found.append(Usage(path, lineno, language, m.group(0).strip()[:120], build(m), note))
+            hmac_note = "hmac" if m.group(0).lstrip().startswith("Mac.") else note  # Mac.getInstance("HmacSHA1")
+            found.append(Usage(path, lineno, language, m.group(0).strip()[:120], build(m), hmac_note))
         if not hits and language in LITERAL_RE:
             found.extend(literal_usages(LITERAL_RE[language].findall(line), language, path, lineno))
     return found

@@ -1,6 +1,6 @@
 """Compare qready's source scanner with IBM's CBOMkit (sonar-cryptography) on the labelled benchmark projects.
 
-    python bench/compare_cbomkit.py --cbomkit DIR [--review bench/labels/cbomkit-review.json]
+    python bench/compare_cbomkit.py --cbomkit DIR [--review bench/reviews/cbomkit-review.json]
                                     [--json FILE]
 
 Inputs:
@@ -20,7 +20,8 @@ Scope, kept identical for both tools:
 A *site* is a file and line. Ground truth for a project is the union of
 - qready's labelled true hits and audit ``miss``/``indirect`` lines (algorithm visible at the call site),
 - audit ``generic``/``wrapper`` lines (real crypto whose algorithm is not visible at the call site), and
-- CBOMkit-only lines the review marks ``tp``.
+- CBOMkit-only lines the review marks ``tp`` (a review entry with ``same_as`` is the same statement as a labelled
+  site, reported on another of its lines, and counts as that site).
 """
 
 from __future__ import annotations
@@ -77,7 +78,7 @@ def compare(label: dict, cbom: dict, review: dict[str, dict]) -> tuple[dict, lis
     sites = cbomkit_sites(cbom)
     scoped = {loc: names for loc, names in sites.items() if any(in_scope(n) for n in names)}
     strong_only = len(sites) - len(scoped)
-    pending, ck_tp, ck_fp, ck_new_tp = [], set(), set(), set()
+    pending, ck_tp, ck_fp, ck_new_tp, ck_mis = [], set(), set(), set(), set()
     for loc in scoped:
         if loc in visible or loc in hidden:
             ck_tp.add(loc)
@@ -85,11 +86,16 @@ def compare(label: dict, cbom: dict, review: dict[str, dict]) -> tuple[dict, lis
             ck_fp.add(loc)
         else:
             r = review.get(f"{project}/{loc}")
+            if r is not None and r.get("same_as") in visible | hidden:
+                ck_tp.add(r["same_as"])  # the same statement as a labelled site, reported on another line
+                continue
             if r is None:
                 pending.append({"key": f"{project}/{loc}", "assets": sorted(scoped[loc])})
-            elif r["label"] == "tp":
+            elif r["label"] in ("tp", "tp-mislabeled"):
                 ck_tp.add(loc)
                 ck_new_tp.add(loc)
+                if r["label"] == "tp-mislabeled":
+                    ck_mis.add(loc)
             else:
                 ck_fp.add(loc)
     truth = visible | hidden | ck_new_tp
@@ -104,6 +110,7 @@ def compare(label: dict, cbom: dict, review: dict[str, dict]) -> tuple[dict, lis
             "fp": len(ck_fp),
             "found": len(ck_tp & truth),
             "only_cbomkit": len(ck_tp - q_tp),
+            "mislabeled": len(ck_mis),
             "strong_symmetric_sites": strong_only,
         },
         "both": len(q_tp & ck_tp),
@@ -138,6 +145,7 @@ def summarize(rows: list[dict]) -> dict:
             "precision": rate(tot["cbomkit_tp"], tot["cbomkit_hits"]),
             "recall": rate(tot["cbomkit_found"], tot["truth"]),
             "hits": tot["cbomkit_hits"],
+            "mislabeled": tot["cbomkit_mislabeled"],
             "strong_symmetric_sites_excluded": tot["cbomkit_strong_symmetric_sites"],
         },
         "found_by_both": tot["both"],
@@ -151,15 +159,13 @@ def main() -> int:
     """CLI entry point."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--cbomkit", type=Path, required=True, help="directory with <project>/cbom.json")
-    ap.add_argument("--review", type=Path, default=HERE / "labels" / "cbomkit-review.json")
+    ap.add_argument("--review", type=Path, default=HERE / "reviews" / "cbomkit-review.json")
     ap.add_argument("--json", type=Path)
     args = ap.parse_args()
     review = json.loads(args.review.read_text())["sites"] if args.review.exists() else {}
     releases = {r["name"]: r for r in json.loads((HERE / "releases.json").read_text())}
     rows, pending = [], []
     for lab_file in sorted((HERE / "labels").glob("*.json")):
-        if lab_file.name == args.review.name:
-            continue
         label = json.loads(lab_file.read_text())
         name = label["project"]
         cbom_file = args.cbomkit / name / "cbom.json"

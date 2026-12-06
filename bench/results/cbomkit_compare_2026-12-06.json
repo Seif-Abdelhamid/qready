@@ -1,0 +1,376 @@
+{
+ "summary": {
+  "projects": 16,
+  "truth_sites": 659,
+  "qready": {
+   "precision": 98.9,
+   "recall": 68.6,
+   "hits": 457
+  },
+  "cbomkit": {
+   "precision": 100.0,
+   "recall": 18.4,
+   "hits": 121,
+   "mislabeled": 1,
+   "strong_symmetric_sites_excluded": 122
+  },
+  "found_by_both": 79,
+  "only_qready": 373,
+  "only_cbomkit": 42,
+  "union_recall": 75.0
+ },
+ "projects": [
+  {
+   "project": "age",
+   "language": "go",
+   "truth_sites": 11,
+   "qready": {
+    "hits": 10,
+    "tp": 7,
+    "fp": 3,
+    "found": 7
+   },
+   "cbomkit": {
+    "hits": 2,
+    "tp": 2,
+    "fp": 0,
+    "found": 2,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 9
+   },
+   "both": 2,
+   "only_qready": 5
+  },
+  {
+   "project": "asyncssh",
+   "language": "python",
+   "truth_sites": 115,
+   "qready": {
+    "hits": 60,
+    "tp": 60,
+    "fp": 0,
+    "found": 60
+   },
+   "cbomkit": {
+    "hits": 10,
+    "tp": 10,
+    "fp": 0,
+    "found": 10,
+    "only_cbomkit": 8,
+    "mislabeled": 1,
+    "strong_symmetric_sites": 1
+   },
+   "both": 2,
+   "only_qready": 58
+  },
+  {
+   "project": "go-jose",
+   "language": "go",
+   "truth_sites": 40,
+   "qready": {
+    "hits": 40,
+    "tp": 40,
+    "fp": 0,
+    "found": 40
+   },
+   "cbomkit": {
+    "hits": 12,
+    "tp": 12,
+    "fp": 0,
+    "found": 12,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 8
+   },
+   "both": 12,
+   "only_qready": 28
+  },
+  {
+   "project": "go-webauthn",
+   "language": "go",
+   "truth_sites": 12,
+   "qready": {
+    "hits": 12,
+    "tp": 12,
+    "fp": 0,
+    "found": 12
+   },
+   "cbomkit": {
+    "hits": 3,
+    "tp": 3,
+    "fp": 0,
+    "found": 3,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 5
+   },
+   "both": 3,
+   "only_qready": 9
+  },
+  {
+   "project": "josepy",
+   "language": "python",
+   "truth_sites": 15,
+   "qready": {
+    "hits": 4,
+    "tp": 4,
+    "fp": 0,
+    "found": 4
+   },
+   "cbomkit": {
+    "hits": 2,
+    "tp": 2,
+    "fp": 0,
+    "found": 2,
+    "only_cbomkit": 2,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 0
+   },
+   "both": 0,
+   "only_qready": 4
+  },
+  {
+   "project": "joserfc",
+   "language": "python",
+   "truth_sites": 40,
+   "qready": {
+    "hits": 11,
+    "tp": 11,
+    "fp": 0,
+    "found": 11
+   },
+   "cbomkit": {
+    "hits": 8,
+    "tp": 8,
+    "fp": 0,
+    "found": 8,
+    "only_cbomkit": 8,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 11
+   },
+   "both": 0,
+   "only_qready": 11
+  },
+  {
+   "project": "jsch",
+   "language": "java",
+   "truth_sites": 115,
+   "qready": {
+    "hits": 102,
+    "tp": 102,
+    "fp": 0,
+    "found": 102
+   },
+   "cbomkit": {
+    "hits": 26,
+    "tp": 26,
+    "fp": 0,
+    "found": 26,
+    "only_cbomkit": 5,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 30
+   },
+   "both": 21,
+   "only_qready": 81
+  },
+  {
+   "project": "nebula",
+   "language": "go",
+   "truth_sites": 15,
+   "qready": {
+    "hits": 15,
+    "tp": 15,
+    "fp": 0,
+    "found": 15
+   },
+   "cbomkit": {
+    "hits": 2,
+    "tp": 2,
+    "fp": 0,
+    "found": 2,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 8
+   },
+   "both": 2,
+   "only_qready": 13
+  },
+  {
+   "project": "py_webauthn",
+   "language": "python",
+   "truth_sites": 15,
+   "qready": {
+    "hits": 10,
+    "tp": 10,
+    "fp": 0,
+    "found": 10
+   },
+   "cbomkit": {
+    "hits": 1,
+    "tp": 1,
+    "fp": 0,
+    "found": 1,
+    "only_cbomkit": 1,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 0
+   },
+   "both": 0,
+   "only_qready": 10
+  },
+  {
+   "project": "python-fido2",
+   "language": "python",
+   "truth_sites": 41,
+   "qready": {
+    "hits": 18,
+    "tp": 18,
+    "fp": 0,
+    "found": 18
+   },
+   "cbomkit": {
+    "hits": 3,
+    "tp": 3,
+    "fp": 0,
+    "found": 3,
+    "only_cbomkit": 1,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 0
+   },
+   "both": 2,
+   "only_qready": 16
+  },
+  {
+   "project": "sigstore-go",
+   "language": "go",
+   "truth_sites": 5,
+   "qready": {
+    "hits": 7,
+    "tp": 5,
+    "fp": 2,
+    "found": 5
+   },
+   "cbomkit": {
+    "hits": 3,
+    "tp": 3,
+    "fp": 0,
+    "found": 3,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 4
+   },
+   "both": 3,
+   "only_qready": 2
+  },
+  {
+   "project": "sigstore-python",
+   "language": "python",
+   "truth_sites": 28,
+   "qready": {
+    "hits": 9,
+    "tp": 9,
+    "fp": 0,
+    "found": 9
+   },
+   "cbomkit": {
+    "hits": 2,
+    "tp": 2,
+    "fp": 0,
+    "found": 2,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 0
+   },
+   "both": 2,
+   "only_qready": 7
+  },
+  {
+   "project": "smallstep-cli",
+   "language": "go",
+   "truth_sites": 13,
+   "qready": {
+    "hits": 13,
+    "tp": 13,
+    "fp": 0,
+    "found": 13
+   },
+   "cbomkit": {
+    "hits": 0,
+    "tp": 0,
+    "fp": 0,
+    "found": 0,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 7
+   },
+   "both": 0,
+   "only_qready": 13
+  },
+  {
+   "project": "sshj",
+   "language": "java",
+   "truth_sites": 64,
+   "qready": {
+    "hits": 36,
+    "tp": 36,
+    "fp": 0,
+    "found": 36
+   },
+   "cbomkit": {
+    "hits": 23,
+    "tp": 23,
+    "fp": 0,
+    "found": 23,
+    "only_cbomkit": 15,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 7
+   },
+   "both": 8,
+   "only_qready": 28
+  },
+  {
+   "project": "tink-go",
+   "language": "go",
+   "truth_sites": 86,
+   "qready": {
+    "hits": 81,
+    "tp": 81,
+    "fp": 0,
+    "found": 81
+   },
+   "cbomkit": {
+    "hits": 20,
+    "tp": 20,
+    "fp": 0,
+    "found": 20,
+    "only_cbomkit": 0,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 28
+   },
+   "both": 20,
+   "only_qready": 61
+  },
+  {
+   "project": "yubikey-manager",
+   "language": "python",
+   "truth_sites": 44,
+   "qready": {
+    "hits": 29,
+    "tp": 29,
+    "fp": 0,
+    "found": 29
+   },
+   "cbomkit": {
+    "hits": 4,
+    "tp": 4,
+    "fp": 0,
+    "found": 4,
+    "only_cbomkit": 2,
+    "mislabeled": 0,
+    "strong_symmetric_sites": 4
+   },
+   "both": 2,
+   "only_qready": 27
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+Version: 2.1.5
+OpenSSL 3.5.10 1 Dec 2026
+
+Connected to 127.0.0.1
+
+Testing SSL server 127.0.0.1 on port 44303 using SNI name 127.0.0.1
+
+  SSL/TLS Protocols:
+SSLv2     disabled
+SSLv3     disabled
+TLSv1.0   disabled
+TLSv1.1   disabled
+TLSv1.2   disabled
+TLSv1.3   enabled
+
+  TLS Fallback SCSV:
+Server supports TLS Fallback SCSV
+
+  TLS renegotiation:
+Session renegotiation not supported
+
+  TLS Compression:
+Compression disabled
+
+  Heartbleed:
+TLSv1.3 not vulnerable to heartbleed
+
+  Supported Server Cipher(s):
+Preferred TLSv1.3  128 bits  TLS_AES_128_GCM_SHA256       
+Accepted  TLSv1.3  256 bits  TLS_AES_256_GCM_SHA384       
+Accepted  TLSv1.3  256 bits  TLS_CHACHA20_POLY1305_SHA256 
+
+  Server Key Exchange Group(s):
+TLSv1.3  128 bits  x25519
+
+  SSL Certificate: 
+    Certificate blob:
+-----BEGIN CERTIFICATE-----
+MIICsTCCAZmgAwIBAgIUQjyld8SBx+RVdgejeKCckelxqTQwDQYJKoZIhvcNAQEL
+BQAwLTETMBEGA1UECgwKcXJlYWR5IGxhYjEWMBQGA1UEAwwNY2xhc3NpY2FsLWlu
+dDAeFw0yNjEyMDYxOTU5MDBaFw0yNzAzMDYxOTU5MDBaMC0xEzARBgNVBAoMCnFy
+ZWFkeSBsYWIxFjAUBgNVBAMMDWh5YnJpZGtleC5sYWIwWTATBgcqhkjOPQIBBggq
+hkjOPQMBBwNCAATab+FXJFMBbcrj8L4szPJH0LlYgYB2jWSOnI5WCANab0mMBAnB
+dt817jkALNQhQfcwuje1eVyHEX28TLUuJDwLo4GTMIGQMAkGA1UdEwQCMAAwDgYD
+VR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMBMB4GA1UdEQQXMBWCDWh5
+YnJpZGtleC5sYWKHBH8AAAEwHQYDVR0OBBYEFIjLLa8rycTileyV1V7GAHRrtFuc
+MB8GA1UdIwQYMBaAFOKkv5VMQkB6H+FtLOOsCxPuwCtBMA0GCSqGSIb3DQEBCwUA
+A4IBAQBSB15JSkTN5rYXYNdj5Cfwknlf3ZhwJth26ld0QS75zdcR0gD+DZxYRWEj
+xjoUE93VxHm4FCh9QtxYY+xkg5UuGo50NvQVAVwCm6iB+1+mbxLnNeFSRrdFCJEt
+ijNbZydkCybklmhYzYxtvIP+FikK9xemg/VJwWTjfPqXrr6oMWyR8PvjNfZ+TiQt
+z0s3eMFlZn7OMK5StrYl4Nig+iTCg/ENYadBXic34NiWgKArF43WOMP5rNK0N/IR
+BII0AxMGWu/E+KdSI8pAyBtydup/dUCu/z3Cr9oHtHr37bO6Ew9YwtfBVZRdME/7
+Iw8K1UujtZ6CzyXXaaFa8NdydHii
+-----END CERTIFICATE-----
+    Version: 2
+    Serial Number: 42:3c:a5:77:c4:81:c7:e4:55:76:07:a3:78:a0:9c:91:e9:71:a9:34
+    Signature Algorithm: sha256WithRSAEncryption
+    Issuer: /O=qready lab/CN=classical-int
+    Not valid before: Dec  6 19:59:00 2026 GMT
+    Not valid after: Mar  6 19:59:00 2027 GMT
+    Subject: /O=qready lab/CN=hybridkex.lab
+    Public Key Algorithm: NULL
+    EC Public Key:
+      Public-Key: (256 bit)
+      pub:
+          04:da:6f:e1:57:24:53:01:6d:ca:e3:f0:be:2c:cc:
+          f2:47:d0:b9:58:81:80:76:8d:64:8e:9c:8e:56:08:
+          03:5a:6f:49:8c:04:09:c1:76:df:35:ee:39:00:2c:
+          d4:21:41:f7:30:ba:37:b5:79:5c:87:11:7d:bc:4c:
+          b5:2e:24:3c:0b
+      ASN1 OID: prime256v1
+      NIST CURVE: P-256
+    X509v3 Extensions:
+      X509v3 Basic Constraints: 
+        CA:FALSE
+      X509v3 Key Usage: critical
+        Digital Signature
+      X509v3 Extended Key Usage: 
+        TLS Web Server Authentication
+      X509v3 Subject Alternative Name: 
+        DNS:hybridkex.lab, IP Address:127.0.0.1
+      X509v3 Subject Key Identifier: 
+        88:CB:2D:AF:2B:C9:C4:E2:95:EC:95:D5:5E:C6:00:74:6B:B4:5B:9C
+      X509v3 Authority Key Identifier: 
+        E2:A4:BF:95:4C:42:40:7A:1F:E1:6D:2C:E3:AC:0B:13:EE:C0:2B:41
+  Verify m:
+    unable to get local issuer certificate
+
+  SSL Certificate:
+Signature Algorithm: sha256WithRSAEncryption
+ECC Curve Name:      prime256v1
+ECC Key Strength:    128
+
+Subject:  hybridkex.lab
+Altnames: DNS:hybridkex.lab, IP Address:127.0.0.1
+Issuer:   classical-int
+
+Not valid before: Dec  6 19:59:00 2026 GMT
+Not valid after:  Mar  6 19:59:00 2027 GMT

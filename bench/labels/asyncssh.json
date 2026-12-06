@@ -68,10 +68,28 @@
    "note": "string literal naming an algorithm the code uses or supports"
   },
   {
+   "loc": "asyncssh/crypto/dsa.py:95",
+   "algo": "DSA",
+   "label": "tp",
+   "note": "DSA public key from numbers [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "asyncssh/crypto/dsa.py:96",
+   "algo": "DSA",
+   "label": "tp",
+   "note": "DSA private key from numbers [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "asyncssh/crypto/dsa.py:105",
    "algo": "DSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/dsa.py:127",
+   "algo": "DSA",
+   "label": "tp",
+   "note": "DSA public key from numbers [rules v8, found first by CBOMkit]"
   },
   {
    "loc": "asyncssh/crypto/ec.py:114",
@@ -146,6 +164,18 @@
    "note": ""
   },
   {
+   "loc": "asyncssh/crypto/rsa.py:101",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from numbers [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:102",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA private key from numbers [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "asyncssh/crypto/rsa.py:116",
    "algo": "RSA",
    "label": "tp",
@@ -162,6 +192,12 @@
    "algo": "RSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:146",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from numbers [rules v8, found first by CBOMkit]"
   },
   {
    "loc": "asyncssh/crypto/rsa.py:161",

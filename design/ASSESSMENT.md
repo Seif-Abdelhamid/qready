@@ -96,7 +96,7 @@ build.
 | B4  | Chain awareness: AKI/SKI linking; flag leaf certs whose issuer is a P-256 CA when the CA is only identified by AKI          | **done** | Lab fixture with a P-256 intermediate; finding on the leaf                                                                                                |
 | B5  | Dependency manifests (requirements, pyproject, package-lock, go.mod, Maven/Gradle) → crypto libraries + PQ-capable versions | **done** | Fixture manifests; CBOM `components` of type library with `dependencies`                                                                                  |
 | B6  | Policy file (`qready.toml`): approved/deprecated algorithms, dates, exceptions with expiry                                  | **done** | Policy changes the plan deterministically; exception without expiry rejected                                                                              |
-| B7  | Hands-on comparison vs CBOMkit (sonar-cryptography) and sslscan on the B3 corpus                                            | next  | Table of measured differences, reproducible script                                                                                                        |
+| B7  | Hands-on comparison vs CBOMkit (sonar-cryptography) and sslscan on the B3 corpus                                            | **done** | Table of measured differences, reproducible script                                                                                                        |
 | B8  | First migration recipe: TLS config (nginx/OpenSSL) to offer `X25519MLKEM768` first, validated in the lab before and after   | **done** | Patch generated for a lab nginx config; lab test shows PQ negotiated after and classical clients still connect                                            |
 | B9  | GitHub Action (composite) running `qready scan --fail-on` and uploading the CBOM                                            | **done** | Example workflow in README; used in qready's own CI                                                                                                       |
 | B10 | Static dashboard on GitHub Pages fed by scan JSON; scheduled scans in Actions; Claude-assisted patch proposals behind a provider interface | **done (a-c)** | Dashboard renders only real scan output; AI patches always pass deterministic checks and lab validation before a PR; no secrets in prompts (tested) |
@@ -205,3 +205,20 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   OIDC token exchanged for a Claude token (no stored key), Claude proposed HMAC-SHA256, qready validated it (finding
   gone, no new P0/P1), and the `qready-bot` GitHub App opened PR #1 with a one-line diff. The App token step now
   uses `client-id` (the `app-id` input is deprecated).
+- **2026-12-06, B7 done: hands-on comparison** (bench/RESULTS.md, `bench/compare_cbomkit.py`,
+  `bench/tls_vs_sslscan.sh`). CBOMkit v2.3.0 on 16 of 17 labelled projects (crashed on smbj): 100% precision,
+  118 of 496 visible-algorithm sites vs qready 452, plus 42 sites qready misses; caveats (label origin, tuned
+  sets, source-only Java) are stated with the table. sslscan 2.1.5 misses X25519MLKEM768 on every hybrid server and
+  cannot connect to the ML-DSA server; it enumerates TLS 1.2 suites qready ignores.
+- **New backlog.** B14: the 42 CBOMkit-only sites (pyca `*Numbers` key construction, Java `KeyFactory` with constants
+  and "EC", BouncyCastle `Ed25519Signer`/`Ed448Signer`, Blowfish, `HmacSHA1`); measure on held-out-5. B15: flag
+  static-RSA key transport and finite-field DHE suites on TLS 1.2 servers.
+- **2026-12-06, B14 mostly done (rules v8, dev only).** 20 of the 42 CBOMkit-only sites are now found (pyca
+  `*Numbers` key construction, Java `KeyFactory` with algorithm literals, BouncyCastle EdDSA signers, Blowfish,
+  `HmacSHA1`); padding-inferred RSA is not double-reported. Remaining: constants (`KeyAlgorithm.RSA`) and data-flow
+  cases. Dev scores in bench/RESULTS.md; recall claims wait for held-out-5.
+- **2026-12-06, B15 done.** The TLS probe adds two TLS 1.2 handshakes after the three group probes: `-cipher
+  kRSA:@SECLEVEL=0` and `-cipher kDHE:@SECLEVEL=0`. Static-RSA key transport accepted is P1 (no forward secrecy;
+  removed in TLS 1.3, RFC 8446); DHE below 2048 bits is P0, otherwise P3 (tracked with the key-exchange finding).
+  Verified in the Debian lab: only the TLS 1.2 server (44305) gains the two findings; the TLS 1.3 servers refuse
+  both handshakes. A refused legacy handshake never makes a host count as reachable.

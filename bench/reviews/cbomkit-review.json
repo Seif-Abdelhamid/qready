@@ -1,0 +1,314 @@
+{
+ "about": "Hand review of every in-scope CBOMkit site that qready labels do not already classify (bench/compare_cbomkit.py). Reviewed 2026-12-06 against the pinned sources.",
+ "tool": "ghcr.io/cbomkit/cbomkit-action:v2.3.0",
+ "sites": {
+  "asyncssh/asyncssh/crypto/dsa.py:127": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "DSA"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/dsa.py:95": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "DSA"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/dsa.py:96": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "DSA"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/ed.py:93": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "Ed25519",
+    "Ed448",
+    "SHA-512",
+    "SHAKE256",
+    "x25519",
+    "x448"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/pq.py:101": {
+   "label": "tp-mislabeled",
+   "note": "ML-KEM key generation (pyca mlkem class); CBOMkit names it Ed25519/Ed448/X25519/X448",
+   "cbomkit": [
+    "Ed25519",
+    "Ed448",
+    "SHA-512",
+    "SHAKE256",
+    "x25519",
+    "x448"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/rsa.py:101": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/rsa.py:102": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "asyncssh/asyncssh/crypto/rsa.py:146": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "josepy/src/josepy/jwk.py:215": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "josepy/src/josepy/jwk.py:255": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "joserfc/src/joserfc/_rfc7518/rsa_key.py:51": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "joserfc/src/joserfc/_rfc7518/rsa_key.py:54": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "joserfc/src/joserfc/_rfc7518/rsa_key.py:66": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "joserfc/src/joserfc/_rfc7518/rsa_key.py:94": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "jsch/src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:59": {
+   "label": "tp",
+   "note": "same statement as the labelled site src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:58 (CBOMkit reports another line of it)",
+   "cbomkit": [
+    "Ed25519",
+    "SHA-512"
+   ],
+   "same_as": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:58"
+  },
+  "jsch/src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:61": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "Ed448",
+    "SHAKE256"
+   ]
+  },
+  "jsch/src/main/java/com/jcraft/jsch/jce/BlowfishCBC.java:62": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "Blowfish",
+    "Blowfish-64"
+   ]
+  },
+  "jsch/src/main/java/com/jcraft/jsch/jce/BlowfishCTR.java:62": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "Blowfish",
+    "Blowfish-64"
+   ]
+  },
+  "jsch/src/main/java/com/jcraft/jsch/jce/ECDHN.java:67": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "EC"
+   ]
+  },
+  "jsch/src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java:59": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "EC"
+   ]
+  },
+  "py_webauthn/webauthn/helpers/decoded_public_key_to_cryptography.py:66": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "python-fido2/fido2/cose.py:254": {
+   "label": "tp",
+   "note": "same statement as the labelled site fido2/cose.py:256 (CBOMkit reports another line of it)",
+   "cbomkit": [
+    "RSA"
+   ],
+   "same_as": "fido2/cose.py:256"
+  },
+  "python-fido2/fido2/cose.py:270": {
+   "label": "tp",
+   "note": "same statement as the labelled site fido2/cose.py:272 (CBOMkit reports another line of it)",
+   "cbomkit": [
+    "RSA"
+   ],
+   "same_as": "fido2/cose.py:272"
+  },
+  "python-fido2/fido2/cose.py:345": {
+   "label": "tp",
+   "note": "same statement as the labelled site fido2/cose.py:347 (CBOMkit reports another line of it)",
+   "cbomkit": [
+    "RSA"
+   ],
+   "same_as": "fido2/cose.py:347"
+  },
+  "sshj/src/main/java/com/hierynomus/sshj/userauth/keyprovider/OpenSSHKeyV1KeyFile.java:363": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/common/ECDSAKeyFactory.java:57": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "EC"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/common/ECDSAKeyFactory.java:76": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "EC"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/common/Ed25519KeyFactory.java:62": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "Ed25519",
+    "SHA-512"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/common/Ed25519KeyFactory.java:84": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "Ed25519",
+    "SHA-512"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/common/KeyType.java:58": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/common/KeyType.java:89": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "DSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/transport/kex/ECDH.java:58": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "EC"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/transport/verification/OpenSSHKnownHosts.java:300": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/userauth/keyprovider/PKCS8KeyFile.java:154": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "DSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/userauth/keyprovider/PKCS8KeyFile.java:176": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/userauth/keyprovider/PKCS8KeyFile.java:386": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "EC"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyFile.java:128": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyFile.java:150": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "DSA-2048"
+   ]
+  },
+  "sshj/src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyFile.java:345": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "HMAC-SHA-1",
+    "SHA-1"
+   ]
+  },
+  "yubikey-manager/yubikit/openpgp.py:938": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  },
+  "yubikey-manager/yubikit/piv.py:646": {
+   "label": "tp",
+   "note": "real key construction or algorithm choice not in the qready labels",
+   "cbomkit": [
+    "RSA"
+   ]
+  }
+ }
+}

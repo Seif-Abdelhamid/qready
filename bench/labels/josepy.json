@@ -30,6 +30,18 @@
    "algo": "ECDSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "src/josepy/jwk.py:215",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from JWK numbers [rules v8, found first by CBOMkit]"
+  },
+  {
+   "loc": "src/josepy/jwk.py:255",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA private key from JWK numbers [rules v8, found first by CBOMkit]"
   }
  ],
  "audit": {

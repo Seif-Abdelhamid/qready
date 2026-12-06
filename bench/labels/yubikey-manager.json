@@ -74,6 +74,24 @@
    "note": ""
   },
   {
+   "loc": "yubikit/core/smartcard/scp.py:320",
+   "algo": "ECDSA",
+   "label": "tp-mislabeled",
+   "note": "ephemeral EC key for ECDH (SCP11) reported as ECDSA"
+  },
+  {
+   "loc": "yubikit/core/smartcard/scp.py:358",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/core/smartcard/scp.py:363",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
    "loc": "yubikit/oath.py:140",
    "algo": "SHA-1",
    "label": "tp",
@@ -90,6 +108,12 @@
    "algo": "SHA-1",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "yubikit/openpgp.py:938",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from card data [rules v8, found first by CBOMkit]"
   },
   {
    "loc": "yubikit/openpgp.py:945",
@@ -146,6 +170,12 @@
    "note": ""
   },
   {
+   "loc": "yubikit/piv.py:646",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "RSA public key from card data [rules v8, found first by CBOMkit]"
+  },
+  {
    "loc": "yubikit/piv.py:648",
    "algo": "Ed25519",
    "label": "tp",
@@ -160,24 +190,6 @@
   {
    "loc": "yubikit/yubiotp.py:307",
    "algo": "SHA-1",
-   "label": "tp",
-   "note": ""
-  },
-  {
-   "loc": "yubikit/core/smartcard/scp.py:320",
-   "algo": "ECDSA",
-   "label": "tp-mislabeled",
-   "note": "ephemeral EC key for ECDH (SCP11) reported as ECDSA"
-  },
-  {
-   "loc": "yubikit/core/smartcard/scp.py:358",
-   "algo": "ECDH",
-   "label": "tp",
-   "note": ""
-  },
-  {
-   "loc": "yubikit/core/smartcard/scp.py:363",
-   "algo": "ECDH",
    "label": "tp",
    "note": ""
   }

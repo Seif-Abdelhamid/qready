@@ -53,11 +53,20 @@ qready's angle is **one CBOM across all four places**, with each asset classifie
 dates and NIST security categories, and findings ordered into a plan. It is deliberately small:
 for deep TLS analysis use testssl.sh, and for build-aware Java analysis use sonar-cryptography.
 
+**Measured side by side (2026-12-06, details in [bench/RESULTS.md](bench/RESULTS.md)).** On 16 labelled Python,
+Java and Go projects, CBOMkit v2.3.0 was precise (100%) but found 118 of 496 call sites where the algorithm is
+visible, against qready's 452, and it crashed on a 17th project; it also found 42 real sites qready misses (now
+backlog B14) and inventories strong symmetric crypto, which qready does not. The ground truth started from qready's
+own labels and qready was tuned on these projects, so this is a like-for-like snapshot, not an accuracy claim. On
+the TLS lab, sslscan 2.1.5 did not see X25519MLKEM768 on any of the three post-quantum servers and could not
+connect to the ML-DSA one; it does list every TLS 1.2 cipher suite. qready now checks the two that matter for this
+migration (static-RSA key transport and finite-field DHE, B15) and, with rules v8, finds 20 of those 42 sites.
+
 ## What it checks
 
 | Source            | How                                                                                                                                                                  | Findings                                                                                                                                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TLS endpoints     | `openssl s_client` (OpenSSL >= 3.5) three times per target: hybrid ML-KEM groups only, classical groups only, and the default list                                   | ML-KEM support; servers that _prefer_ classical; servers that answer an ML-KEM-only client by falling back to finite-field DHE (TLS 1.2); certificate chain                                                           |
+| TLS endpoints     | `openssl s_client` (OpenSSL >= 3.5) three times per target: hybrid ML-KEM groups only, classical groups only, and the default list; then two TLS 1.2 checks: static-RSA suites only, finite-field DHE suites only | ML-KEM support; servers that _prefer_ classical; servers that answer an ML-KEM-only client by falling back to finite-field DHE (TLS 1.2); static-RSA key transport (no forward secrecy); DHE group size; certificate chain |
 | Certificate files | `openssl x509` (parses ML-DSA certificates too)                                                                                                                      | quantum-vulnerable leaf vs CA keys, CA certificates valid past 2035, SHA-1/MD5 signatures, keys below 112 bits, expired or expiring within 30 days; one finding per certificate even when it appears in several files |
 | Source code       | Python: syntax-tree analysis (`ast`: imports, aliases, multi-line calls, module constants; `cryptography`, `hashlib`, PyCryptodome, liboqs). Pattern rules for Go (`crypto/*`, `crypto/mlkem`), Java (JCA) and JavaScript/TypeScript (Node `crypto`, WebCrypto) | key generation, sign/verify, key agreement, padding, MD5/SHA-1/DES/RC4, and PQC uses (ML-KEM, ML-DSA, `tls.X25519MLKEM768`)                                                                                           |
 | PKCS#11 tokens    | `pkcs11-tool --list-objects` (metadata only; private key material is never requested)                                                                                | key type and size, sensitive/extractable flags                                                                                                                                                                        |

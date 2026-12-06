@@ -44,16 +44,16 @@
    "note": ""
   },
   {
-   "loc": "fido2/cose.py:256",
+   "loc": "fido2/cose.py:254",
    "algo": "RSA",
    "label": "tp",
-   "note": ""
+   "note": " [v8: reported once per call chain, on its first line fido2/cose.py:254]"
   },
   {
-   "loc": "fido2/cose.py:275",
+   "loc": "fido2/cose.py:270",
    "algo": "RSA",
    "label": "tp",
-   "note": ""
+   "note": " [v8: reported once per call chain, on its first line fido2/cose.py:270]"
   },
   {
    "loc": "fido2/cose.py:294",
@@ -74,10 +74,10 @@
    "note": ""
   },
   {
-   "loc": "fido2/cose.py:347",
+   "loc": "fido2/cose.py:345",
    "algo": "RSA",
    "label": "tp",
-   "note": ""
+   "note": " [v8: reported once per call chain, on its first line fido2/cose.py:345]"
   },
   {
    "loc": "fido2/cose.py:365",

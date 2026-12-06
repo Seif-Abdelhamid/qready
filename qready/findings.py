@@ -16,6 +16,7 @@ Priorities follow the order NIST IR 8547 (final, Oct 2026) and the "harvest now,
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 
@@ -116,8 +117,53 @@ def endpoint_findings(ep: Endpoint, now: datetime | None = None) -> list[Finding
         if protocol and protocol != "TLSv1.3":
             msg += "; hybrid ML-KEM groups need TLS 1.3"
         out.append(Finding("P1", "tls", where, "key exchange", msg, classify_group(groups).transition))
+    out.extend(_legacy_kx_findings(ep, where))
     for cert in ep.chain:
         out.extend(_cert_findings(cert, "tls", where, now))
+    return out
+
+
+def _legacy_kx_findings(ep: Endpoint, where: str) -> list[Finding]:
+    """TLS 1.2 key exchanges a server still accepts: static-RSA key transport and finite-field DHE."""
+    out = []
+    rsa_kx = ep.handshakes.get("rsa_kx")
+    if rsa_kx and rsa_kx.ok:
+        out.append(
+            Finding(
+                "P1",
+                "tls",
+                where,
+                "key exchange",
+                f"accepts static-RSA key transport ({rsa_kx.cipher}): no forward secrecy, so anyone who later obtains "
+                "the server key, by theft or a quantum computer, decrypts every recorded session; disable TLS_RSA_* suites",
+                "removed from TLS 1.3 (RFC 8446); RSA deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+            )
+        )
+    dhe = ep.handshakes.get("dhe")
+    if dhe and dhe.ok:
+        m = re.match(r"DH-(\d+)", dhe.group or "")
+        bits = int(m.group(1)) if m else 0
+        if bits and bits < 2048:
+            out.append(
+                Finding(
+                    "P0",
+                    "tls",
+                    where,
+                    "key exchange",
+                    f"accepts finite-field DHE with a {bits}-bit group (below 112-bit strength)",
+                )
+            )
+        else:
+            out.append(
+                Finding(
+                    "P3",
+                    "tls",
+                    where,
+                    "key exchange",
+                    f"accepts finite-field DHE ({bits or '?'}-bit, {dhe.cipher}): quantum-vulnerable like ECDH and has "
+                    "no ML-KEM hybrid; tracked with the key-exchange finding",
+                )
+            )
     return out
 
 

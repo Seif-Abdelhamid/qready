@@ -191,6 +191,29 @@ def test_hash_passed_to_hmac_is_found_and_rated_p2_not_p0():
     assert "HMAC" in code_findings(us)[0].message
 
 
+def test_rules_v8_cbomkit_gaps():
+    # sites found by CBOMkit and missed by v7.1 (bench/RESULTS.md, backlog B14)
+    py = (
+        "from cryptography.hazmat.primitives.asymmetric import rsa, dsa\n"
+        "pub = rsa.RSAPublicNumbers(e, n)\n"
+        "priv = rsa.RSAPrivateNumbers(p, q, d, dmp1, dmq1, iqmp, pub)\n"
+        "d = dsa.DSAPublicNumbers(y, params)\n"
+    )
+    assert [(u.line, u.algo.name) for u in scan_text(py, "python")] == [(2, "RSA"), (3, "RSA"), (4, "DSA")]
+    java = (
+        'KeyFactory kf = KeyFactory.getInstance("EC");\n'
+        "signature = new Ed25519Signer();\n"
+        "signature = new Ed448Signer(new byte[0]);\n"
+        'cipher = Cipher.getInstance("Blowfish/CBC/NoPadding");\n'
+        'Mac mac = Mac.getInstance("HmacSHA1");\n'
+    )
+    us = scan_text(java, "java")
+    assert [u.algo.name for u in us] == ["ECDSA", "Ed25519", "Ed448", "Blowfish", "SHA-1"]
+    from qready.findings import code_findings
+
+    assert us[-1].note == "hmac" and code_findings(us[-1:])[0].priority == "P2"
+
+
 def test_list_token_keeps_pin_off_the_command_line(monkeypatch):
     import subprocess
 
