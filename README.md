@@ -258,6 +258,8 @@ read is reported as not inventoried rather than failing the scan. `deploy/aws-re
 exactly those seven permissions (optionally assumable from GitHub Actions through OIDC, with no stored keys); a test
 keeps the role and the allowlist identical. Resources appear in the CBOM, the dependency graph (`cloud-resource`
 nodes) and the history. This reports configuration, not negotiation: probe the endpoint with `--tls` for that.
+First real-account run: every call succeeded; that account held only two AWS-managed KMS keys, so listener and
+certificate handling is so far verified by tests against recorded API responses.
 
 ## Standards watch
 
