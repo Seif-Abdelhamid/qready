@@ -7,8 +7,9 @@
 - **changed**: same finding, different priority (e.g. a certificate moving into its expiry window);
 - **unchanged**: everything else.
 
-A finding's identity is its source, location, asset and message with numbers removed, so "expires in 29 days"
-and "expires in 3 days" are the same finding and only the priority change is reported. ``--fail-on-new P1``
+A finding's identity is its source, location without line number, asset and message with numbers removed, so code
+that moves within a file keeps its identity, and "expires in 29 days" and "expires in 3 days" are the same finding
+(only the priority change is reported). Identical findings in one file are numbered in line order. ``--fail-on-new P1``
 fails only when the change *introduces* a finding at or above P1: known debt does not block every PR.
 """
 
@@ -20,10 +21,34 @@ from dataclasses import dataclass, field
 ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
 
 
+def _location(f: dict) -> str:
+    """Location without a trailing line number (``app.py:42`` -> ``app.py``); hosts and ports are kept."""
+    loc = str(f.get("location", ""))
+    return re.sub(r":\d+$", "", loc) if f.get("source") in ("code", "iac") else loc
+
+
 def fingerprint(f: dict) -> str:
-    """Stable identity of a finding across scans (priority and day counts excluded)."""
+    """Identity of a finding across scans: line numbers, priority and day counts excluded."""
     message = re.sub(r"\d+", "#", str(f.get("message", "")))
-    return "|".join([str(f.get("source", "")), str(f.get("location", "")), str(f.get("asset", "")), message])
+    return "|".join([str(f.get("source", "")), _location(f), str(f.get("asset", "")), message])
+
+
+def identities(findings: list[dict]) -> list[str]:
+    """One key per finding: its fingerprint, plus an occurrence index when the same code appears several times in a
+    file (ordered by line), so two identical MD5 calls stay two findings while moving code keeps both keys."""
+
+    def line(f: dict) -> int:
+        tail = str(f.get("location", "")).rsplit(":", 1)[-1]
+        return int(tail) if tail.isdigit() else 0
+
+    order = sorted(range(len(findings)), key=lambda i: line(findings[i]))
+    seen: dict[str, int] = {}
+    keys = [""] * len(findings)
+    for i in order:
+        fp = fingerprint(findings[i])
+        seen[fp] = seen.get(fp, 0) + 1
+        keys[i] = fp if seen[fp] == 1 else f"{fp}#{seen[fp]}"
+    return keys
 
 
 @dataclass
@@ -42,8 +67,8 @@ class Diff:
 
 def diff_findings(old: list[dict], new: list[dict]) -> Diff:
     """Classify every finding of two scans into new / resolved / changed / unchanged."""
-    before = {fingerprint(f): f for f in old}
-    after = {fingerprint(f): f for f in new}
+    before = dict(zip(identities(old), old, strict=True))
+    after = dict(zip(identities(new), new, strict=True))
     d = Diff()
     for key, f in after.items():
         if key not in before:

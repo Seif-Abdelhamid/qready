@@ -230,5 +230,37 @@
   "set": "held-out-4",
   "language": "js",
   "sha256": "05c0681881ac03b3b98b4fb3b0c41c2b71d8f7485f0f804f646c62e28026e858"
+ },
+ {
+  "name": "trustme",
+  "repo": "python-trio/trustme",
+  "tag": "v1.3.0",
+  "set": "held-out-5",
+  "language": "python",
+  "sha256": "ad8ed94ee25c14364372115b50acaee086a71374ba676e0d0babb7a86f701862"
+ },
+ {
+  "name": "certmagic",
+  "repo": "caddyserver/certmagic",
+  "tag": "v0.25.6",
+  "set": "held-out-5",
+  "language": "go",
+  "sha256": "9dc2643804aa3ef72b64f8762f664ed0ab9313114b2611c3b07dbf4ff987c141"
+ },
+ {
+  "name": "java-jwt",
+  "repo": "auth0/java-jwt",
+  "tag": "4.6.2",
+  "set": "held-out-5",
+  "language": "java",
+  "sha256": "a4c5ccabc59076bf66f0098ff3c040511b1551c1412265040e8c36b5ad322fdc"
+ },
+ {
+  "name": "node-jsonwebtoken",
+  "repo": "auth0/node-jsonwebtoken",
+  "tag": "v9.0.3",
+  "set": "held-out-5",
+  "language": "js",
+  "sha256": "9cf09fff341e021f7d30d8b16bbc9b339c58e3aeb15b1c2ca50282fc9d789465"
  }
 ]

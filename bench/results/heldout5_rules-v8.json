@@ -1,0 +1,125 @@
+{
+ "set": "held-out-5",
+ "total": {
+  "hits": 18,
+  "tp": 15,
+  "mislabeled": 0,
+  "fp": 3,
+  "miss": 0,
+  "indirect": 15,
+  "wrapper": 0,
+  "generic": 6,
+  "precision": 0.8333333333333334,
+  "strict_precision": 0.8333333333333334,
+  "recall": 1.0,
+  "recall_incl_indirect": 0.5
+ },
+ "by_language": {
+  "go": {
+   "hits": 7,
+   "tp": 7,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 1,
+   "wrapper": 0,
+   "generic": 2,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 1.0,
+   "recall_incl_indirect": 0.875
+  },
+  "java": {
+   "hits": 6,
+   "tp": 6,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 3,
+   "wrapper": 0,
+   "generic": 3,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 1.0,
+   "recall_incl_indirect": 0.6666666666666666
+  },
+  "js": {
+   "hits": 3,
+   "tp": 0,
+   "mislabeled": 0,
+   "fp": 3,
+   "miss": 0,
+   "indirect": 7,
+   "wrapper": 0,
+   "generic": 1,
+   "precision": 0.0,
+   "strict_precision": 0.0,
+   "recall": null,
+   "recall_incl_indirect": 0.0
+  },
+  "python": {
+   "hits": 2,
+   "tp": 2,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 4,
+   "wrapper": 0,
+   "generic": 0,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 1.0,
+   "recall_incl_indirect": 0.3333333333333333
+  }
+ },
+ "projects": [
+  {
+   "project": "certmagic",
+   "language": "go",
+   "hits": 7,
+   "tp": 7,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 1,
+   "wrapper": 0,
+   "generic": 2
+  },
+  {
+   "project": "java-jwt",
+   "language": "java",
+   "hits": 6,
+   "tp": 6,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 3,
+   "wrapper": 0,
+   "generic": 3
+  },
+  {
+   "project": "node-jsonwebtoken",
+   "language": "js",
+   "hits": 3,
+   "tp": 0,
+   "mislabeled": 0,
+   "fp": 3,
+   "miss": 0,
+   "indirect": 7,
+   "wrapper": 0,
+   "generic": 1
+  },
+  {
+   "project": "trustme",
+   "language": "python",
+   "hits": 2,
+   "tp": 2,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 4,
+   "wrapper": 0,
+   "generic": 0
+  }
+ ]
+}

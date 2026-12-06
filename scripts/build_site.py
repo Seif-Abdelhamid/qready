@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PAGES = {
     "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
-    "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css", "dashboard/graph.js"),
+    "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css", "dashboard/graph.js", "dashboard/history.js"),
 }
 LAB = {
     "lab-findings.json": "reports/lab-findings.json",

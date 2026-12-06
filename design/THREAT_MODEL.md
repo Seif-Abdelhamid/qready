@@ -50,5 +50,6 @@ user drops into the dashboard.
 5. **Line-pattern scanners can be evaded** in Go, Java and JavaScript (string building, reflection). The validator's
    dynamic-lookup check covers patches, not pre-existing code.
 6. **Interoperability and performance are not validated** for code patches. Statuses never claim them.
-7. **Model provider exposure.** The redacted excerpt leaves the machine when a provider is configured; the
-   `prompt-only` mode exists for users who cannot send code anywhere.
+7. **Model provider exposure.** The redacted excerpt leaves the machine when a remote provider is configured (and
+   qready says so on stderr first); `QREADY_AI_PROVIDER=ollama` keeps it local, and the `prompt-only` mode sends
+   nothing.

@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Martian+Mono:wght@400&family=Michroma&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="app.css?v=94f0bda1cf4139ed" />
+    <link rel="stylesheet" href="app.css?v=08f1f206c41d039a" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' fill='%232ff6e1'/%3E%3Crect x='18' y='4' width='10' height='10' fill='%232ff6e1' fill-opacity='.45'/%3E%3Crect x='4' y='18' width='10' height='10' fill='%232ff6e1' fill-opacity='.45'/%3E%3Crect x='18' y='18' width='10' height='10' fill='%232ff6e1' fill-opacity='.2'/%3E%3C/svg%3E"
@@ -40,6 +40,7 @@
           <a href="#certificates">Certificates <em id="n-certs"></em></a>
           <a href="#libraries">Libraries <em id="n-libs"></em></a>
           <a href="#graph">Dependency graph</a>
+          <a href="#history">History</a>
         </nav>
 
         <section class="source" aria-label="Data source">
@@ -193,12 +194,28 @@
           </div>
         </section>
 
+        <section class="panel" id="history">
+          <div class="head"><h2>History</h2><span id="h-count"></span></div>
+          <p class="empty" id="h-empty" hidden>No history loaded. Record scans with <code>qready scan ... --record h.sqlite</code>, export with <code>qready history h.sqlite --json history.json</code>, and load the file.</p>
+          <div id="h-body">
+            <p class="hint" id="h-source"></p>
+            <div id="h-chart" class="gsvgbox"></div>
+            <div class="scroll short">
+              <table>
+                <thead><tr><th>Id</th><th>Status</th><th>Priority</th><th>Asset</th><th>Location</th><th>Seen</th><th>Note</th></tr></thead>
+                <tbody id="h-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <p class="foot">Every number on this page comes from the loaded files. Nothing is sent anywhere.</p>
       </main>
     </div>
 
     <div class="dropveil" id="dropveil" aria-hidden="true"><div>Drop findings.json or cbom.json</div></div>
+    <script src="history.js?v=b633c88e614073d2"></script>
     <script src="graph.js?v=09e3634e95b11b0f"></script>
-    <script src="app.js?v=927da54264f2d69a"></script>
+    <script src="app.js?v=49107544fa77b977"></script>
   </body>
 </html>

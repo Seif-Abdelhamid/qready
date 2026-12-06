@@ -286,8 +286,10 @@ def add_deps(g: Graph, deps: list) -> None:
             version=d.version,
             pq=d.pq,
             role=d.role,
+            relation=getattr(d, "relation", "direct"),
         )
-        g.edge(m, lib, "declares", "manifest", "confirmed", f"{d.path}: {d.name} {d.version or '(not pinned)'}")
+        how = "" if getattr(d, "relation", "direct") == "direct" else f" ({d.relation})"
+        g.edge(m, lib, "declares", "manifest", "confirmed", f"{d.path}: {d.name} {d.version or '(not pinned)'}{how}")
 
 
 def link_libraries(g: Graph) -> None:
@@ -296,6 +298,8 @@ def link_libraries(g: Graph) -> None:
     for op in [n for n in g.nodes.values() if n.type == "operation"]:
         aliases = op.props.pop("_aliases", {})
         api, path, lang = op.props.get("api", ""), op.props.get("file", ""), op.props.get("language", "")
+        if lang not in ("python", "go", "java", "js"):
+            continue  # configuration (Terraform, Kubernetes, nginx, ...): a provider setting, not a library call
         target = None
         if lang == "python":
             for alias, full in aliases.items():
@@ -392,10 +396,12 @@ def add_findings(g: Graph, findings: list) -> None:
         tid = g.node(f"task:{_sid(f.source, f.location, f.asset, f.message)}", "task", f"{f.priority} {f.asset}",
                      priority=f.priority, message=f.message, location=f.location, source=f.source)  # fmt: skip
         target = None
-        if f.source == "code":
+        if f.source in ("code", "iac"):
             path, _, line = f.location.rpartition(":")
             target = next((n.id for n in g.nodes.values() if n.type == "operation" and n.props.get("file") == path
                            and str(n.props.get("line")) == line), None)  # fmt: skip
+            if target is None and f.source == "iac" and f"file:{path}" in g.nodes:
+                target = f"file:{path}"  # a configuration setting (TLS policy, minimum version) of that file
         elif f.source == "tls":
             subj = f.asset.removeprefix("cert ")
             cands = [e.target for e in g.edges if e.source == f"tls:{f.location}" and e.type == "presents"]

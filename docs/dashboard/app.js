@@ -30,7 +30,7 @@
     unknown: "var(--p2)",
   };
   const LAB_LABEL = "qready lab scan: 5 local TLS servers, 2 PKIs, source fixtures, a SoftHSM2 token, 7 manifests";
-  const state = { findings: [], cbom: null, graph: null, label: "", lab: null, prio: new Set(PRIOS), source: "", q: "" };
+  const state = { findings: [], cbom: null, graph: null, history: null, historyLabel: "", label: "", lab: null, prio: new Set(PRIOS), source: "", q: "" };
 
   const prop = (c, name) => ((c.properties || []).find((x) => x.name === name) || {}).value || "";
   const comps = () => (state.cbom && state.cbom.components) || [];
@@ -214,9 +214,15 @@
     chains();
     libraries();
     if (window.qreadyGraph) window.qreadyGraph.render(state.graph, $("#graph"));
+    if (window.qreadyHistory) window.qreadyHistory.render(state.history, $("#history"), state.historyLabel);
   }
 
   function accept(obj) {
+    if (window.qreadyHistory && window.qreadyHistory.accepts(obj)) {
+      state.history = obj;
+      state.historyLabel = "Your history file.";
+      return "history";
+    }
     if (window.qreadyGraph && window.qreadyGraph.accepts(obj)) {
       state.graph = obj;
       return "graph";
@@ -333,4 +339,14 @@
       state.label = "Could not load the lab scan. Load your own files.";
       render();
     });
+  fetch("../data/demo-history.json", { cache: "no-store" })
+    .then((r) => r.json())
+    .then((h) => {
+      if (state.history) return; // a file the user loaded wins
+      state.history = h;
+      state.historyLabel =
+        "Demonstration data: the two scans recorded by examples/end-to-end/demo.py (SHA-1 found, migration validated, then resolved).";
+      render();
+    })
+    .catch(() => {});
 })();

@@ -202,3 +202,80 @@ def test_exchange_without_access_token_is_an_error(monkeypatch):
     _fake_post(monkeypatch, {"https://api.anthropic.com/v1/oauth/token": {"error": "x"}})
     with pytest.raises(ValueError, match="access_token"):
         exchange_identity_token("h.p.s", "fdrl_x", "org")
+
+
+def _anthropic_reply(monkeypatch, body):
+    """Make the Messages API return ``body``."""
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps(body).encode()
+
+    monkeypatch.setattr("qready.ai.urllib.request.urlopen", lambda req, timeout: Resp())
+
+
+def test_refusal_and_truncation_are_rejected_not_parsed(tmp_path, monkeypatch):
+    """stop_reason refusal / max_tokens never reaches patch parsing; usage is still recorded."""
+    (tmp_path / "app.py").write_text(CODE)
+    for stop in ("refusal", "max_tokens"):
+        _anthropic_reply(monkeypatch, {"stop_reason": stop, "content": [{"type": "text", "text": GOOD}],
+                                       "usage": {"input_tokens": 900, "output_tokens": 16000}})  # fmt: skip
+        r = suggest(tmp_path, "app.py:7", provider=AnthropicProvider(api_key="test-key"))
+        assert r.status == "rejected" and "provider error" in r.reason
+        assert r.request["usage"]["input_tokens"] == 900
+
+
+def test_request_metadata_and_disclosure(tmp_path, monkeypatch):
+    """Each call records provider, host, model, a request hash and usage, and announces itself first."""
+    (tmp_path / "app.py").write_text(CODE)
+    _anthropic_reply(monkeypatch, {"stop_reason": "end_turn", "content": [{"type": "text", "text": GOOD}],
+                                   "usage": {"input_tokens": 812, "output_tokens": 240}})  # fmt: skip
+    notes = []
+    r = suggest(tmp_path, "app.py:7", provider=AnthropicProvider(api_key="test-key"), notify=notes.append)
+    assert r.status == "static-checks-passed"
+    assert r.request["provider"] == "anthropic" and r.request["host"] == "api.anthropic.com"
+    assert len(r.request["request_sha256"]) == 64 and r.request["usage"] == {"input_tokens": 812, "output_tokens": 240}
+    assert notes and "api.anthropic.com" in notes[0] and "redacted" in notes[0]
+
+
+def test_local_provider_refuses_remote_hosts_and_talks_to_ollama(monkeypatch):
+    """OllamaProvider only accepts a base URL on this machine."""
+    from qready.ai import OllamaProvider, ProviderError, provider_from_env
+
+    with pytest.raises(ProviderError, match="non-local"):
+        OllamaProvider("llama3.1", "http://models.example.com:11434").complete("s", "p")
+    seen = {}
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return json.dumps({"message": {"content": GOOD}, "prompt_eval_count": 50, "eval_count": 20}).encode()
+
+    def fake(req, timeout):
+        seen["url"], seen["body"] = req.full_url, json.loads(req.data)
+        return Resp()
+
+    monkeypatch.setattr("qready.ai.urllib.request.urlopen", fake)
+    p = OllamaProvider("llama3.1")
+    assert p.complete("sys", "prompt") == GOOD and seen["url"] == "http://127.0.0.1:11434/api/chat"
+    assert seen["body"]["messages"][0] == {"role": "system", "content": "sys"} and p.last_usage["eval_count"] == 20
+    monkeypatch.setenv("QREADY_AI_PROVIDER", "ollama")
+    monkeypatch.setenv("QREADY_AI_MODEL", "qwen2.5-coder")
+    assert isinstance(provider_from_env(), OllamaProvider) and provider_from_env().model == "qwen2.5-coder"
+
+
+def test_blank_context_line_without_its_space_still_applies():
+    """Editors and models often strip the single space of a blank context line; the patch must still apply."""
+    stripped = GOOD.replace("@@ -6,2 +6,2 @@\n", "@@ -5,3 +5,3 @@\n\n")
+    assert "sha256" in apply_unified_diff(CODE, stripped)

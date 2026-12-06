@@ -155,3 +155,51 @@ def test_recipe_on_real_nginx(pki, tmp_path):
         assert _classical_client_ok(port)
     finally:
         subprocess.run([nginx, "-p", str(tmp_path), "-c", str(conf), "-s", "stop"], check=False, timeout=30)
+
+
+HAPROXY_CONF = """\
+global
+    ssl-default-bind-curves X25519:P-256
+    ssl-default-bind-options ssl-max-ver TLSv1.2
+defaults
+    mode http
+    timeout connect 2s
+    timeout client 5s
+    timeout server 5s
+frontend https
+    bind 127.0.0.1:{port} ssl crt {pem}
+    http-request return status 200 content-type text/plain string ok
+"""
+
+
+@pytest.mark.skipif(shutil.which("haproxy") is None, reason="haproxy not installed (the CI lab job installs it)")
+def test_recipe_on_real_haproxy(pki, tmp_path):
+    """Before: classical only. After qready migrate --write and a restart: hybrid negotiated, classical still works."""
+    port = 44393
+    pem = tmp_path / "site.pem"
+    pem.write_text((pki / "classic.lab.chain.pem").read_text() + (pki / "classic.lab.key").read_text())
+    cfg = tmp_path / "haproxy.cfg"
+    cfg.write_text(HAPROXY_CONF.format(port=port, pem=pem))
+    haproxy = shutil.which("haproxy")
+
+    def start():
+        subprocess.run([haproxy, "-c", "-f", str(cfg)], check=True, capture_output=True, timeout=30)
+        proc = subprocess.Popen([haproxy, "-db", "-f", str(cfg)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _wait(port)
+        return proc
+
+    proc = start()
+    try:
+        assert not probe(f"127.0.0.1:{port}", openssl=OPENSSL).pqc_supported
+    finally:
+        proc.terminate()
+        proc.wait(10)
+    assert cli.main(["migrate", "tls-groups", "--haproxy", str(cfg), "--write"]) == 0
+    proc = start()
+    try:
+        ep = probe(f"127.0.0.1:{port}", openssl=OPENSSL)
+        assert ep.pqc_supported and ep.handshakes["pqc"].group == "X25519MLKEM768"
+        assert _classical_client_ok(port)
+    finally:
+        proc.terminate()
+        proc.wait(10)

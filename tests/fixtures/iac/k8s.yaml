@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shop-tls
+type: kubernetes.io/tls
+data:
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUIyRENDQVg2Z0F3SUJBZ0lVUjZtL2sxVFg4Y0M0amNxdis0SDJrTHRGZk9Zd0NnWUlLb1pJemowRUF3SXcKTHpFVE1CRUdBMVVFQ2d3S2NYSmxZV1I1SUd4aFlqRVlNQllHQTFVRUF3d1BjREkxTmkxcGMzTjFhVzVuTFdOaApNQjRYRFRJMk1USXdOakE1TVRBMU9Wb1hEVEkzTURNd05qQTVNVEExT1Zvd0tERVRNQkVHQTFVRUNnd0tjWEpsCllXUjVJR3hoWWpFUk1BOEdBMVVFQXd3SWMyaHZjQzVzWVdJd2RqQVFCZ2NxaGtqT1BRSUJCZ1VyZ1FRQUlnTmkKQUFTaUtyQVNkZ2s3ZmdFOEU3eGREdXlWcUk0dkQ0bjRmUWFQTEs2dkFkMHRPSVE4U2NMY3h3bDBHdVJxbGg4agpEbXZ4Vm1kTGhKKzl1dWVCbnZMdC9vYUlNSTNCeCthUVpoZXlUZ0tDMzc2MDRwdmJ4b2pxaG8ycGUwUVUyVmhICllyNmpZakJnTUFrR0ExVWRFd1FDTUFBd0hRWURWUjBPQkJZRUZIODdxVkw3WHlZdGJuOTRCelkvVDZQZ2hIYTYKTUI4R0ExVWRJd1FZTUJhQUZMcXppdENYMCszWGJHamYwSVUrVHlvNHZsbFpNQk1HQTFVZEVRUU1NQXFDQ0hObwpiM0F1YkdGaU1Bb0dDQ3FHU000OUJBTUNBMGdBTUVVQ0lFZTBxbG9tcnRxWFBlTytSMGF6bWRXOGplOW5oVWVlCjd0K25iLzNYaGpnT0FpRUEwSkhydVk4Q1E5UFNtWW1XZlhyM0NKZG55dGlKaXluaVRvYUppTm1lbERvPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0t
+  tls.key: ""
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: api
+spec:
+  secretName: api-tls
+  privateKey:
+    algorithm: RSA
+    size: 2048
+---
+static_resources:
+  listeners:
+  - name: https
+    filter_chains:
+    - transport_socket:
+        typed_config:
+          common_tls_context:
+            tls_params:
+              tls_minimum_protocol_version: TLSv1_0
+              ecdh_curves:
+              - P-256
+              - X25519

@@ -1,0 +1,77 @@
+{
+ "project": "certmagic",
+ "repo": "caddyserver/certmagic",
+ "tag": "v0.25.6",
+ "set": "held-out-5",
+ "rules": "v8 + statement matching (project-lab 782df5c), frozen before the set was pinned (a63c1d5)",
+ "reviewed": "2026-12-06; truth from bench/vocab grep written before qready ran on the set (see RESULTS.md)",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "account.go:105",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": "ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+  },
+  {
+   "loc": "crypto.go:374",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "ed25519.GenerateKey(rand.Reader)"
+  },
+  {
+   "loc": "crypto.go:377",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": "ecdsa.GenerateKey(elliptic.P256(), ...)"
+  },
+  {
+   "loc": "crypto.go:379",
+   "algo": "ECDSA-P-384",
+   "label": "tp",
+   "note": "ecdsa.GenerateKey(elliptic.P384(), ...)"
+  },
+  {
+   "loc": "crypto.go:381",
+   "algo": "RSA-2048",
+   "label": "tp",
+   "note": "rsa.GenerateKey(rand.Reader, 2048)"
+  },
+  {
+   "loc": "crypto.go:383",
+   "algo": "RSA-4096",
+   "label": "tp",
+   "note": "rsa.GenerateKey(rand.Reader, 4096)"
+  },
+  {
+   "loc": "crypto.go:385",
+   "algo": "RSA-8192",
+   "label": "tp",
+   "note": "rsa.GenerateKey(rand.Reader, 8192)"
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "crypto.go:391",
+    "text": "DefaultKeyGenerator = StandardKeyGenerator{KeyType: P256}",
+    "note": "default key type constant"
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "config.go:708",
+    "text": "cfg.KeySource.GenerateKey()",
+    "note": ""
+   },
+   {
+    "loc": "config.go:1020",
+    "text": "cfg.KeySource.GenerateKey()",
+    "note": ""
+   }
+  ],
+  "out": 25
+ }
+}

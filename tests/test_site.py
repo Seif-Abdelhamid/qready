@@ -41,7 +41,7 @@ def test_nojekyll_so_pages_serves_init_py():
 def test_pages_reference_current_asset_versions():
     pages = {
         "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
-        "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css", "dashboard/graph.js"),
+        "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css", "dashboard/graph.js", "dashboard/history.js"),
     }
     for page, assets in pages.items():
         html = (ROOT / "docs" / page).read_text()
@@ -80,3 +80,31 @@ def test_dashboard_graph_dataset_and_view():
     js = (ROOT / "docs/dashboard/graph.js").read_text()
     assert "esc(" in js and "innerHTML" in js and "fetch(" not in js  # renders only what app.js hands it
     assert "../data/lab-graph.json" in (ROOT / "docs/dashboard/app.js").read_text()
+
+
+def test_standards_watch_reports_changes_without_touching_rules():
+    """A missing phrase is 'changed' (exit 1 in CI); an outage is only 'unreachable'."""
+    import importlib.util
+    import urllib.error
+
+    spec = importlib.util.spec_from_file_location("sw", ROOT / "scripts" / "standards_watch.py")
+    sw = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sw)
+    entry = {"fact": "f", "url": "https://x.test/", "used_in": "u", "phrases": ["ML_DSA_65", "PQ"]}
+    assert sw.check(entry, get=lambda u: "keys ML_DSA_65 and PQ policies")["status"] == "ok"
+    changed = sw.check(entry, get=lambda u: "keys ML_DSA_65 only")
+    assert changed["status"] == "changed" and "PQ" in changed["detail"]
+
+    def down(u):
+        raise urllib.error.URLError("503")
+
+    assert sw.check(entry, get=down)["status"] == "unreachable"
+    assert all(e["url"].startswith("https://") and e["phrases"] for e in sw.WATCH)
+
+
+def test_dashboard_history_is_labelled_demo_data():
+    """The default history is the end-to-end demo's real export, shown with a demonstration label."""
+    h = json.loads((ROOT / "docs/data/demo-history.json").read_text())
+    assert h["format"] == "qready-history" and len(h["timeline"]) == 2
+    assert h["findings"][0]["status"] == "resolved" and "/" not in h["timeline"][0]["scope"].split(":", 1)[1]
+    assert "Demonstration data" in (ROOT / "docs/dashboard/app.js").read_text()

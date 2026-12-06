@@ -1,0 +1,51 @@
+{
+ "project": "trustme",
+ "repo": "python-trio/trustme",
+ "tag": "v1.3.0",
+ "set": "held-out-5",
+ "rules": "v8 + statement matching (project-lab 782df5c), frozen before the set was pinned (a63c1d5)",
+ "reviewed": "2026-12-06; truth from bench/vocab grep written before qready ran on the set (see RESULTS.md)",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/trustme/__init__.py:223",
+   "algo": "RSA-2048",
+   "label": "tp",
+   "note": "rsa.generate_private_key(key_size=2048)"
+  },
+  {
+   "loc": "src/trustme/__init__.py:225",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": "ec.generate_private_key(ec.SECP256R1())"
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "src/trustme/_cli.py:54",
+    "text": "default=\"ECDSA\"",
+    "note": "CLI default key type"
+   },
+   {
+    "loc": "src/trustme/__init__.py:241",
+    "text": "key_type: KeyType = KeyType.ECDSA",
+    "note": "default argument"
+   },
+   {
+    "loc": "src/trustme/__init__.py:308",
+    "text": "create_child_ca(self, key_type: KeyType = KeyType.ECDSA)",
+    "note": "default argument"
+   },
+   {
+    "loc": "src/trustme/__init__.py:331",
+    "text": "key_type: KeyType = KeyType.ECDSA",
+    "note": "default argument"
+   }
+  ],
+  "wrapper": [],
+  "generic": [],
+  "out": 9
+ }
+}

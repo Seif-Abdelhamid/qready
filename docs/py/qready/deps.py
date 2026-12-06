@@ -39,6 +39,7 @@ class Dependency:
     role: str  # crypto | jose | ssh | tls | pq | runtime
     pq: str  # yes | conditional | no | unknown | pq-library | n/a
     note: str = ""
+    relation: str = "direct"  # direct | transitive (pulled in by another package) | locked (lockfile, directness unknown)
 
 
 def _v(text: str) -> tuple[int, ...] | None:
@@ -127,13 +128,32 @@ def _lookup(ecosystem: str, name: str):
     return None
 
 
-def _dep(ecosystem: str, name: str, version: str, path: str) -> Dependency | None:
+def _dep(ecosystem: str, name: str, version: str, path: str, relation: str = "direct") -> Dependency | None:
     entry = _lookup(ecosystem, name)
     if entry is None:
         return None
     role, rule = entry
     pq, note = rule(version) if callable(rule) else rule
-    return Dependency(ecosystem, name, version, path, role, pq, note)
+    return Dependency(ecosystem, name, version, path, role, pq, note, relation)
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def _declared_python(lock: Path) -> set[str] | None:
+    """Direct dependencies named in the pyproject.toml next to a Python lockfile (None if there is none)."""
+    pp = lock.with_name("pyproject.toml")
+    if not pp.is_file():
+        return None
+    data = tomllib.loads(pp.read_text())
+    names = {re.match(r"[A-Za-z0-9][A-Za-z0-9._-]*", s).group(0) for s in data.get("project", {}).get("dependencies", [])}
+    for group in data.get("project", {}).get("optional-dependencies", {}).values():
+        names |= {re.match(r"[A-Za-z0-9][A-Za-z0-9._-]*", s).group(0) for s in group}
+    names |= set(data.get("tool", {}).get("poetry", {}).get("dependencies", {}))
+    for grp in data.get("tool", {}).get("poetry", {}).get("group", {}).values():
+        names |= set(grp.get("dependencies", {}))
+    return {_norm(n) for n in names}
 
 
 def _requirements(p: Path, rel: str) -> list[Dependency]:
@@ -167,8 +187,27 @@ def _pyproject(p: Path, rel: str) -> list[Dependency]:
 
 
 def _poetry_lock(p: Path, rel: str) -> list[Dependency]:
+    """poetry.lock and uv.lock: every resolved package; direct if the neighbouring pyproject.toml names it."""
     data = tomllib.loads(p.read_text())
-    return [d for pkg in data.get("package", []) if (d := _dep("pypi", pkg.get("name", ""), pkg.get("version", ""), rel))]
+    declared = _declared_python(p)
+    out = []
+    for pkg in data.get("package", []):
+        name = pkg.get("name", "")
+        relation = "locked" if declared is None else ("direct" if _norm(name) in declared else "transitive")
+        if d := _dep("pypi", name, pkg.get("version", ""), rel, relation):
+            out.append(d)
+    return out
+
+
+def _pipfile_lock(p: Path, rel: str) -> list[Dependency]:
+    data = json.loads(p.read_text())
+    out = []
+    for section in ("default", "develop"):
+        for name, meta in data.get(section, {}).items():
+            version = str(meta.get("version", "")).lstrip("=") if isinstance(meta, dict) else ""
+            if d := _dep("pypi", name, version, rel, "locked"):
+                out.append(d)
+    return out
 
 
 def _package_json(p: Path, rel: str) -> list[Dependency]:
@@ -191,8 +230,17 @@ def _package_json(p: Path, rel: str) -> list[Dependency]:
 def _package_lock(p: Path, rel: str) -> list[Dependency]:
     data = json.loads(p.read_text())
     out = []
-    for key, meta in data.get("packages", {}).items():
-        if key.startswith("node_modules/") and (d := _dep("npm", key.split("node_modules/")[-1], meta.get("version", ""), rel)):
+    packages = data.get("packages", {})
+    root = packages.get("", {})
+    direct = {n for sec in ("dependencies", "devDependencies", "optionalDependencies") for n in root.get(sec, {})}
+    for key, meta in packages.items():
+        if not key.startswith("node_modules/"):
+            continue
+        name = key.split("node_modules/")[-1]
+        relation = "direct" if key.count("node_modules/") == 1 and name in direct else "transitive"
+        if not root:
+            relation = "locked"
+        if d := _dep("npm", name, meta.get("version", ""), rel, relation):
             out.append(d)
     return out
 
@@ -204,8 +252,9 @@ def _go_mod(p: Path, rel: str) -> list[Dependency]:
     if go:
         pq, note = _threshold((1, 24), "Go >= 1.24 has crypto/mlkem (ML-KEM)")(go.group(1))
         out.append(Dependency("runtime", "go", go.group(1), rel, "runtime", pq, note))
-    for m in re.finditer(r"^\s*(?:require\s+)?([\w.\-/]+\.[\w.\-/]+)\s+(v[\w.\-+]+)", text, re.M):
-        if d := _dep("golang", m.group(1), m.group(2), rel):
+    for m in re.finditer(r"^\s*(?:require\s+)?([\w.\-/]+\.[\w.\-/]+)\s+(v[\w.\-+]+)([^\n]*)", text, re.M):
+        relation = "transitive" if "// indirect" in m.group(3) else "direct"
+        if d := _dep("golang", m.group(1), m.group(2), rel, relation):
             out.append(d)
     return out
 
@@ -245,6 +294,8 @@ def _gradle(p: Path, rel: str) -> list[Dependency]:
 PARSERS = {
     "pyproject.toml": _pyproject,
     "poetry.lock": _poetry_lock,
+    "uv.lock": _poetry_lock,
+    "Pipfile.lock": _pipfile_lock,
     "package.json": _package_json,
     "package-lock.json": _package_lock,
     "go.mod": _go_mod,

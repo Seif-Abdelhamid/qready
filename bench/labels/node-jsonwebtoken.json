@@ -1,0 +1,72 @@
+{
+ "project": "node-jsonwebtoken",
+ "repo": "auth0/node-jsonwebtoken",
+ "tag": "v9.0.3",
+ "set": "held-out-5",
+ "rules": "v8 + statement matching (project-lab 782df5c), frozen before the set was pinned (a63c1d5); v9 no longer reports verify.js:135 (asymmetricKeyType check); held-out-5 is a development set from v9 on",
+ "reviewed": "2026-12-06; truth from bench/vocab grep written before qready ran on the set (see RESULTS.md)",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "lib/validateAsymmetricKey.js:7",
+   "algo": "RSA",
+   "label": "fp",
+   "note": "'rsa-pss': [...] validation table key"
+  },
+  {
+   "loc": "lib/validateAsymmetricKey.js:50",
+   "algo": "RSA",
+   "label": "fp",
+   "note": "case 'rsa-pss': validation switch"
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "sign.js:14",
+    "text": "SUPPORTED_ALGS = ['RS256', ..., 'ES512', ...]",
+    "note": ""
+   },
+   {
+    "loc": "sign.js:16",
+    "text": "SUPPORTED_ALGS.splice(..., 'PS256', ...)",
+    "note": ""
+   },
+   {
+    "loc": "verify.js:11",
+    "text": "PUB_KEY_ALGS = ['RS256', 'RS384', 'RS512']",
+    "note": ""
+   },
+   {
+    "loc": "verify.js:12",
+    "text": "EC_KEY_ALGS = ['ES256', ...]",
+    "note": ""
+   },
+   {
+    "loc": "verify.js:13",
+    "text": "RSA_KEY_ALGS = ['RS256', ...]",
+    "note": ""
+   },
+   {
+    "loc": "verify.js:17",
+    "text": "PUB_KEY_ALGS.splice(..., 'PS256', ...)",
+    "note": ""
+   },
+   {
+    "loc": "verify.js:18",
+    "text": "RSA_KEY_ALGS.splice(..., 'PS256', ...)",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "sign.js:232",
+    "text": "jws.createSign({header, ...})",
+    "note": ""
+   }
+  ],
+  "out": 12
+ }
+}

@@ -151,6 +151,7 @@ class CbomBuilder:
                     {"name": "qready:crypto-role", "value": d.role},
                     {"name": "qready:pq-capable", "value": d.pq},
                     {"name": "qready:manifest", "value": d.path},
+                    {"name": "qready:relation", "value": getattr(d, "relation", "direct")},
                 ],
             },
         )

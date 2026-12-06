@@ -13,9 +13,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from contextlib import closing
 from pathlib import Path
 
-from . import __version__
+from . import __version__, history
 from .ai import ACCEPTED, provider_from_env, suggest
 from .cbom import CbomBuilder
 from .certs import scan_dir
@@ -41,7 +42,8 @@ from .graph import (
 )
 from .graph import save as save_graph
 from .hsm import list_token
-from .migrate import plan_nginx
+from .iac import iac_findings, scan_iac
+from .migrate import plan_haproxy, plan_nginx
 from .migrate import render as render_plan
 from .policy import PolicyError, apply_policy, load_policy
 from .report import render
@@ -68,7 +70,9 @@ def _targets(args: argparse.Namespace) -> list[str]:
 def _suggest(args: argparse.Namespace) -> int:
     runner = DockerRunner(image=args.image, setup=args.setup_cmd or "") if args.test_cmd else None
     try:
-        result = suggest(args.code, args.location, provider_from_env(), args.test_cmd or "", runner)
+        result = suggest(
+            args.code, args.location, provider_from_env(), args.test_cmd or "", runner, notify=lambda m: print(m, file=sys.stderr)
+        )
     except (LookupError, ValueError, OSError) as exc:
         print(f"qready: suggest: {exc}", file=sys.stderr)
         return 2
@@ -135,6 +139,39 @@ def _impact(args: argparse.Namespace) -> int:
     return 0
 
 
+def _history(args: argparse.Namespace) -> int:
+    if not Path(args.db).is_file():
+        print(f"qready: history: {args.db} not found (create it with qready scan --record)", file=sys.stderr)
+        return 2
+    with closing(history.connect(args.db)) as db:
+        if args.set:
+            if not args.status:
+                print("qready: history: --set needs --status", file=sys.stderr)
+                return 2
+            try:
+                history.set_status(db, args.set, args.status, args.note)
+            except (LookupError, ValueError) as exc:
+                print(f"qready: history: {exc}", file=sys.stderr)
+                return 2
+            print(f"{args.set}: {args.status}")
+            return 0
+        if args.changes:
+            rows = history.changes(db)
+            for r in rows:
+                manual = f" [{r['manual']}]" if r["manual"] else ""
+                print(f"{r['event']:<13} {r['priority']} {r['asset']}  {r['location']}  ({r['id']}){manual}")
+            if not rows:
+                print("no changes in the latest scan")
+        else:
+            for r in history.timeline(db):
+                counts = " ".join(f"{p}:{r['open'].get(p, 0)}" for p in ("P0", "P1", "P2", "P3"))
+                ev = ", ".join(f"{k} {v}" for k, v in sorted(r["events"].items())) or "no changes"
+                print(f"scan {r['scan']:>3}  {r['at']}  [{r['scope']}]  {counts}  ({ev})")
+        if args.json:
+            Path(args.json).write_text(json.dumps(history.export(db), indent=2))
+    return 0
+
+
 def _diff(args: argparse.Namespace) -> int:
     try:
         old, new = (json.loads(Path(p).read_text())["findings"] for p in (args.old, args.new))
@@ -151,20 +188,21 @@ def _diff(args: argparse.Namespace) -> int:
 
 
 def _migrate(args: argparse.Namespace) -> int:
-    path = Path(args.nginx)
+    path = Path(args.nginx or args.haproxy)
     try:
         text = path.read_text()
     except OSError as exc:
         print(f"qready: {exc}", file=sys.stderr)
         return 2
-    plan = plan_nginx(text, path.name)
+    plan = plan_nginx(text, path.name) if args.nginx else plan_haproxy(text, path.name)
     print(render_plan(plan))
     if args.plan:
         Path(args.plan).write_text(json.dumps(plan.to_dict(), indent=2))
     if args.write and plan.changed:
         path.with_name(path.name + ".bak").write_text(text)
         path.write_text(plan.new_text)
-        print(f"Wrote {path} (backup: {path.name}.bak). Now: nginx -t && nginx -s reload, then validate.")
+        check = "nginx -t && nginx -s reload" if args.nginx else "haproxy -c -f FILE, then reload"
+        print(f"Wrote {path} (backup: {path.name}.bak). Now: {check}, then validate.")
     return 0
 
 
@@ -179,6 +217,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--code", action="append", metavar="DIR", help="source tree to scan (repeatable)")
     s.add_argument("--certs", action="append", metavar="DIR", help="directory of PEM certificates (repeatable)")
     s.add_argument("--deps", action="append", metavar="DIR", help="dependency manifests to inventory (repeatable)")
+    s.add_argument(
+        "--iac",
+        action="append",
+        metavar="DIR",
+        help="Terraform, Kubernetes/cert-manager, nginx, HAProxy and Envoy files: configured TLS and keys (repeatable)",
+    )
     s.add_argument("--pkcs11-module", metavar="LIB", help="PKCS#11 module, e.g. libsofthsm2.so")
     s.add_argument("--token", metavar="LABEL", help="token label (PIN from $QREADY_PKCS11_PIN)")
     s.add_argument("--openssl", default="openssl", help="OpenSSL >= 3.5 binary (ML-KEM/ML-DSA support)")
@@ -188,14 +232,24 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--policy", metavar="FILE", help="qready.toml: disallowed algorithms, minimum RSA size, expiring exceptions")
     s.add_argument("--json", metavar="FILE", help="also write the findings as JSON (for other tools)")
     s.add_argument("--graph", metavar="FILE", help="also write the cryptographic dependency graph as JSON")
+    s.add_argument("--record", metavar="DB", help="record this scan in a local SQLite history (finding lifecycle)")
+    hi = sub.add_parser("history", help="finding lifecycle across recorded scans (new, resolved, reintroduced, ...)")
+    hi.add_argument("db", help="SQLite file written by qready scan --record")
+    hi.add_argument("--changes", action="store_true", help="only what changed in the latest scan (for notifications)")
+    hi.add_argument("--set", metavar="ID", help="set a manual state on one finding")
+    hi.add_argument("--status", choices=["investigating", "scheduled", "migration-proposed", "migration-validated"])
+    hi.add_argument("--note", default="", help="note stored with --set")
+    hi.add_argument("--json", metavar="FILE", help="write timeline and inventory as JSON (the dashboard reads it)")
     im = sub.add_parser("impact", help="query a --graph file: what an asset depends on and what changing it affects")
     im.add_argument("graph", help="graph JSON written by qready scan --graph")
     im.add_argument("query", nargs="?", help="node id, or text in an id or label (omit to list the migration order)")
     im.add_argument("--json", metavar="FILE", help="write the answer as JSON")
     m = sub.add_parser("migrate", help="propose a reviewable migration (diff + validation + rollback)")
     msub = m.add_subparsers(dest="recipe", required=True)
-    tg = msub.add_parser("tls-groups", help="nginx: offer hybrid X25519MLKEM768 first and enable TLS 1.3")
-    tg.add_argument("--nginx", metavar="FILE", required=True, help="nginx configuration file")
+    tg = msub.add_parser("tls-groups", help="nginx or HAProxy: offer hybrid X25519MLKEM768 first and enable TLS 1.3")
+    target = tg.add_mutually_exclusive_group(required=True)
+    target.add_argument("--nginx", metavar="FILE", help="nginx configuration file")
+    target.add_argument("--haproxy", metavar="FILE", help="HAProxy configuration file")
     tg.add_argument("--write", action="store_true", help="apply the change (keeps FILE.bak); default is a dry run")
     tg.add_argument("--plan", metavar="FILE", help="also write the plan as JSON (evidence for review)")
     df = sub.add_parser("diff", help="compare two scan --json outputs: new / resolved / changed findings")
@@ -220,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
         return _suggest(args)
     if args.cmd == "impact":
         return _impact(args)
+    if args.cmd == "history":
+        return _history(args)
     if args.cmd == "diff":
         return _diff(args)
     if args.cmd == "migrate":
@@ -284,6 +340,20 @@ def main(argv: list[str] | None = None) -> int:
         add_deps(graph, deps)
         findings += dep_findings(deps)
         scope["dependency manifests"] += len({dep.path for dep in deps})
+    for d in args.iac or []:
+        res = scan_iac(d, openssl=args.openssl)
+        for u in res.usages:
+            cbom.usage(u)
+        add_code(graph, d, res.usages)
+        findings += iac_findings(res)
+        for x in res.unresolved:
+            reason = f"{x['resource']}: value {x['value']} is not a literal"
+            graph.unresolved.append(
+                {"node": f"file:{x['location'].rsplit(':', 1)[0]}", "relation": x["attribute"], "reason": reason}
+            )
+        scope["IaC/config files"] = scope.get("IaC/config files", 0) + len(
+            {u.path for u in res.usages} | {f.location.rsplit(":", 1)[0] for f in res.findings}
+        )
     if args.pkcs11_module:
         keys = list_token(args.pkcs11_module, args.token)
         for k in keys:
@@ -308,6 +378,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         doc = {"scope": scope, "findings": [f.__dict__ for f in findings]}
         Path(args.json).write_text(json.dumps(doc, indent=2))
+    if args.record:
+        with closing(history.connect(args.record)) as db:
+            scanned = [f"tls:{t}" for t in targets] + [
+                f"{kind}:{history.target_label(d)}"
+                for kind, ds in (("code", args.code), ("certs", args.certs), ("deps", args.deps), ("iac", args.iac))
+                for d in ds or []
+            ]
+            scanned += [f"pkcs11:{args.token}"] if args.pkcs11_module else []
+            ev = history.record(db, [f.__dict__ for f in findings], scope, targets=scanned)  # fmt: skip
+        print(f"recorded scan {ev['scan']} ({ev['label']}): {ev['new']} new, {ev['resolved']} resolved, "
+              f"{ev['reintroduced']} reintroduced, {ev['worsened']} worsened", file=sys.stderr)  # fmt: skip
     if not args.report:
         print(report)
     if args.fail_on and any(ORDER[f.priority] <= ORDER[args.fail_on] for f in findings if not f.exception):

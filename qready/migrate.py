@@ -57,6 +57,10 @@ class Plan:
     changes: list[Change] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     diff: str = ""
+    recipe: str = "tls-groups/nginx"
+    prerequisites: list[str] = field(default_factory=lambda: list(PREREQUISITES))
+    validation: list[str] = field(default_factory=lambda: list(VALIDATION))
+    rollback: str = ROLLBACK
 
     @property
     def changed(self) -> bool:
@@ -66,14 +70,14 @@ class Plan:
     def to_dict(self) -> dict:
         """Machine-readable plan (evidence for review)."""
         return {
-            "recipe": "tls-groups/nginx",
+            "recipe": self.recipe,
             "path": self.path,
             "changed": self.changed,
             "changes": [asdict(c) for c in self.changes],
             "notes": self.notes,
-            "prerequisites": PREREQUISITES,
-            "validation": VALIDATION,
-            "rollback": ROLLBACK,
+            "prerequisites": self.prerequisites,
+            "validation": self.validation,
+            "rollback": self.rollback,
             "diff": self.diff,
         }
 
@@ -141,7 +145,7 @@ def plan_nginx(text: str, path: str = "nginx.conf") -> Plan:
 
 def render(plan: Plan) -> str:
     """Human-readable plan: diff, why, prerequisites, validation and rollback."""
-    out = [f"# qready migrate tls-groups: {plan.path}", ""]
+    out = [f"# qready migrate {plan.recipe}: {plan.path}", ""]
     if plan.changed:
         out += [plan.diff.rstrip("\n"), "", "Changes:"]
         out += [f"- line {c.line} ({c.kind}): {c.why}" for c in plan.changes]
@@ -149,7 +153,72 @@ def render(plan: Plan) -> str:
         out.append("No change proposed.")
     if plan.notes:
         out += ["", "Notes:"] + [f"- {n}" for n in plan.notes]
-    out += ["", "Prerequisites:"] + [f"- {p}" for p in PREREQUISITES]
-    out += ["", "Validate:"] + [f"- {v}" for v in VALIDATION]
-    out += ["", f"Rollback: {ROLLBACK}", ""]
+    out += ["", "Prerequisites:"] + [f"- {p}" for p in plan.prerequisites]
+    out += ["", "Validate:"] + [f"- {v}" for v in plan.validation]
+    out += ["", f"Rollback: {plan.rollback}", ""]
     return "\n".join(out)
+
+
+# ----------------------------------------------------------------------------------------------- HAProxy
+HAPROXY_PREREQUISITES = [
+    "HAProxy linked against OpenSSL >= 3.5 (`haproxy -vv` shows the OpenSSL version; older ones reject the group name)",
+    "TLS 1.3 allowed on the bind lines (hybrid groups exist only in TLS 1.3)",
+]
+HAPROXY_VALIDATION = [
+    "haproxy -c -f haproxy.cfg (configuration check) before reload",
+    "qready scan --tls HOST:443 before and after: 'no ML-KEM hybrid key exchange' must disappear",
+    "openssl s_client -connect HOST:443 -groups X25519 must still succeed (classical clients keep working)",
+]
+HAPROXY_ROLLBACK = "restore the .bak file written by --write (or apply the diff in reverse), then haproxy -c and reload"
+_HAP_CURVES = re.compile(r"(?P<key>\b(?:ssl-default-bind-curves|curves))\s+(?P<value>\S+)")
+_HAP_MAXVER = re.compile(r"(?P<key>\bssl-max-ver)\s+(?P<value>TLSv1\.[012]|SSLv3)\b")
+
+
+def plan_haproxy(text: str, path: str = "haproxy.cfg") -> Plan:
+    """Propose the tls-groups migration for one HAProxy configuration.
+
+    ``ssl-default-bind-curves`` and per-bind ``curves`` lists without an ML-KEM group get X25519MLKEM768 prepended
+    (classical groups kept). ``ssl-max-ver`` below TLS 1.3 is raised to TLSv1.3 and ``no-tlsv13`` is removed, because
+    the hybrid group needs TLS 1.3. ``force-tlsv12`` is reported, not rewritten (it pins the protocol on purpose).
+    Without any curve list HAProxy uses OpenSSL's defaults, which offer X25519MLKEM768 first with OpenSSL >= 3.5.
+    """
+    lines = text.splitlines(keepends=True)
+    plan = Plan(path=path, new_text=text, recipe="tls-groups/haproxy", prerequisites=list(HAPROXY_PREREQUISITES),
+                validation=list(HAPROXY_VALIDATION), rollback=HAPROXY_ROLLBACK)  # fmt: skip
+    saw_curves = False
+    for i, line in enumerate(lines):
+        code = line.split("#", 1)[0]
+        original = line.rstrip("\n")
+        edits = []  # (start, end, replacement, kind, why)
+        for m in _HAP_CURVES.finditer(code):
+            saw_curves = True
+            new = _edit_curve(m.group("value"))
+            if new:
+                edits.append((m.start("value"), m.end("value"), new, "prepend-hybrid-group",
+                              "offer hybrid ML-KEM first; keep classical groups for older clients"))  # fmt: skip
+        for m in _HAP_MAXVER.finditer(code):
+            edits.append((m.start("value"), m.end("value"), "TLSv1.3", "enable-tls13", "X25519MLKEM768 exists only in TLS 1.3"))
+        for m in re.finditer(r"\s+no-tlsv13\b", code):
+            edits.append((m.start(), m.end(), "", "enable-tls13", "no-tlsv13 disables the only protocol with hybrid groups"))
+        if re.search(r"\bforce-tlsv1[0-2]\b", code):
+            plan.notes.append(f"line {i + 1}: force-tlsv1x pins an old protocol; hybrid ML-KEM needs TLS 1.3 (not rewritten)")
+        for start, end, new, kind, why in sorted(edits, reverse=True):  # right to left: offsets stay valid
+            line = line[:start] + new + line[end:]
+            plan.changes.append(Change(kind, i + 1, original, "", why))
+        if edits:
+            lines[i] = line
+            plan.changes[-len(edits) :] = [
+                Change(c.kind, c.line, c.before, line.rstrip("\n"), c.why) for c in plan.changes[-len(edits) :]
+            ]
+    if not saw_curves:
+        plan.notes.append(
+            "no curves / ssl-default-bind-curves: HAProxy uses OpenSSL's default groups, which offer X25519MLKEM768 "
+            "first only with OpenSSL >= 3.5 (verify with haproxy -vv and qready scan --tls)"
+        )
+    plan.changes.sort(key=lambda c: (c.line, c.kind))
+    plan.new_text = "".join(lines)
+    if plan.changed:
+        plan.diff = "".join(
+            difflib.unified_diff(text.splitlines(keepends=True), lines, fromfile=path, tofile=f"{path} (proposed)")
+        )
+    return plan

@@ -46,7 +46,7 @@ jobs:
       - name: Install OpenSSL 3.5, SoftHSM2, OpenSC, Python
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates openssl softhsm2 opensc python3 python3-venv nginx
+          apt-get install -y --no-install-recommends git ca-certificates openssl softhsm2 opensc python3 python3-venv nginx haproxy
           openssl version
       - uses: actions/checkout@v4
       - name: Lab end to end (real PQC handshakes, ML-DSA PKI, SoftHSM2 token)
@@ -106,6 +106,8 @@ jobs:
       - run: pip install -e .
       - name: Validate three candidate patches in the sandbox
         run: python examples/ai-fix-demo/validate_demo.py --json validation-demo.json
+      - name: End-to-end migration (discover, graph, validate in sandbox, rescan, lifecycle, evidence)
+        run: python examples/end-to-end/demo.py --out e2e
       - name: Sandbox has no network and no host credentials
         run: |
           python - <<'PY'

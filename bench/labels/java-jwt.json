@@ -1,0 +1,88 @@
+{
+ "project": "java-jwt",
+ "repo": "auth0/java-jwt",
+ "tag": "4.6.2",
+ "set": "held-out-5",
+ "rules": "v8 + statement matching (project-lab 782df5c), frozen before the set was pinned (a63c1d5); relabelled for v9 (held-out-5 is a development set from v9 on)",
+ "reviewed": "2026-12-06; truth from bench/vocab grep written before qready ran on the set (see RESULTS.md)",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:32",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "new RSAAlgorithm(..., \"SHA256withRSA\", ...)"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:68",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "new RSAAlgorithm(..., \"SHA384withRSA\", ...)"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:104",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "new RSAAlgorithm(..., \"SHA512withRSA\", ...)"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:339",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "new ECDSAAlgorithm(..., \"SHA256withECDSA\", ...)"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:375",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "new ECDSAAlgorithm(..., \"SHA384withECDSA\", ...)"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:411",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "new ECDSAAlgorithm(..., \"SHA512withECDSA\", ...)"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:143",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "\"RSASSA-PSS\" literal [rules v9: found after held-out-5, development]"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:183",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "\"RSASSA-PSS\" literal [rules v9: found after held-out-5, development]"
+  },
+  {
+   "loc": "lib/src/main/java/com/auth0/jwt/algorithms/Algorithm.java:223",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "\"RSASSA-PSS\" literal [rules v9: found after held-out-5, development]"
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "lib/src/main/java/com/auth0/jwt/algorithms/CryptoHelper.java:157",
+    "text": "Signature.getInstance(algorithm)",
+    "note": ""
+   },
+   {
+    "loc": "lib/src/main/java/com/auth0/jwt/algorithms/CryptoHelper.java:209",
+    "text": "Signature.getInstance(algorithm)",
+    "note": ""
+   },
+   {
+    "loc": "lib/src/main/java/com/auth0/jwt/algorithms/CryptoHelper.java:302",
+    "text": "Signature.getInstance(algorithm)",
+    "note": ""
+   }
+  ],
+  "out": 45
+ }
+}

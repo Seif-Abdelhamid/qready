@@ -21,11 +21,15 @@ access token (see :func:`provider_from_env`). With neither, qready prints the re
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 
@@ -39,6 +43,7 @@ TOKEN_URL = "https://api.anthropic.com/v1/oauth/token"  # noqa: S105  # nosec B1
 API_VERSION = "2026-10-21"
 JWT_BEARER = "urn:ietf:params:oauth:grant-type:jwt-bearer"
 WINDOW = 12
+MAX_PROMPT_CHARS = 20_000  # one finding's window; anything larger is not a minimal request
 
 SYSTEM = """You are a careful application-security engineer helping migrate cryptography.
 You receive ONE finding from the qready scanner and a numbered excerpt of ONE source file.
@@ -96,14 +101,19 @@ class AnthropicProvider:
     """Anthropic Messages API (standard library HTTP, fixed host).
 
     Exactly one of ``api_key`` (sent as ``x-api-key``) or ``access_token`` (a short-lived federated token, sent as
-    ``Authorization: Bearer``) is used.
+    ``Authorization: Bearer``) is used. Thinking is always on for current Claude models and counts toward
+    ``max_tokens``, so the limit leaves room for it; a reply cut off by the limit or declined (``stop_reason``
+    ``max_tokens`` / ``refusal``) is raised as an error, never parsed as a patch.
     """
 
     api_key: str = ""
     model: str = DEFAULT_MODEL
-    max_tokens: int = 2000
-    timeout: int = 120
+    max_tokens: int = 16000
+    timeout: int = 300
     access_token: str = ""
+    name: str = "anthropic"
+    host: str = "api.anthropic.com"
+    last_usage: dict = field(default_factory=dict)
 
     def complete(self, system: str, prompt: str) -> str:
         """POST one message and return the text of the reply."""
@@ -115,7 +125,59 @@ class AnthropicProvider:
         }
         auth = {"authorization": f"Bearer {self.access_token}"} if self.access_token else {"x-api-key": self.api_key}
         data = _post_json(API_URL, body, {**auth, "anthropic-version": API_VERSION}, self.timeout)
+        self.last_usage = {k: v for k, v in (data.get("usage") or {}).items() if isinstance(v, int)}
+        stop = data.get("stop_reason")
+        if stop == "refusal":
+            raise ProviderError(f"model declined ({(data.get('stop_details') or {}).get('category') or 'no category'})")
+        if stop == "max_tokens":
+            raise ProviderError(f"reply cut off at max_tokens={self.max_tokens}")
         return "".join(part.get("text", "") for part in data.get("content", []) if part.get("type") == "text")
+
+
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+@dataclass
+class OllamaProvider:
+    """A model served locally by Ollama (``/api/chat``): code never leaves the machine.
+
+    The base URL must point at this machine; anything else is refused, so the setting cannot be used to send code to
+    another host.
+    """
+
+    model: str
+    base_url: str = "http://127.0.0.1:11434"
+    timeout: int = 600
+    name: str = "ollama"
+    last_usage: dict = field(default_factory=dict)
+
+    @property
+    def host(self) -> str:
+        """Host part of the base URL."""
+        return urllib.parse.urlsplit(self.base_url).hostname or ""
+
+    def complete(self, system: str, prompt: str) -> str:
+        """POST one chat request to the local server and return the reply text."""
+        parts = urllib.parse.urlsplit(self.base_url)
+        if parts.scheme not in ("http", "https") or parts.hostname not in LOCAL_HOSTS:
+            raise ProviderError(f"refusing non-local model endpoint {self.base_url}")
+        body = {
+            "model": self.model,
+            "stream": False,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        }
+        req = urllib.request.Request(  # noqa: S310 - scheme and host checked above (local only)
+            self.base_url.rstrip("/") + "/api/chat", data=json.dumps(body).encode(),
+            headers={"content-type": "application/json"}, method="POST",
+        )  # fmt: skip
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310  # nosec B310 - local host only
+            data = json.loads(r.read())
+        self.last_usage = {k: data[k] for k in ("prompt_eval_count", "eval_count") if isinstance(data.get(k), int)}
+        return (data.get("message") or {}).get("content", "")
+
+
+class ProviderError(RuntimeError):
+    """The provider returned no usable reply (refusal, truncation, non-local endpoint)."""
 
 
 def exchange_identity_token(
@@ -190,6 +252,8 @@ def apply_unified_diff(text: str, diff: str) -> str:
         i += 1
         while i < len(lines) and not lines[i].startswith("@@"):
             tag, body = lines[i][:1], lines[i][1:]
+            if lines[i] in ("\n", "\r\n"):  # a blank context line whose single leading space was stripped
+                tag, body = " ", lines[i]
             if tag in (" ", "-"):
                 if pos >= len(src) or src[pos].rstrip("\n") != body.rstrip("\n"):
                     raise ValueError(f"context does not match at line {pos + 1}")
@@ -222,6 +286,7 @@ class Suggestion:
     system: str = ""
     prompt: str = ""
     validation: dict = field(default_factory=dict)
+    request: dict = field(default_factory=dict)  # provider, host, model, request hash, sizes, token usage (no code)
 
     def to_dict(self) -> dict:
         """JSON-ready."""
@@ -234,6 +299,7 @@ def suggest(
     provider: Provider | None,
     test_command: str = "",
     runner: Runner | None = None,
+    notify: Callable[[str], None] | None = None,
 ) -> Suggestion:
     """Ask the provider for a patch for one finding and validate it in stages (never touches the user's files)."""
     root = Path(root)
@@ -244,23 +310,45 @@ def suggest(
     system, prompt = build_request(root, location, target.asset, target.message)
     if provider is None:
         return Suggestion("prompt-only", "no provider configured (set ANTHROPIC_API_KEY)", system=system, prompt=prompt)
-    reply = provider.complete(system, prompt).strip()
+    if len(prompt) > MAX_PROMPT_CHARS:
+        return Suggestion(
+            "rejected", f"request of {len(prompt)} characters exceeds {MAX_PROMPT_CHARS}", system=system, prompt=prompt
+        )
+    meta = {
+        "provider": getattr(provider, "name", type(provider).__name__),
+        "host": getattr(provider, "host", ""),
+        "model": getattr(provider, "model", ""),
+        "request_sha256": hashlib.sha256((system + "\x00" + prompt).encode()).hexdigest(),
+        "prompt_chars": len(prompt),
+        "sent_at": datetime.now(UTC).isoformat(timespec="seconds"),
+    }
+    if notify:
+        notify(
+            f"qready: sending a redacted {prompt.count(chr(10)) + 1}-line request about {location} to "
+            f"{meta['provider']} ({meta['host'] or 'local'}, model {meta['model']})"
+        )
+    try:
+        reply = provider.complete(system, prompt).strip()
+    except (ProviderError, OSError, ValueError) as exc:
+        meta["usage"] = getattr(provider, "last_usage", {})
+        return Suggestion("rejected", f"provider error: {exc}", system=system, prompt=prompt, request=meta)
+    meta["usage"] = getattr(provider, "last_usage", {})
     reply = re.sub(r"^```(?:diff)?\n|\n```$", "", reply)
     if reply.startswith("NO_SAFE_CHANGE") or "@@" not in reply:
-        return Suggestion("rejected", f"model gave no patch: {reply[:200]}", system=system, prompt=prompt)
+        return Suggestion("rejected", f"model gave no patch: {reply[:200]}", system=system, prompt=prompt, request=meta)
     files = _diff_files(reply)
     original = (root / path).read_text(errors="replace")
     if not files or files == {path}:
         try:
             patched = apply_unified_diff(original, reply)
         except ValueError as exc:
-            return Suggestion("rejected", f"patch does not apply: {exc}", reply, system, prompt)
+            return Suggestion("rejected", f"patch does not apply: {exc}", reply, system, prompt, request=meta)
     else:
         patched = original
     v = validate_patch(root, path, original, patched, target, files, test_command, runner)
     failed = next((st for st in v.stages if st.result == "failed"), None)
     reason = f"{failed.name}: {failed.detail}" if failed else f"{target.asset} no longer reported; stages passed"
-    return Suggestion(v.status, reason, reply, system, prompt, v.to_dict())
+    return Suggestion(v.status, reason, reply, system, prompt, v.to_dict(), meta)
 
 
 def provider_from_env() -> Provider | None:
@@ -275,6 +363,8 @@ def provider_from_env() -> Provider | None:
     The model comes from ``QREADY_AI_MODEL`` (default ``claude-opus-5-5``).
     """
     env = os.environ
+    if env.get("QREADY_AI_PROVIDER") == "ollama":
+        return OllamaProvider(env.get("QREADY_AI_MODEL") or "llama3.1", env.get("QREADY_OLLAMA_URL", "http://127.0.0.1:11434"))
     model = env.get("QREADY_AI_MODEL") or DEFAULT_MODEL
     if env.get("ANTHROPIC_API_KEY"):
         return AnthropicProvider(api_key=env["ANTHROPIC_API_KEY"], model=model)

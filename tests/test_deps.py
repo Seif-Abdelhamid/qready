@@ -79,3 +79,49 @@ def test_cbom_with_libraries_is_schema_valid():
         b.library(dep)
     errors = list(validator().iter_errors(b.document()))
     assert not errors, errors[0].message
+
+
+def test_direct_and_transitive_dependencies(tmp_path):
+    """Lockfiles say whether a crypto library is a direct dependency or pulled in by another package."""
+    import json
+
+    from qready.deps import scan_deps
+
+    node = tmp_path / "node"
+    node.mkdir()
+    (node / "package-lock.json").write_text(json.dumps({"packages": {
+        "": {"dependencies": {"jose": "^5.9.6"}},
+        "node_modules/jose": {"version": "5.9.6"},
+        "node_modules/node-forge": {"version": "1.3.1"},
+        "node_modules/jose/node_modules/node-forge": {"version": "0.10.0"},
+    }}))  # fmt: skip
+    py = tmp_path / "py"
+    py.mkdir()
+    (py / "pyproject.toml").write_text('[project]\nname = "svc"\ndependencies = ["pyjwt>=2"]\n')
+    (py / "uv.lock").write_text(
+        'version = 1\n[[package]]\nname = "pyjwt"\nversion = "2.10.1"\n[[package]]\nname = "cryptography"\nversion = "43.0.3"\n'
+    )
+    go = tmp_path / "go"
+    go.mkdir()
+    (go / "go.mod").write_text("module x\n\ngo 1.24\n\nrequire (\n\tgolang.org/x/crypto v0.36.0 // indirect\n)\n")
+    rel = {(d.path.split("/")[0], d.name, d.version): d.relation for d in scan_deps(tmp_path)}
+    assert rel[("node", "jose", "5.9.6")] == "direct"
+    assert rel[("node", "node-forge", "1.3.1")] == "transitive" and rel[("node", "node-forge", "0.10.0")] == "transitive"
+    assert rel[("py", "pyjwt", "2.10.1")] == "direct" and rel[("py", "cryptography", "43.0.3")] == "transitive"
+    assert rel[("go", "golang.org/x/crypto", "v0.36.0")] == "transitive"
+
+
+def test_transitive_shows_in_findings_and_cbom(tmp_path):
+    """The relation reaches the finding message and the CBOM component properties."""
+    from qready.cbom import CbomBuilder
+    from qready.deps import scan_deps
+    from qready.findings import dep_findings
+
+    (tmp_path / "go.mod").write_text("module x\n\ngo 1.24\n\nrequire github.com/cloudflare/circl v1.6.1 // indirect\n")
+    deps = [d for d in scan_deps(tmp_path) if d.ecosystem == "golang"]
+    assert any("(transitive)" in f.message for f in dep_findings(deps))
+    b = CbomBuilder()
+    for d in deps:
+        b.library(d)
+    props = {p["name"]: p["value"] for c in b.document()["components"] for p in c.get("properties", [])}
+    assert props["qready:relation"] == "transitive"

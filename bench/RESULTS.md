@@ -192,3 +192,47 @@ P 100% / R 99.5%, held-out-4 P 99.0% / R 99.0% (`bench/results/heldout{2,3,4}_ru
 comparison script reports 99 sites found by both tools and 22 found only by CBOMkit (sites reached through
 constants such as `getKeyFactory(KeyAlgorithm.RSA)`, plus data-flow cases). The table above is the v7.1 snapshot.
 None of this is an accuracy claim: the published number stays at v6 on held-out-4 until held-out-5.
+
+## Held-out round 5 (2026-12-06): rules v8 + statement matching, labels independent of qready output
+
+**Protocol.** Rules frozen at project-lab `782df5c`. Four projects new to qready (one per language) were chosen and
+pinned by SHA-256 in `a63c1d5` before qready ran on them: trustme v1.3.0, certmagic v0.25.6, java-jwt 4.6.2,
+node-jsonwebtoken v9.0.3. Unlike earlier rounds, the ground truth did **not** start from qready's hits: every line
+of a broad crypto-vocabulary grep written for this round (`bench/heldout5_vocab.sh`, 129 lines in 15 files) was
+read and labelled first (visible algorithm choice / indirect / generic / out); qready was run afterwards and its
+hits matched to those labels. Labels: `bench/labels/{trustme,certmagic,java-jwt,node-jsonwebtoken}.json`; output:
+`bench/results/heldout5_rules-v8.json`. Same labelling conventions as before (type checks, imports, enum/const
+definitions and comments are out of scope; enum defaults and algorithm tables are indirect).
+
+| | Result | 95% interval (Wilson) |
+|---|---|---|
+| Precision | 15/18 = **83.3%** (strict 83.3%) | 60.8% to 94.2% |
+| Recall, algorithm visible at the call site | 15/15 = **100%** | 79.6% to 100% |
+| Recall including indirect | 15/30 = **50.0%** | 33.2% to 66.8% |
+| Generic calls (out of reach by design) | 6 | |
+
+By language: Go 7/7 hits correct, all visible sites found; Python 2/2; Java 6/6 correct (all `"SHA256withRSA"`-style
+literals, i.e. indirect sites); JavaScript 0/3: the three false positives are the `"rsa-pss"` literal rule firing on
+key-type checks (`['rsa', 'rsa-pss'].includes(key.asymmetricKeyType)`, a validation table, a `case` label).
+Indirect misses: JWT algorithm names (`RS256`, `ES256`, `PS256` tables in node-jsonwebtoken), `"RSASSA-PSS"` passed
+to java-jwt's own wrapper, and enum/constant defaults (`KeyType.ECDSA`, `KeyType: P256`).
+
+**How to read it.** The sample is small (30 in-scope sites, 4 projects), so the intervals are wide; the precision
+estimate overlaps held-out-4's (97.7%, interval 94.2% to 99.1% with its 174 hits) only at its top end, and the
+difference comes from one rule on one project. Recall on visible sites stays at 100% here, but 15 sites is too few to
+claim more than "above 80%". The independent labelling makes indirect recall (50%) the most informative number: the
+scanner sees direct API calls well and misses algorithm choices expressed as data. These are the published v8
+numbers; held-out-4 (v6) stays as its own row and is not replaced. Fixing the `"rsa-pss"` false positives or adding
+JWT names turns held-out-5 into a development set; the next claim needs held-out-6.
+
+## Rules v9 (development numbers only)
+
+From held-out-5: `"RSASSA-PSS"` is a Java algorithm literal (java-jwt), and a JavaScript literal on a line that reads
+`asymmetricKeyType`/`asymmetricKeyDetails` is a key-type check, not an algorithm choice (node-jsonwebtoken verify.js).
+A broader filter (skipping `case 'x':` and object keys too) was tried and rejected: it removed real algorithm dispatch
+in oauth4webapi and ssh2 that earlier rounds labelled correct. JOSE names (RS256, ES256, PS256) were also tried and
+rejected for now: earlier rounds treated JWT algorithm tables as out of scope, so counting them would silently change
+those rounds' ground truth; this is a known gap, to be decided with a re-labelling of all rounds under one rule.
+v9 on held-out-5, now a development set: precision 90.0%, recall 100%, incl. indirect 60.0%
+(`bench/results/heldout5_rules-v9_dev.json`); held-out-2/3/4 unchanged. The published held-out-5 numbers stay those
+of v8 above.

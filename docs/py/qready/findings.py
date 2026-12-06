@@ -256,7 +256,7 @@ def dep_findings(deps: list) -> list[Finding]:
     for d in deps:
         if d.pq in ("n/a",):
             continue
-        label = f"{d.name} {d.version}".strip()
+        label = f"{d.name} {d.version}".strip() + (" (transitive)" if getattr(d, "relation", "direct") == "transitive" else "")
         if d.pq == "no":
             msg = f"{label}: no post-quantum algorithms in this version; {d.note}"
         elif d.pq == "unknown":

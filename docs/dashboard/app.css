@@ -534,3 +534,7 @@ td.mono {
 .gorder { margin-top: 10px; }
 .gorder ol { padding-left: 22px; }
 .gorder li { margin: 6px 0; }
+
+/* history */
+#h-chart svg { font: 10.5px var(--mono); fill: var(--muted); }
+#h-chart .hv { fill: var(--text); }

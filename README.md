@@ -69,6 +69,7 @@ migration (static-RSA key transport and finite-field DHE, B15) and, with rules v
 | TLS endpoints     | `openssl s_client` (OpenSSL >= 3.5) three times per target: hybrid ML-KEM groups only, classical groups only, and the default list; then two TLS 1.2 checks: static-RSA suites only, finite-field DHE suites only | ML-KEM support; servers that _prefer_ classical; servers that answer an ML-KEM-only client by falling back to finite-field DHE (TLS 1.2); static-RSA key transport (no forward secrecy); DHE group size; certificate chain |
 | Certificate files | `openssl x509` (parses ML-DSA certificates too)                                                                                                                      | quantum-vulnerable leaf vs CA keys, CA certificates valid past 2035, SHA-1/MD5 signatures, keys below 112 bits, expired or expiring within 30 days; one finding per certificate even when it appears in several files |
 | Source code       | Python: syntax-tree analysis (`ast`: imports, aliases, multi-line calls, module constants; `cryptography`, `hashlib`, PyCryptodome, liboqs). Pattern rules for Go (`crypto/*`, `crypto/mlkem`), Java (JCA) and JavaScript/TypeScript (Node `crypto`, WebCrypto) | key generation, sign/verify, key agreement, padding, MD5/SHA-1/DES/RC4, and PQC uses (ML-KEM, ML-DSA, `tls.X25519MLKEM768`)                                                                                           |
+| IaC and server config | `--iac DIR`, offline and read-only: Terraform (AWS ELB listeners, KMS, ACM, CloudFront; Azure Key Vault, storage/web apps; Google Cloud KMS and SSL policies), Kubernetes TLS Secrets (certificates decoded and parsed) and cert-manager, nginx, HAProxy, Envoy | what is *configured*: post-quantum TLS policies and group lists (an explicit list without a hybrid group turns PQ off), TLS 1.0/1.1, key types in KMS/HSM services; values from variables are reported as unresolved |
 | PKCS#11 tokens    | `pkcs11-tool --list-objects` (metadata only; private key material is never requested)                                                                                | key type and size, sensitive/extractable flags                                                                                                                                                                        |
 
 **Priorities:**
@@ -80,7 +81,7 @@ migration (static-RSA key transport and finite-field DHE, B15) and, with rules v
 
 `--fail-on P0|P1|P2` turns the scan into a CI gate.
 
-## Migrate: turn on hybrid post-quantum key exchange (nginx)
+## Migrate: turn on hybrid post-quantum key exchange (nginx, HAProxy)
 
 ```bash
 qready migrate tls-groups --nginx /etc/nginx/sites-enabled/shop.conf            # dry run: diff + why + rollback
@@ -98,6 +99,12 @@ Validated in the lab (`tests/test_lab_migrate.py`): before, a classical server n
 proposed change it negotiates X25519MLKEM768, and a classical-only client still connects. This is checked with
 OpenSSL directly, and on a real nginx in the Debian 13 CI job. Nothing is applied to a production system by
 qready; review and reload are yours.
+
+**HAProxy** (`qready migrate tls-groups --haproxy haproxy.cfg`): `ssl-default-bind-curves` and per-bind `curves`
+lists gain `X25519MLKEM768` first, `ssl-max-ver` below TLS 1.3 is raised and `no-tlsv13` removed; `force-tlsv12` is
+reported, not rewritten. Validated in the lab with a real HAProxy on Debian (OpenSSL 3.5): classical only before,
+X25519MLKEM768 negotiated after the change and a restart, and a classical-only client still connects
+(`tests/test_lab_migrate.py::test_recipe_on_real_haproxy`, run in CI).
 
 ## Dependencies: which crypto libraries, and can they do post-quantum?
 
@@ -137,8 +144,12 @@ Statuses: `validation-failed`, `manual-review-required`, `static-checks-passed`,
 `tests-passed`. Even `tests-passed` needs a human review: interoperability with external peers and performance are
 not tested. `examples/ai-fix-demo/validate_demo.py` runs three patches through the real sandbox: the PR #1 fix
 passes, "verify always returns True" fails the static stage, and "verify with the wrong key" passes every static
-stage and is caught by the tests. Default model `claude-opus-5-5` (`QREADY_AI_MODEL` to change it); the provider is
-a small interface. Threat model: [design/THREAT_MODEL.md](design/THREAT_MODEL.md).
+stage and is caught by the tests. Default model `claude-opus-5-5` (`QREADY_AI_MODEL` to change it). To keep code on
+the machine, `QREADY_AI_PROVIDER=ollama` uses a local Ollama server (the URL must be localhost; anything else is
+refused). Before each request qready prints which provider, host and model will receive the redacted excerpt, and
+the `--json` output records the provider, model, a SHA-256 of the request and the token usage. A reply that was
+declined or cut off (`stop_reason` `refusal` / `max_tokens`) is rejected, never parsed as a patch. Threat model:
+[design/THREAT_MODEL.md](design/THREAT_MODEL.md).
 
 **As a pull request.** The workflow `.github/workflows/qready-fix.yml` runs the same check in GitHub Actions and,
 when the patch is validated, opens a pull request as a GitHub App (Actions tab, *qready fix*, *Run workflow*, give
@@ -152,6 +163,16 @@ Setup: in the Claude Console, *Workload identity*, *Connect workload*, *GitHub A
 *Contents* and *Pull requests* read & write, install it on the repository, and add the variable `QREADY_APP_CLIENT_ID` (the App's Client ID) and
 the secret `QREADY_APP_PRIVATE_KEY`. Locally, `qready suggest` uses `ANTHROPIC_API_KEY` or the same federation
 variables.
+
+## End to end: one finding, discovered to resolved
+
+`python examples/end-to-end/demo.py` runs the whole workflow on the demo webhook service and writes
+`evidence.json` / `evidence.md`: discover (scan with graph and history), understand (which functions the operation
+affects), standard (NIST IR 8547 for SHA-1), alternative and compatibility (HMAC-SHA256; the tag grows from 40 to 64
+hex characters, signer and verifier share one module), the patch Claude proposed in PR #1 (replayed offline), staged
+validation with the project's regression tests in a network-less container (`tests-passed`), before/after
+inventory, and the lifecycle (`migration-validated`, then `resolved` after the rescan). CI runs it on every push.
+Not claimed: interoperability with external verifiers, performance; nothing is merged or deployed.
 
 ## Dependency graph and migration impact
 
@@ -201,6 +222,31 @@ jobs:
           qready scan --code .       --deps .       --json head.json --report /dev/null
           qready diff base.json head.json --fail-on-new P1 >> "$GITHUB_STEP_SUMMARY"
 ```
+
+## History and continuous monitoring
+
+`qready scan ... --record qready-history.sqlite` stores each scan in a local SQLite file (standard library, no
+server). Each finding keeps an identity across scans that ignores line numbers and day counts, so moving code or a
+certificate counting down does not create a "new" finding; identical findings in one file are numbered in line order.
+
+```bash
+qready history qready-history.sqlite             # per scan: open P0-P3, new / resolved / reintroduced / worsened
+qready history qready-history.sqlite --changes   # only what changed in the latest scan (feed this to alerts)
+qready history qready-history.sqlite --set <id> --status scheduled --note "rotate with the Q1 CA"
+qready history qready-history.sqlite --json history.json
+```
+
+Lifecycle: `new`, `open`, `resolved`, `reintroduced`, `accepted` (policy exception), plus manual `investigating`,
+`scheduled`, `migration-proposed`, `migration-validated`. A finding is only resolved by a scan of the same targets,
+so a code-only scan never "resolves" TLS findings. For scheduled scans in CI, keep the SQLite file as a cache or
+artifact between runs and post `--changes` to your channel of choice.
+
+## Standards watch
+
+`python scripts/standards_watch.py` re-fetches the primary sources behind the dated facts qready encodes (NIST IR
+8547, RFC 10024, the AWS ELB and KMS and Google Cloud KMS post-quantum documentation) and checks that the encoded
+names and dates still appear. A scheduled workflow runs it weekly; a change fails the job so a person reviews the
+rule. It never edits rules or policies itself.
 
 ## Policy as code
 
@@ -358,6 +404,12 @@ projects.
 | held-out-2 (v4) | 10: asyncssh, py_webauthn, josepy, go-jose, nebula, age, sshj, ssh2, web-push, SimpleWebAuthn | 79 | 97.5% (93.7%) | 69.4%* | 56.2%* |
 | held-out-3 (v5) | 8: sigstore-python, python-fido2, smallstep/cli, go-webauthn, JSch, openid-client, nodemailer, node-jws | 147 | 100% (91.8%) | 86.5% | 79.9% |
 | **held-out-4 (v6)** | 6: yubikey-manager, joserfc, tink-go, sigstore-go, smbj, oauth4webapi | 174 | **97.7%** (93.7%) | **85.9%** | **82.9%** |
+| **held-out-5 (v8)**† | 4: trustme, certmagic, java-jwt, node-jsonwebtoken | 18 | **83.3%** (83.3%) | **100%** (15/15) | **50.0%** |
+
+† Labels built from an independent vocabulary grep read *before* qready ran (earlier rounds started from qready's
+hits). Small sample: 95% intervals are 61-94% for precision, 80-100% for recall and 33-67% with indirect sites. The
+three false positives are one JavaScript literal rule firing on key-type checks; the misses are algorithm choices
+written as data (JWT names, enum defaults). Details in [bench/RESULTS.md](bench/RESULTS.md).
 
 \* Corrected. The first held-out-2 audit grep did not search for ML-DSA or EdDSA key loaders, so 22 misses
 were found only later. The earlier published 86.5% overstated that round.

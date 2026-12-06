@@ -150,7 +150,11 @@ def _js_subtle(m: re.Match) -> Algo:
 
 
 B = r"\s*"
-HPKE_HYBRID = {"MLKEM768X25519": "X25519MLKEM768", "MLKEM768P256": "SecP256r1MLKEM768", "MLKEM1024P384": "SecP384r1MLKEM1024"}
+HPKE_HYBRID = {
+    "MLKEM768X25519": "X25519MLKEM768",
+    "MLKEM768P256": "SecP256r1MLKEM768",
+    "MLKEM1024P384": "SecP384r1MLKEM1024",
+}
 MODP = {"1": 768, "2": 1024, "5": 1536, "14": 2048, "15": 3072, "16": 4096, "17": 6144, "18": 8192}  # RFC 2409/3526
 JS_OKP = {
     "ed25519": lambda: classify_public_key("ed25519"),
@@ -214,7 +218,10 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
             lambda m: classify_public_key("ec", None, f"P-{m.group('n')}"),
         ),
         (re.compile(r"\becdsa\.(?:NewSigner|NewVerifier|NewPrivateKey|NewPublicKey)\("), _pk("ec")),
-        (re.compile(r"\bed25519\.(?:NewSigner|NewVerifier|NewPrivateKey|NewPublicKey|NewParameters)\("), _pk("ed25519")),
+        (
+            re.compile(r"\bed25519\.(?:NewSigner|NewVerifier|NewPrivateKey|NewPublicKey|NewParameters)\("),
+            _pk("ed25519"),
+        ),
         (re.compile(r"\belliptic\.GenerateKey\("), _pk("ec")),
         (
             re.compile(
@@ -239,8 +246,14 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
         (re.compile(r"Cipher\.getInstance\(" + B + r"\"DESede[/\"]"), _sym("3des")),
         (re.compile(r"Cipher\.getInstance\(" + B + r"\"DES[/\"]"), _sym("des")),
         (re.compile(r"new MLKEMKeyPairGenerator\("), _const(mlkem_unknown)),
-        (re.compile(r"MLKEMParameters\.ml_kem_(?P<n>512|768|1024)\b"), lambda m: classify_group(f"MLKEM{m.group('n')}")),
-        (re.compile(r"MLDSAParameters\.ml_dsa_(?P<n>44|65|87)\b"), lambda m: classify_public_key(f"ML-DSA-{m.group('n')}")),
+        (
+            re.compile(r"MLKEMParameters\.ml_kem_(?P<n>512|768|1024)\b"),
+            lambda m: classify_group(f"MLKEM{m.group('n')}"),
+        ),
+        (
+            re.compile(r"MLDSAParameters\.ml_dsa_(?P<n>44|65|87)\b"),
+            lambda m: classify_public_key(f"ML-DSA-{m.group('n')}"),
+        ),
         (re.compile(r"new MLDSASigner\("), _const(mldsa_unknown)),
         (
             re.compile(r"\bKEM\.getInstance\(" + B + r"\"ML-KEM(?:-(?P<n>512|768|1024))?\""),
@@ -248,7 +261,10 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
         ),
         (re.compile(r"Cipher\.getInstance\(" + B + r"\"RC4[/\"]"), _sym("rc4")),
         (re.compile(r"Cipher\.getInstance\(" + B + r"\"Blowfish[/\"]"), _sym("blowfish")),
-        (re.compile(r"\bKeyFactory\.getInstance\(" + B + r"\"(?P<alg>EC|Ed25519|Ed448|EdDSA|X25519|X448|XDH)\""), _java_kpg),
+        (
+            re.compile(r"\bKeyFactory\.getInstance\(" + B + r"\"(?P<alg>EC|Ed25519|Ed448|EdDSA|X25519|X448|XDH)\""),
+            _java_kpg,
+        ),
         (re.compile(r"\bnew Ed25519Signer\("), _pk("ed25519")),
         (re.compile(r"\bnew Ed448Signer\("), _pk("ed448")),
         (re.compile(r"\bMac\.getInstance\(" + B + r"\"Hmac(?P<h>SHA1|MD5)\""), _java_hmac),
@@ -358,6 +374,12 @@ _LIT_ALL = {
     **{f"ml-dsa-{n}": (lambda n=n: classify_public_key(f"ML-DSA-{n}")) for n in (44, 65, 87)},
 }
 _ASYMMETRIC_NAMES = {"ed25519", "eddsa", "ed448", "x25519", "x448"}
+# JOSE identifiers (RS256, ES256, PS256, ...) are deliberately not literals here: earlier labelled rounds treated JWT
+# algorithm tables as out of scope, and counting them now would change those rounds' ground truth (see RESULTS.md).
+# a literal compared with a key object's type is a check, not an algorithm choice:
+# ['rsa', 'rsa-pss'].includes(key.asymmetricKeyType). Only this unambiguous form is skipped; `case 'x':` and object
+# keys are often real algorithm dispatch and stay counted.
+_TYPE_CHECK = re.compile(r"asymmetricKey(?:Type|Details)")
 _LIT_LANG = {
     "java": {
         "rsa": lambda: classify_public_key("rsa"),
@@ -366,6 +388,7 @@ _LIT_LANG = {
         "diffiehellman": dh_unknown,
         "ecdh": ecdh_unknown,
         "xdh": xdh_unknown,
+        "rsassa-pss": lambda: classify_public_key("rsa"),
     },
     "js": {
         "rsassa-pkcs1-v1_5": lambda: classify_public_key("rsa"),
@@ -424,23 +447,57 @@ def scan_text(text: str, language: str, path: str = "<memory>") -> list[Usage]:
         if tree_hits is not None:
             return [Usage(path, line, language, api, algo, note, conf) for line, api, algo, conf, note in tree_hits]
     found = []
-    marker = COMMENT[language]
-    for lineno, line in enumerate(text.splitlines(), 1):
-        if line.lstrip().startswith((marker, "*", "/*")):
-            continue
+    for stmt, spans in _statements(text, language):
         target = (
-            _GO_STRING.sub(lambda m: m.group(0)[0] + " " * (len(m.group(0)) - 2) + m.group(0)[-1], line)
+            _GO_STRING.sub(lambda m: m.group(0)[0] + " " * (len(m.group(0)) - 2) + m.group(0)[-1], stmt)
             if language == "go"
-            else line
+            else stmt
         )
         hits = [(m.start(), m, build) for pattern, build in RULES[language] for m in pattern.finditer(target)]
-        note = "usedforsecurity=False" if language == "python" and NON_SECURITY.search(line) else ""
-        for _, m, build in sorted(hits, key=lambda h: h[0]):
-            hmac_note = "hmac" if m.group(0).lstrip().startswith("Mac.") else note  # Mac.getInstance("HmacSHA1")
-            found.append(Usage(path, lineno, language, m.group(0).strip()[:120], build(m), hmac_note))
-        if not hits and language in LITERAL_RE:
-            found.extend(literal_usages(LITERAL_RE[language].findall(line), language, path, lineno))
+        hit_lines = set()
+        for start, m, build in sorted(hits, key=lambda h: h[0]):
+            lineno = next(ln for off, ln, _ in reversed(spans) if off <= start)  # the line where the call starts
+            hit_lines |= {ln for off, ln, _ in spans if start <= off < m.end() or ln == lineno}  # every line it spans
+            hmac_note = "hmac" if m.group(0).lstrip().startswith("Mac.") else ""  # Mac.getInstance("HmacSHA1")
+            api = re.sub(r"\s+", " ", m.group(0)).strip()[:120]
+            found.append(Usage(path, lineno, language, api, build(m), hmac_note))
+        if language in LITERAL_RE:
+            for _, lineno, line in spans:
+                if lineno not in hit_lines and not _TYPE_CHECK.search(line):
+                    found.extend(literal_usages(LITERAL_RE[language].findall(line), language, path, lineno))
     return found
+
+
+_ANY_STRING = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`[^`]*`')
+MAX_STATEMENT_LINES = 12
+
+
+def _statements(text: str, language: str) -> list[tuple[str, list[tuple[int, int, str]]]]:
+    """Logical statements for the pattern languages: physical lines joined while parentheses are open, so a call split
+    across lines (``KeyPairGenerator.getInstance( "RSA")``) is matched as one. Each statement keeps its physical
+    lines as (offset in the joined text, line number, code without comment) so a match is reported on the line where
+    it starts. Comment-only lines are dropped; at most 12 lines are joined.
+    """
+    marker = COMMENT[language]
+    out: list[tuple[str, list[tuple[int, int, str]]]] = []
+    buf: list[tuple[int, int, str]] = []
+    joined = ""
+    depth = 0
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if depth == 0 and line.lstrip().startswith((marker, "*", "/*")):
+            continue
+        blank = _ANY_STRING.sub(lambda m: m.group(0)[0] + " " * (len(m.group(0)) - 2) + m.group(0)[-1], line)
+        cut = blank.find("//")
+        code = line[:cut] if cut >= 0 else line
+        buf.append((len(joined), lineno, code))
+        joined += code + " "
+        depth += blank[: cut if cut >= 0 else len(blank)].count("(") - blank[: cut if cut >= 0 else len(blank)].count(")")
+        if depth <= 0 or len(buf) >= MAX_STATEMENT_LINES:
+            out.append((joined, buf))
+            buf, joined, depth = [], "", 0
+    if buf:
+        out.append((joined, buf))
+    return out
 
 
 def scan(root: str | Path) -> list[Usage]:

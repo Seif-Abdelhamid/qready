@@ -474,3 +474,25 @@ def test_md4_and_pyca_legacy_ciphers():
     )
     got = [(u.algo.name, u.algo.status) for u in scan_text(py, "python")]
     assert got == [("3DES", BROKEN), ("RC4", BROKEN), ("MD4", BROKEN)]
+
+
+def test_calls_split_across_lines_are_one_match():
+    """Pattern languages are matched per statement: a call split over lines is found once, on its first line."""
+    java = (
+        'KeyPairGenerator kpg = KeyPairGenerator.getInstance(\n        "RSA");\nx = 1; // KeyPairGenerator.getInstance("DSA")\n'
+    )
+    assert [(u.line, u.algo.name) for u in scan_text(java, "java")] == [(1, "RSA")]
+    go = 'k, err := rsa.GenerateKey(\n\trand.Reader,\n\t1024)\nfmt.Println("rsa.GenerateKey(")\n'
+    assert [(u.line, u.algo.name) for u in scan_text(go, "go")] == [(1, "RSA-1024")]
+    js = "crypto.generateKeyPairSync(\n  'rsa',\n  { modulusLength: 1024 })\n"
+    assert [(u.line, u.algo.name) for u in scan_text(js, "js")] == [(1, "RSA-1024")]
+
+
+def test_key_type_checks_are_not_algorithm_choices():
+    """A literal compared with key.asymmetricKeyType is skipped; a switch over algorithm names is still counted."""
+    js = "if (['rsa', 'rsa-pss'].includes(key.asymmetricKeyType)) {}\n"
+    assert scan_text(js, "js") == []
+    dispatch = "switch (alg) {\n  case 'RSA-PSS':\n    return verifyPss(key)\n}\n"
+    assert [u.algo.name for u in scan_text(dispatch, "js")] == ["RSA"]
+    java = 'return new RSAAlgorithm("PS256", "RSASSA-PSS", params, keyProvider);\n'
+    assert [u.algo.name for u in scan_text(java, "java")] == ["RSA"]
