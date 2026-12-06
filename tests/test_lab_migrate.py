@@ -152,7 +152,8 @@ def test_recipe_on_real_nginx(pki, tmp_path):
             time.sleep(0.2)
         assert after.pqc_supported and after.handshakes["pqc"].group == "X25519MLKEM768"
         assert after.handshakes["default"].protocol == "TLSv1.3"
-        assert _classical_client_ok(port)
+        # a reload is graceful: old workers finish and exit, so one connection can land on a closing worker
+        assert any(_classical_client_ok(port) or time.sleep(0.3) for _ in range(10))
     finally:
         subprocess.run([nginx, "-p", str(tmp_path), "-c", str(conf), "-s", "stop"], check=False, timeout=30)
 
