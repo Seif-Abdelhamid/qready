@@ -241,6 +241,24 @@ Lifecycle: `new`, `open`, `resolved`, `reintroduced`, `accepted` (policy excepti
 so a code-only scan never "resolves" TLS findings. For scheduled scans in CI, keep the SQLite file as a cache or
 artifact between runs and post `--changes` to your channel of choice.
 
+## Deployed AWS resources (read-only)
+
+`qready scan --aws --aws-region us-east-1 [--aws-profile NAME]` inventories what is actually deployed, through the
+AWS CLI and its own credential chain (qready never stores or prints credentials):
+
+| Resource | What is reported |
+| --- | --- |
+| ALB/NLB TLS listeners | security policy: hybrid ML-KEM (`-PQ-` policies) or not; TLS 1.0/1.1 policies as P0 |
+| KMS keys | key spec: RSA/ECC (quantum-vulnerable), ML-DSA, symmetric |
+| ACM certificates | key algorithm (every key type requested, not only the RSA-2048 default), in use or not |
+| CloudFront | viewer minimum TLS version below 1.2 as P0 |
+
+Only seven describe/list calls can be made; anything else is refused before the CLI runs. A service the role cannot
+read is reported as not inventoried rather than failing the scan. `deploy/aws-readonly-role.tf` creates a role with
+exactly those seven permissions (optionally assumable from GitHub Actions through OIDC, with no stored keys); a test
+keeps the role and the allowlist identical. Resources appear in the CBOM, the dependency graph (`cloud-resource`
+nodes) and the history. This reports configuration, not negotiation: probe the endpoint with `--tls` for that.
+
 ## Standards watch
 
 `python scripts/standards_watch.py` re-fetches the primary sources behind the dated facts qready encodes (NIST IR

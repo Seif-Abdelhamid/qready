@@ -268,6 +268,14 @@ def add_code(g: Graph, root: str | Path, usages: list) -> None:
             g.nodes[oid].props["_aliases"] = aliases  # resolved against libraries in link_libraries
 
 
+def add_cloud(g: Graph, usages: list) -> None:
+    """Deployed cloud resources (from a read-only API inventory) and the algorithms they are configured with."""
+    for u in usages:
+        rid = g.node(f"cloud:{u.path}", "cloud-resource", u.path, api=u.api, note=u.note)
+        a = g.node(alg_id(u.algo.name), "algorithm", u.algo.name, status=u.algo.status, primitive=u.algo.primitive)
+        g.edge(rid, a, "uses", "cloud-api", "confirmed" if u.confidence == "confirmed" else "inferred", f"{u.path} {u.api}")
+
+
 # ---------------------------------------------------------------------------------------------- dependencies
 def lib_id(ecosystem: str, name: str) -> str:
     """Stable id of a library or runtime node."""
@@ -409,6 +417,10 @@ def add_findings(g: Graph, findings: list) -> None:
         elif f.source == "file":
             subj = f.asset.removeprefix("cert ")
             target = next((n.id for n in g.nodes.values() if n.type == "certificate" and n.label == subj), None)
+        elif f.source == "aws":
+            target = f"cloud:{f.location}"
+            if target not in g.nodes:
+                target = g.node(target, "cloud-resource", f.location)
         elif f.source == "deps":
             target = next((n.id for n in g.nodes.values() if n.type == "library" and n.label.lower() in f.asset.lower()), None)
         if target and target in g.nodes:
@@ -464,7 +476,7 @@ def migration_order(g: Graph) -> list[dict]:
     """Tasks in an order that respects dependencies: library upgrades first, issuing CAs before the certificates they
     sign, then code, then endpoints. Ties broken by priority.
     """
-    rank = {"library": 0, "certificate": 1, "hsm-key": 2, "operation": 3, "endpoint": 4}
+    rank = {"library": 0, "certificate": 1, "hsm-key": 2, "operation": 3, "cloud-resource": 4, "endpoint": 4}
     out = []
     for e in g.edges:
         if e.type != "affects":

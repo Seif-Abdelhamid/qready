@@ -180,7 +180,7 @@ New backlog with acceptance criteria (B16-B23):
 | 2 Validation engine | **done for code patches** | 8 stages, sandboxed tests, adversarial tests, CI demo. Missing: interoperability stage for code patches, performance stage |
 | 3 Static analysis | partial | Python AST; statement-level Go/Java/JS; v8/v9 rules. Missing: a real parser for Go/Java/JS, cross-file analysis outside Python |
 | 4 Dependency intelligence | partial | direct/transitive from lockfiles, sourced PQ thresholds. Missing: OS providers, native libs in images, upgrade paths |
-| 5 Cloud/IaC | **offline v1 done** | `scan --iac` (Terraform AWS/Azure/GCP, Kubernetes, cert-manager, nginx, HAProxy, Envoy). Not started: authenticated cloud APIs (need the owner's credentials and approval), Helm templates, CloudFormation, Bicep |
+| 5 Cloud/IaC | **offline v1 + AWS read-only v1** | `scan --iac` (Terraform AWS/Azure/GCP, Kubernetes, cert-manager, nginx, HAProxy, Envoy); `scan --aws` (ELB listeners, KMS, ACM, CloudFront) through a seven-call allowlist and `deploy/aws-readonly-role.tf`. Tested against recorded API shapes only until the owner runs it on a real account. Missing: Azure/GCP APIs, API Gateway, CloudFront certificate details, Helm, CloudFormation, Bicep |
 | 6 Persistent platform | **deferred, by decision** | local SQLite history covers inventory over time for one user; a multi-user server (auth, RBAC, tenancy) would store only what the CLI already produces and adds attack surface; revisit when a second user exists |
 | 7 Continuous monitoring | **v1 done** | `--record`, `qready history`, lifecycle states, change feed, dashboard view. Scheduling left to cron/CI |
 | 8 Migration recipes | partial | nginx and HAProxy, both lab-validated on real servers. Missing: Envoy, Java/Go/Node runtime config, certificate and key-rotation plans |
@@ -354,3 +354,11 @@ New backlog with acceptance criteria (B16-B23):
   lifecycle table with manual states and notes. Default data is the real export of the end-to-end demo, labelled as
   demonstration data. Found while exporting it: scan scopes stored absolute local paths (a privacy leak in any shared
   export); now `name#hash` of the path, stable across runs.
+- **2026-12-06, owner decision: no second labeller.** Benchmark labels stay single-labeller; the protocol
+  (pre-registered sets, labels from an independent vocabulary grep, intervals reported) is the mitigation, and the
+  limitation stays stated in bench/RESULTS.md.
+- **2026-12-06, read-only AWS inventory** (`qready/cloud_aws.py`, `scan --aws`). Allowlist of seven describe/list
+  calls enforced before the CLI runs; per-service AccessDenied becomes an "not inventoried" note; ACM listed with
+  every key type (the API defaults to RSA-2048 only); findings carry source `aws` and attach to `cloud-resource`
+  graph nodes. IAM role in Terraform (validated with `terraform validate`), with a test that its actions equal the
+  allowlist. Not yet run against a real account: that needs the owner to create the role.

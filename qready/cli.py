@@ -28,6 +28,7 @@ from .findings import ORDER, code_findings, dep_findings, endpoint_findings, fil
 from .graph import (
     Graph,
     add_certificate,
+    add_cloud,
     add_code,
     add_deps,
     add_endpoint,
@@ -223,6 +224,13 @@ def main(argv: list[str] | None = None) -> int:
         metavar="DIR",
         help="Terraform, Kubernetes/cert-manager, nginx, HAProxy and Envoy files: configured TLS and keys (repeatable)",
     )
+    s.add_argument(
+        "--aws",
+        action="store_true",
+        help="read-only AWS inventory via the AWS CLI: ELB listeners, KMS keys, ACM certificates, CloudFront",
+    )
+    s.add_argument("--aws-region", action="append", metavar="REGION", help="region to inventory (repeatable)")
+    s.add_argument("--aws-profile", metavar="NAME", help="AWS CLI profile (default: the CLI's credential chain)")
     s.add_argument("--pkcs11-module", metavar="LIB", help="PKCS#11 module, e.g. libsofthsm2.so")
     s.add_argument("--token", metavar="LABEL", help="token label (PIN from $QREADY_PKCS11_PIN)")
     s.add_argument("--openssl", default="openssl", help="OpenSSL >= 3.5 binary (ML-KEM/ML-DSA support)")
@@ -354,6 +362,25 @@ def main(argv: list[str] | None = None) -> int:
         scope["IaC/config files"] = scope.get("IaC/config files", 0) + len(
             {u.path for u in res.usages} | {f.location.rsplit(":", 1)[0] for f in res.findings}
         )
+    for region in (args.aws_region or [""]) if args.aws else []:
+        from .cloud_aws import AwsError, aws_findings, cli_runner, scan_aws
+
+        try:
+            runner = cli_runner(region=region, profile=args.aws_profile or "")
+        except AwsError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        res = scan_aws(runner, region_label=region)
+        for u in res.usages:
+            cbom.usage(u)
+        add_cloud(graph, res.usages)
+        findings += aws_findings(res)
+        for x in res.unresolved:
+            print(f"warning: {x['resource']} {x['attribute']}: {x['value']}", file=sys.stderr)
+            graph.unresolved.append({"node": x["location"], "relation": x["attribute"], "reason": x["value"]})
+        scope["AWS resources"] = scope.get("AWS resources", 0) + len(
+            {u.path for u in res.usages} | {f.location for f in res.findings}
+        )
     if args.pkcs11_module:
         keys = list_token(args.pkcs11_module, args.token)
         for k in keys:
@@ -386,6 +413,9 @@ def main(argv: list[str] | None = None) -> int:
                 for d in ds or []
             ]
             scanned += [f"pkcs11:{args.token}"] if args.pkcs11_module else []
+            scanned += (
+                [f"aws:{args.aws_profile or 'default'}/{r or 'default'}" for r in (args.aws_region or [""])] if args.aws else []
+            )
             ev = history.record(db, [f.__dict__ for f in findings], scope, targets=scanned)  # fmt: skip
         print(f"recorded scan {ev['scan']} ({ev['label']}): {ev['new']} new, {ev['resolved']} resolved, "
               f"{ev['reintroduced']} reintroduced, {ev['worsened']} worsened", file=sys.stderr)  # fmt: skip
