@@ -1,0 +1,170 @@
+{
+ "project": "go-jose",
+ "repo": "go-jose/go-jose",
+ "tag": "v4.1.9",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "asymmetric.go:201",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:201",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:203",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:254",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:254",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:257",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:292",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:294",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:332",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:334",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:502",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:537",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:607",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwk.go:179",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwk.go:381",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:55",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:61",
+   "algo": "ECDSA-P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:67",
+   "algo": "ECDSA-P-521",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:73",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:76",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:99",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [
+   {
+    "loc": "asymmetric.go:199",
+    "text": "return rsa.EncryptPKCS1v15(randReader, ctx.publicKey, cek)",
+    "note": "rsa.EncryptPKCS1v15 not in Go rules"
+   },
+   {
+    "loc": "asymmetric.go:249",
+    "text": "_ = rsa.DecryptPKCS1v15SessionKey(rand.Reader, ctx.privateKey, jek, cek)",
+    "note": "rsa.DecryptPKCS1v15SessionKey not in Go rules"
+   },
+   {
+    "loc": "asymmetric.go:395",
+    "text": "priv, err := ecdsa.GenerateKey(ctx.publicKey.Curve, randReader)",
+    "note": "ecdsa.GenerateKey with a variable curve (rule needs elliptic.Pxxx())"
+   },
+   {
+    "loc": "jwk.go:714",
+    "text": "privateKey := ed25519.NewKeyFromSeed(seed)",
+    "note": "ed25519.NewKeyFromSeed not in Go rules"
+   },
+   {
+    "loc": "jose-util/generator/generate.go:116",
+    "text": "key, err := ecdsa.GenerateKey(crv, rand.Reader)",
+    "note": "ecdsa.GenerateKey with a variable curve"
+   }
+  ],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 20
+ }
+}

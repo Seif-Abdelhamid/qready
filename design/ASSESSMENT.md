@@ -92,7 +92,7 @@ build.
 | --- | --------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | B1  | Python AST scanner (stdlib `ast`): aliases, multi-line calls, constant key sizes, strings ignored                           | **done** | Same or better precision on bench; recovers key sizes lost to multi-line calls in paramiko/jwcrypto; 0 matches inside strings/docstrings in a new fixture |
 | B2  | `confidence` on usages, findings and CBOM (`confirmed` / `inferred`, with reason)                                           | **done** | Every finding carries it; regex-only algorithm guesses (e.g. `padding.PSS` → RSA) are `inferred`                                                          |
-| B3  | Larger benchmark: ≥15 pinned projects, Java and JS included, separate dev and held-out sets, labels committed as JSON       | now   | `bench/labels/*.json` plus a script that computes precision and recall from them mechanically (no hand math)                                              |
+| B3  | Larger benchmark: ≥15 pinned projects, Java and JS included, separate dev and held-out sets, labels committed as JSON       | **done** | `bench/labels/*.json` plus a script that computes precision and recall from them mechanically (no hand math)                                              |
 | B4  | Chain awareness: AKI/SKI linking; flag leaf certs whose issuer is a P-256 CA when the CA is only identified by AKI          | next  | Lab fixture with a P-256 intermediate; finding on the leaf                                                                                                |
 | B5  | Dependency manifests (requirements, pyproject, package-lock, go.mod, Maven/Gradle) → crypto libraries + PQ-capable versions | next  | Fixture manifests; CBOM `components` of type library with `dependencies`                                                                                  |
 | B6  | Policy file (`qready.toml`): approved/deprecated algorithms, dates, exceptions with expiry                                  | next  | Policy changes the plan deterministically; exception without expiry rejected                                                                              |
@@ -100,6 +100,8 @@ build.
 | B8  | First migration recipe: TLS config (nginx/OpenSSL) to offer `X25519MLKEM768` first, validated in the lab before and after   | next  | Patch generated for a lab nginx config; lab test shows PQ negotiated after and classical clients still connect                                            |
 | B9  | GitHub Action (composite) running `qready scan --fail-on` and uploading the CBOM                                            | next  | Example workflow in README; used in qready's own CI                                                                                                       |
 | B10 | Static dashboard on GitHub Pages fed by scan JSON; scheduled scans in Actions; Claude-assisted patch proposals behind a provider interface | next | Dashboard renders only real scan output; AI patches always pass deterministic checks and lab validation before a PR; no secrets in prompts (tested) |
+| B11 | Algorithm-name string literals as evidence (`"SHA1withRSA"`, `"MD5"`, `ARC4`/`TripleDES` tables), with `inferred` confidence | now | Recovers the 26 "indirect" items in held-out-2 without new false positives on the dev set; measured on a fresh held-out-3 |
+| B12 | Go/JS API gaps from held-out-2: `rsa.EncryptPKCS1v15`, `DecryptPKCS1v15SessionKey`, `ed25519.NewKeyFromSeed`, `ecdsa.GenerateKey` with a variable curve, `hpke.MLKEM768X25519`/`MLKEM768P256` (PQ), Node `generateKeyPair('x25519')`, `createDiffieHellman(Group)` | now | All 12 held-out-2 misses found; held-out-2 then re-labelled as dev; held-out-3 pinned first |
 
 ## 7. Smallest meaningful end-to-end migration demo
 
@@ -141,3 +143,6 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
 - **2026-12-06, site reliability.** Demo modules and assets are fetched by content hash
   (`py/manifest.json` = `{module: sha256[:16]}`, `assets/*?v=`), so a browser with cached files from an
   earlier deploy cannot mix old and new code. Found when the local preview loaded a stale `codescan.py`.
+- **2026-12-06, B3 done.** Held-out-2: 10 unseen projects, rules frozen first, every hit labelled, audit grep
+  for misses, labels committed (`bench/labels/`), `bench/evaluate.py` recomputes them. Precision 97.5% (strict
+  93.7%), recall 86.5%, recall including indirect 67.0%, 97 generic calls reported. Findings became B11 and B12.

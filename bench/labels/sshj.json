@@ -1,0 +1,188 @@
+{
+ "project": "sshj",
+ "repo": "hierynomus/sshj",
+ "tag": "v0.41.2",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:93",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:94",
+   "algo": "DH-2048",
+   "label": "tp-mislabeled",
+   "note": "KeyAgreement DH reported as DH-2048; size not known at the call site"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyFile.java:337",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureEdDSA.java:48",
+    "text": "return SecurityUtils.getSignature(\"Ed25519\");",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureSkEcdsa.java:55",
+    "text": "super(\"SHA256withECDSA\", KeyType.SK_ECDSA.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureSkEd25519.java:40",
+    "text": "super(\"Ed25519\", KeyType.SK_ED25519.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/Ed25519KeyFactory.java:33",
+    "text": "private static final String KEY_ALGORITHM = \"Ed25519\";",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:127",
+    "text": "md5 = getMessageDigest(\"MD5\");",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:40",
+    "text": "return new SignatureECDSA(\"SHA256withECDSA\", KeyType.ECDSA256.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:55",
+    "text": "return new SignatureECDSA(\"SHA384withECDSA\", KeyType.ECDSA384.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:70",
+    "text": "return new SignatureECDSA(\"SHA512withECDSA\", KeyType.ECDSA521.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:36",
+    "text": "return new SignatureRSA(\"SHA1withRSA\", KeyType.RSA, KeyType.RSA.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:51",
+    "text": "return new SignatureRSA(\"SHA256withRSA\", KeyType.RSA, \"rsa-sha2-256\");",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:65",
+    "text": "return new SignatureRSA(\"SHA512withRSA\", KeyType.RSA, \"rsa-sha2-512\");",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:80",
+    "text": "return new SignatureRSA(\"SHA1withRSA\", KeyType.RSA_CERT, KeyType.RSA.toString());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/transport/digest/MD5.java:39",
+    "text": "super(\"MD5\", 16);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/transport/digest/SHA1.java:39",
+    "text": "super(\"SHA-1\", 20);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/transport/kex/Curve25519DH.java:35",
+    "text": "private static final String ALGORITHM = \"X25519\";",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/transport/verification/FingerprintVerifier.java:52",
+    "text": "return new FingerprintVerifier(\"SHA-1\", fingerprint.substring(5));",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/V1PuTTYSecretKeyDerivationFunction.java:35",
+    "text": "private static final String DIGEST_ALGORITHM = \"SHA-1\";",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:112",
+    "text": "return Cipher.getInstance(transformation);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:114",
+    "text": "return Cipher.getInstance(transformation, getSecurityProvider());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:152",
+    "text": "return KeyAgreement.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:154",
+    "text": "return KeyAgreement.getInstance(algorithm, getSecurityProvider());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:186",
+    "text": "return KeyPairGenerator.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:188",
+    "text": "return KeyPairGenerator.getInstance(algorithm, getSecurityProvider());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:220",
+    "text": "return MessageDigest.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:222",
+    "text": "return MessageDigest.getInstance(algorithm, getSecurityProvider());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:239",
+    "text": "return Signature.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:241",
+    "text": "return Signature.getInstance(algorithm, getSecurityProvider());",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/transport/kex/DHBase.java:38",
+    "text": "this.generator = SecurityUtils.getKeyPairGenerator(generator);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/transport/kex/DHBase.java:39",
+    "text": "this.agreement = SecurityUtils.getKeyAgreement(agreement);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/PKCS8KeyFile.java:266",
+    "text": "final Cipher cipher = Cipher.getInstance(secretKeyAlgorithm);",
+    "note": ""
+   }
+  ],
+  "out": 27
+ }
+}

@@ -169,15 +169,34 @@ by the project owner and recorded before it ran. The CT and code surveys read pu
 
 ## Measured results: source scanner on real code
 
-`bench/run.py` downloads five pinned, SHA-256-verified releases (paramiko, PyJWT, mkcert, jwcrypto,
-golang-jwt), and `bench/RESULTS.md` has the full method. On the **held-out** set (rules frozen
-before looking), qready found 18 call sites:
+**Held-out set (Dec 2026): 10 projects qready had never scanned**, in Python, Go, Java and JS/TS (asyncssh,
+py_webauthn, josepy, go-jose, nebula, age, sshj, ssh2, web-push, SimpleWebAuthn), pinned by SHA-256. The
+rules were frozen before any of them was looked at. Every hit outside test code was labeled by reading the
+code, and a broader per-language audit grep found what was missed. The labels are committed in
+`bench/labels/`, and `python bench/evaluate.py` recomputes everything from them, failing if they go stale.
 
-- **Precision: 100% (18/18)** by manual review.
-- **Recall: 62% (18/29)** against a manual grep. The misses were mostly Go sign/verify calls,
-  which were then added. After that fix, the same projects (no longer held out) score 26/29.
+| | Precision | Recall | Recall incl. "indirect" |
+|---|---|---|---|
+| **All (79 hits)** | **97.5%** (strict 93.7%) | **86.5%** (77 of 89) | 67.0% |
+| Python (28 hits) | 100% | 100% | 75.7% |
+| Go (41) | 95.1% | 81.2% | 81.2% |
+| JS/TS (7) | 100% | 70.0% | 70.0% |
+| Java (3) | 100% | 100% | 15.0% |
 
-That is five projects, so treat it as a sanity check, not a benchmark of the field.
+- **Strict** precision also counts the 3 hits whose algorithm was mislabeled (an ECDH key reported as ECDSA, a
+  DH size guessed as 2048, a VAPID signing key reported as ECDH). The 2 false positives are curve type checks
+  in age.
+- **Misses (12)** are APIs the rules lack: Go `rsa.EncryptPKCS1v15`, `DecryptPKCS1v15SessionKey`,
+  `ed25519.NewKeyFromSeed`, `ecdsa.GenerateKey` with a variable curve, **age's post-quantum
+  `hpke.MLKEM768X25519` / `MLKEM768P256`** (so qready under-counted quantum-safe use there), and Node
+  `generateKeyPairSync('x25519')`, `createDiffieHellman(Group)`.
+- **Indirect (26)**: weak or quantum-vulnerable algorithms named only as string literals passed to wrappers
+  (sshj's `"SHA1withRSA"`, asyncssh's `ARC4`/`TripleDES` tables). This is why Java recall drops to 15%.
+- **97 generic calls** (`key.sign(...)` on objects whose algorithm is not visible at the call site) are out of
+  reach for a call-site scanner and are reported, not hidden.
+
+79 hits across 10 projects is still a small sample: read it as an honest measurement, not a ranking. The
+earlier five-project benchmark is kept in `bench/RESULTS.md`.
 
 ## Limitations
 

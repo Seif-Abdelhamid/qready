@@ -80,3 +80,16 @@ A fresh held-out set with committed labels is backlog item B3; until then these 
 development set only. Each Python usage now carries a confidence (`confirmed` / `pattern` / `inferred`).
 In this run: paramiko 26 confirmed + 3 inferred, PyJWT 2 + 4, jwcrypto 9 + 9 (the inferred ones are RSA
 deduced from padding objects).
+
+## Held-out set 2 (2026-12-06): 10 unseen projects, committed labels
+
+Rules v4 (frozen at project-lab commit c6b1ff7) on 10 projects never scanned before, pinned in
+`releases.json` (`set: held-out-2`). Labels are in `bench/labels/*.json`, and `bench/evaluate.py` recomputes
+the table and fails if labels and scanner output disagree. Full numbers and categories are in the README,
+and `bench/results/heldout2_rules-v4.json` is the machine-readable output.
+
+Totals: 79 hits, 74 tp, 3 tp-mislabeled, 2 fp; audit: 12 miss, 26 indirect, 5 wrapper, 97 generic.
+Precision 97.5% (strict 93.7%), recall 86.5%, recall incl. indirect 67.0%.
+
+Protocol going forward: fixing the misses found here (backlog B11, B12) turns held-out-2 into a development
+set. The next independent number needs a fresh held-out-3, chosen and pinned before rules change.

@@ -1,7 +1,122 @@
 [
-  {"name": "paramiko", "repo": "paramiko/paramiko", "tag": "3.5.1", "set": "tuning", "sha256": "364658d3cabb7bf5a9e4dbbf7fdb8f9ef646c6af06a15c5a2cf8305666d5635a"},
-  {"name": "pyjwt", "repo": "jpadilla/pyjwt", "tag": "2.10.1", "set": "tuning", "sha256": "f48fa1fe8305d417ec3b1f9ad68d9c45db1f944da557d48e75e35947553e662b"},
-  {"name": "mkcert", "repo": "FiloSottile/mkcert", "tag": "v1.4.4", "set": "tuning", "sha256": "32bd5519581bf0b03f53e5b22721692b99f39ab5b161dc27532c51eafa512ca9"},
-  {"name": "jwcrypto", "repo": "latchset/jwcrypto", "tag": "v1.5.6", "set": "held-out", "sha256": "14f0673131e3612cdef22c81b84db4c32a9ee4d94c0053579c92e3af613ab51f"},
-  {"name": "golang-jwt", "repo": "golang-jwt/jwt", "tag": "v5.2.1", "set": "held-out", "sha256": "76d1c81a7cd38ed03309f770f60ac3417f16c75b4c53a0c01bb783863783fef0"}
+ {
+  "name": "paramiko",
+  "repo": "paramiko/paramiko",
+  "tag": "3.5.1",
+  "set": "tuning",
+  "sha256": "364658d3cabb7bf5a9e4dbbf7fdb8f9ef646c6af06a15c5a2cf8305666d5635a",
+  "language": "python"
+ },
+ {
+  "name": "pyjwt",
+  "repo": "jpadilla/pyjwt",
+  "tag": "2.10.1",
+  "set": "tuning",
+  "sha256": "f48fa1fe8305d417ec3b1f9ad68d9c45db1f944da557d48e75e35947553e662b",
+  "language": "python"
+ },
+ {
+  "name": "mkcert",
+  "repo": "FiloSottile/mkcert",
+  "tag": "v1.4.4",
+  "set": "tuning",
+  "sha256": "32bd5519581bf0b03f53e5b22721692b99f39ab5b161dc27532c51eafa512ca9",
+  "language": "go"
+ },
+ {
+  "name": "jwcrypto",
+  "repo": "latchset/jwcrypto",
+  "tag": "v1.5.6",
+  "set": "held-out",
+  "sha256": "14f0673131e3612cdef22c81b84db4c32a9ee4d94c0053579c92e3af613ab51f",
+  "language": "python"
+ },
+ {
+  "name": "golang-jwt",
+  "repo": "golang-jwt/jwt",
+  "tag": "v5.2.1",
+  "set": "held-out",
+  "sha256": "76d1c81a7cd38ed03309f770f60ac3417f16c75b4c53a0c01bb783863783fef0",
+  "language": "go"
+ },
+ {
+  "name": "asyncssh",
+  "repo": "ronf/asyncssh",
+  "tag": "v2.24.2",
+  "set": "held-out-2",
+  "language": "python",
+  "sha256": "041e35e1fa3fc5f6abb6b0f5562691fce82830b6af3746c727792f07d5f7f5f8"
+ },
+ {
+  "name": "py_webauthn",
+  "repo": "duo-labs/py_webauthn",
+  "tag": "v3.0.1",
+  "set": "held-out-2",
+  "language": "python",
+  "sha256": "1505ea9602150d71aa6b970fbe8b1056c3466987b146256225e40580fc762242"
+ },
+ {
+  "name": "josepy",
+  "repo": "certbot/josepy",
+  "tag": "v2.3.0",
+  "set": "held-out-2",
+  "language": "python",
+  "sha256": "6eda7af0ab1b7deb9fe306bff0e5f7903bbdbf31d5689fa29fa9fb175663b341"
+ },
+ {
+  "name": "go-jose",
+  "repo": "go-jose/go-jose",
+  "tag": "v4.1.9",
+  "set": "held-out-2",
+  "language": "go",
+  "sha256": "2e692d1974d4bf83dfa8c71ca5f808f2ce604663a2352589b32c28e45793af0e"
+ },
+ {
+  "name": "nebula",
+  "repo": "slackhq/nebula",
+  "tag": "v1.12.0",
+  "set": "held-out-2",
+  "language": "go",
+  "sha256": "f4d33fbe0a57d2914b8cc94b463d3f170990f92f34251aaef1ca80fb5cd952b0"
+ },
+ {
+  "name": "age",
+  "repo": "FiloSottile/age",
+  "tag": "v1.4.0",
+  "set": "held-out-2",
+  "language": "go",
+  "sha256": "9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72"
+ },
+ {
+  "name": "sshj",
+  "repo": "hierynomus/sshj",
+  "tag": "v0.41.2",
+  "set": "held-out-2",
+  "language": "java",
+  "sha256": "acc36d3a8dd4f472efe3303ff34c33dae26de7f98afdabdf70a5a5d514f8750d"
+ },
+ {
+  "name": "ssh2",
+  "repo": "mscdex/ssh2",
+  "tag": "v1.17.0",
+  "set": "held-out-2",
+  "language": "js",
+  "sha256": "5151b609f7179562ac0ce9eedfa4effe7166fece16edd5a89aa806d7b321ef6b"
+ },
+ {
+  "name": "web-push",
+  "repo": "web-push-libs/web-push",
+  "tag": "v4.0.0",
+  "set": "held-out-2",
+  "language": "js",
+  "sha256": "f29196bdc9513c7cda9c6dae0404e9fe3f7223960481f0ba53914f48d51f60c8"
+ },
+ {
+  "name": "simplewebauthn",
+  "repo": "MasterKale/SimpleWebAuthn",
+  "tag": "v14.1.0",
+  "set": "held-out-2",
+  "language": "js",
+  "sha256": "3922e73abd0bf99fc5e2486cec238a24f7ed46563675d8041c3837b279b8ab14"
+ }
 ]

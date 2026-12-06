@@ -1,0 +1,160 @@
+{
+ "project": "ssh2",
+ "repo": "mscdex/ssh2",
+ "tag": "v1.17.0",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "lib/protocol/keyParser.js:852",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:859",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1056",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1057",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1104",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [
+   {
+    "loc": "lib/protocol/kex.js:1289",
+    "text": "this._keys = generateKeyPairSync('x25519');",
+    "note": "generateKeyPairSync('x25519') not in JS rules"
+   },
+   {
+    "loc": "lib/protocol/kex.js:1405",
+    "text": "this._dh = createDiffieHellman(this._prime, this._generator);",
+    "note": "createDiffieHellman not in JS rules"
+   },
+   {
+    "loc": "lib/protocol/kex.js:1569",
+    "text": "this._dh = createDiffieHellmanGroup(this.groupName);",
+    "note": "createDiffieHellmanGroup not in JS rules"
+   }
+  ],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "lib/client.js:283",
+    "text": "key = createHash(hashAlgo).update(key).digest('hex');",
+    "note": ""
+   },
+   {
+    "loc": "lib/keygen.js:484",
+    "text": "const cipher = createCipheriv(",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/constants.js:22",
+    "text": "sig = crypto.sign(null, data, key);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/constants.js:23",
+    "text": "verified = crypto.verify(null, data, key, sig);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/crypto.js:316",
+    "text": "const cipher = createCipheriv(this._encSSLName, this._encKey, this._encIV);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/crypto.js:394",
+    "text": "this._cipherInstance = createCipheriv(enc.cipherInfo.sslName,",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/crypto.js:896",
+    "text": "this._decipherInstance = createDecipheriv(",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/crypto.js:1102",
+    "text": "this._decipherInstance = createDecipheriv(dec.decipherInfo.sslName,",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/kex.js:580",
+    "text": "const hash = createHash(this.hashName);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/kex.js:1340",
+    "text": "return convertToMpint(diffieHellman({",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/kex.js:1364",
+    "text": "this._dh = createECDH(this.curveName);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/kex.js:1743",
+    "text": "let digest = createHash(hashName)",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/kex.js:1750",
+    "text": "const chunk = createHash(hashName)",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/keyParser.js:363",
+    "text": "const tempECDH = createECDH(curveName);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/keyParser.js:390",
+    "text": "const signature = createSign(algo);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/keyParser.js:420",
+    "text": "const verifier = createVerify(algo);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/keyParser.js:573",
+    "text": "const decipher = createDecipheriv(encInfo.sslName,",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/keyParser.js:869",
+    "text": "const decipher = createDecipheriv(cipherName, cipherKey, cipherIV);",
+    "note": ""
+   },
+   {
+    "loc": "lib/protocol/keyParser.js:1062",
+    "text": "const decipher = createDecipheriv(encInfo.sslName, cipherKey, PPK_IV);",
+    "note": ""
+   }
+  ],
+  "out": 26
+ }
+}

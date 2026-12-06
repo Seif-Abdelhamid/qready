@@ -1,0 +1,414 @@
+{
+ "project": "asyncssh",
+ "repo": "ronf/asyncssh",
+ "tag": "v2.24.2",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "asyncssh/config.py:786",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/kex.py:137",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/dsa.py:105",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ec.py:114",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ec.py:126",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ec.py:141",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ec.py:165",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ec.py:180",
+   "algo": "ECDSA",
+   "label": "tp-mislabeled",
+   "note": "EC key generated for ECDH reported as ECDSA"
+  },
+  {
+   "loc": "asyncssh/crypto/ec.py:196",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ed.py:140",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ed.py:163",
+   "algo": "X448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/misc.py:44",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/misc.py:44",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:116",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:128",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:136",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:161",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/rsa.py:170",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "asyncssh/pbe.py:536",
+    "text": "('des-cbc',    b'DES-CBC',      'des-cbc'),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/pbe.py:537",
+    "text": "('des3-cbc',   b'DES-EDE3-CBC', 'des3-cbc')",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:157",
+    "text": "('arcfour',      'ARC4',      None,    0, 16,  1,  1),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:158",
+    "text": "('arcfour40',    'ARC4',      None,    0,  5,  1,  1),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:159",
+    "text": "('arcfour128',   'ARC4',      None, 1536, 16,  1,  1),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:160",
+    "text": "('arcfour256',   'ARC4',      None, 1536, 32,  1,  1),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:163",
+    "text": "('des-cbc',      'TripleDES', CBC,     0,  8,  8,  8),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:164",
+    "text": "('des2-cbc',     'TripleDES', CBC,     0, 16,  8,  8),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/cipher.py:165",
+    "text": "('des3-cbc',     'TripleDES', CBC,     0, 24,  8,  8),",
+    "note": ""
+   }
+  ],
+  "wrapper": [
+   {
+    "loc": "asyncssh/dsa.py:70",
+    "text": "return cls(DSAPrivateKey.generate(key_size=1024))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/ecdsa.py:123",
+    "text": "return cls(ECDSAPrivateKey.generate(algorithm[11:]))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/eddsa.py:61",
+    "text": "return cls(EdDSAPrivateKey.generate(algorithm[4:]))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_rsa.py:76",
+    "text": "self._trans_key = generate_private_key(",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/rsa.py:129",
+    "text": "return cls(RSAPrivateKey.generate(key_size, exponent))",
+    "note": ""
+   }
+  ],
+  "generic": [
+   {
+    "loc": "asyncssh/agent.py:175",
+    "text": "return await self._agent.sign(self.key_public_data, data, self._flags)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/auth.py:213",
+    "text": "String(self._gss.sign(data)),",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/auth.py:624",
+    "text": "if (self._gss.complete and self._gss.verify(data, mic) and",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/auth.py:741",
+    "text": "self._gss.verify(data, mic)):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/connection.py:2156",
+    "text": "sig = key.sign(data)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/connection.py:4255",
+    "text": "if key.verify(prefix + key_str, sig):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/connection.py:6220",
+    "text": "if not key.verify(String(self._session_id) + msg, signature):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/connection.py:6388",
+    "text": "return key.verify(String(self._session_id) + msg, signature)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/connection.py:6884",
+    "text": "signatures.append(String(key.sign(prefix + String(key_data))))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/dsa.py:231",
+    "text": "sig = der_decode(self._key.sign(data, 'sha1'))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/dsa.py:248",
+    "text": "return self._key.verify(data, der_encode((r, s)), 'sha1')",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/ecdsa.py:304",
+    "text": "sig = der_decode(self._key.sign(data, self._hash_alg))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/ecdsa.py:320",
+    "text": "return self._key.verify(data, der_encode((r, s)), self._hash_alg)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/eddsa.py:160",
+    "text": "return String(self._key.sign(data))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/eddsa.py:169",
+    "text": "return self._key.verify(data, sig)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_dh.py:230",
+    "text": "self._send_reply(key_data, key.sign(h))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_dh.py:241",
+    "text": "if not key.verify(h, sig):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_rsa.py:113",
+    "text": "cast(bytes, trans_key.encrypt(MPInt(self._k), self.algorithm))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_rsa.py:128",
+    "text": "decrypted_k = trans_key.decrypt(self._encrypted_k, self.algorithm)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_rsa.py:141",
+    "text": "sig = host_key.sign(h)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/kex_rsa.py:161",
+    "text": "if not host_key.verify(h, sig):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/pkcs11.py:106",
+    "text": "sig = privkey.sign(data, mechanism=mechanisms[sig_algorithm])",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/public_key.py:552",
+    "text": "return self._key.sign(data, hash_name)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/public_key.py:1596",
+    "text": "data += String(signing_key.sign(data, sig_alg))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/public_key.py:1621",
+    "text": "if not signing_key.verify(data, signature):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/public_key.py:2269",
+    "text": "return self._key.sign(data, self.sig_algorithm)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/rsa.py:295",
+    "text": "return String(self._key.sign(data, _hash_algs[sig_algorithm]))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/rsa.py:304",
+    "text": "return self._key.verify(data, sig, _hash_algs[sig_algorithm])",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/rsa.py:310",
+    "text": "return pub_key.encrypt(data, _hash_algs[algorithm])",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/rsa.py:316",
+    "text": "return priv_key.decrypt(data, _hash_algs[algorithm])",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/sk_ecdsa.py:226",
+    "text": "return self._key.verify(self._app_hash + Byte(flags) +",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/sk_eddsa.py:177",
+    "text": "return self._key.verify(self._app_hash + Byte(flags) +",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/sshsig.py:314",
+    "text": "String(hash_name) + String(keypair.sign(data_to_sign))",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/sshsig.py:433",
+    "text": "not key.verify(data_to_verify, sig):",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/dh.py:39",
+    "text": "self._priv_key = self._pn.parameters().generate_private_key()",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/dh.py:52",
+    "text": "shared_key = self._priv_key.exchange(peer_key)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/dsa.py:116",
+    "text": "return priv_key.sign(data, hashes[hash_name]())",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/dsa.py:141",
+    "text": "pub_key.verify(sig, data, hashes[hash_name]())",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/ed.py:105",
+    "text": "return priv_key.sign(data)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/ed.py:130",
+    "text": "pub_key.verify(sig, data)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/ed.py:151",
+    "text": "return self._priv_key.exchange(peer_key)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/ed.py:174",
+    "text": "shared = self._priv_key.exchange(peer_key)",
+    "note": ""
+   },
+   {
+    "loc": "asyncssh/crypto/x509.py:414",
+    "text": "cert = builder.sign(cast(PyCAPrivateKey, signing_key),",
+    "note": ""
+   }
+  ],
+  "out": 30
+ }
+}

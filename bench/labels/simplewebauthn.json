@@ -1,0 +1,43 @@
+{
+ "project": "simplewebauthn",
+ "repo": "MasterKale/SimpleWebAuthn",
+ "tag": "v14.1.0",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "packages/server/src/helpers/iso/isoCrypto/importJWKKey.ts:15",
+    "text": "return WebCrypto.subtle.importKey('jwk', keyData, algorithm, false, ['verify']);",
+    "note": ""
+   },
+   {
+    "loc": "packages/server/src/helpers/iso/isoCrypto/verifyAKP.ts:60",
+    "text": "return WebCrypto.subtle.verify(webCryptoAlg, key, signature, data);",
+    "note": ""
+   },
+   {
+    "loc": "packages/server/src/helpers/iso/isoCrypto/verifyEC2.ts:87",
+    "text": "return WebCrypto.subtle.verify(verifyAlgorithm, key, signature, data);",
+    "note": ""
+   },
+   {
+    "loc": "packages/server/src/helpers/iso/isoCrypto/verifyOKP.ts:65",
+    "text": "return WebCrypto.subtle.verify(verifyAlgorithm, key, signature, data);",
+    "note": ""
+   },
+   {
+    "loc": "packages/server/src/helpers/iso/isoCrypto/verifyRSA.ts:104",
+    "text": "return WebCrypto.subtle.verify(verifyAlgorithm, key, signature, data);",
+    "note": ""
+   }
+  ],
+  "out": 0
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "project": "age",
+ "repo": "FiloSottile/age",
+ "tag": "v1.4.0",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "agessh/agessh.go:96",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "agessh/agessh.go:147",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "plugin/encode.go:92",
+   "algo": "X25519",
+   "label": "fp",
+   "note": "curve type check, not a crypto operation"
+  },
+  {
+   "loc": "plugin/encode.go:103",
+   "algo": "X25519",
+   "label": "fp",
+   "note": "curve type check, not a crypto operation"
+  },
+  {
+   "loc": "tag/tag.go:98",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [
+   {
+    "loc": "pq.go:36",
+    "text": "pk, err := hpke.MLKEM768X25519().NewPublicKey(publicKey)",
+    "note": "hpke.MLKEM768X25519 (PQ hybrid KEM) not recognised"
+   },
+   {
+    "loc": "pq.go:106",
+    "text": "k, err := hpke.MLKEM768X25519().NewPrivateKey(secretKey)",
+    "note": "hpke.MLKEM768X25519 (PQ hybrid KEM) not recognised"
+   },
+   {
+    "loc": "pq.go:115",
+    "text": "k, err := hpke.MLKEM768X25519().GenerateKey()",
+    "note": "hpke.MLKEM768X25519().GenerateKey not recognised"
+   },
+   {
+    "loc": "tag/tag.go:108",
+    "text": "k, err := hpke.MLKEM768P256().NewPublicKey(publicKey)",
+    "note": "hpke.MLKEM768P256 (PQ hybrid KEM) not recognised"
+   }
+  ],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "pq.go:72",
+    "text": "enc, s, err := hpke.NewSender(r.pk, hpke.HKDFSHA256(), hpke.ChaCha20Poly1305(), []byte(pqLabel))",
+    "note": ""
+   },
+   {
+    "loc": "pq.go:158",
+    "text": "r, err := hpke.NewRecipient(enc, i.k, hpke.HKDFSHA256(), hpke.ChaCha20Poly1305(), []byte(pqLabel))",
+    "note": ""
+   },
+   {
+    "loc": "plugin/encode.go:106",
+    "text": "pk, err := hpke.NewHybridPublicKey(pq, t)",
+    "note": ""
+   },
+   {
+    "loc": "tag/tag.go:185",
+    "text": "enc, s, err := hpke.NewSender(r.pk, hpke.HKDFSHA256(), hpke.ChaCha20Poly1305(), []byte(label))",
+    "note": ""
+   }
+  ],
+  "out": 1
+ }
+}

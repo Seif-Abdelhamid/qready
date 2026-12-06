@@ -1,0 +1,75 @@
+{
+ "project": "py_webauthn",
+ "repo": "duo-labs/py_webauthn",
+ "tag": "v3.0.1",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "webauthn/helpers/algorithms.py:45",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/algorithms.py:47",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/algorithms.py:69",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/hash_by_alg.py:38",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/verify_signature.py:48",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/verify_signature.py:54",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "webauthn/helpers/verify_signature.py:45",
+    "text": "public_key.verify(signature, data, get_ec2_sig_alg(signature_alg))",
+    "note": ""
+   },
+   {
+    "loc": "webauthn/helpers/verify_signature.py:51",
+    "text": "public_key.verify(",
+    "note": ""
+   },
+   {
+    "loc": "webauthn/helpers/verify_signature.py:60",
+    "text": "public_key.verify(signature, data)",
+    "note": ""
+   },
+   {
+    "loc": "webauthn/helpers/verify_signature.py:62",
+    "text": "public_key.verify(signature, data)",
+    "note": ""
+   }
+  ],
+  "out": 17
+ }
+}

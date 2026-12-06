@@ -317,11 +317,11 @@
         <div class="proof">
           <div>
             <div class="n">ACCURACY</div>
-            <h3>100% precision, held-out</h3>
+            <h3>97.5% precision, 86.5% recall</h3>
             <p>
-              On real open-source code it was not tuned on, all 18 findings were real cryptographic calls; recall was
-              62% before fixing the gaps it exposed.
-              <a href="https://github.com/Seif-Abdelhamid/qready/blob/main/bench/RESULTS.md">Method</a>.
+              Measured on 10 open-source projects it had never seen (Python, Go, Java, JS), with every hit labeled by
+              hand and the labels published. It also shows what it misses.
+              <a href="https://github.com/Seif-Abdelhamid/qready/tree/main/bench/labels">Labels and method</a>.
             </p>
           </div>
           <div>

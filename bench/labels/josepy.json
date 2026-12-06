@@ -1,0 +1,88 @@
+{
+ "project": "josepy",
+ "repo": "certbot/josepy",
+ "tag": "v2.3.0",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/josepy/jwa.py:131",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/josepy/jwa.py:138",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/josepy/jwa.py:160",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/josepy/jwa.py:182",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "src/josepy/jwa.py:93",
+    "text": "verifier.verify(sig)",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jwa.py:109",
+    "text": "return key.sign(msg, self.padding, self.hash)",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jwa.py:120",
+    "text": "key.verify(sig, msg, self.padding, self.hash)",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jws.py:230",
+    "text": "return self.combined.alg.verify(",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jws.py:273",
+    "text": "signature = alg.sign(key.key, cls._msg(protected, payload))",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jws.py:308",
+    "text": "return all(sig.verify(self.payload, key) for sig in self.signatures)",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jws.py:313",
+    "text": "return cls(payload=payload, signatures=(cls.signature_cls.sign(payload=payload, **kwargs),))",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jws.py:407",
+    "text": "sig = JWS.sign(",
+    "note": ""
+   },
+   {
+    "loc": "src/josepy/jws.py:436",
+    "text": "return not sig.verify(key=key)",
+    "note": ""
+   }
+  ],
+  "out": 0
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "project": "web-push",
+ "repo": "web-push-libs/web-push",
+ "tag": "v4.0.0",
+ "set": "held-out-2",
+ "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/encryption-helper.js:38",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/vapid-helper.js:39",
+   "algo": "P-256",
+   "label": "tp-mislabeled",
+   "note": "VAPID (ES256 signing) keys generated with createECDH, reported as ECDH"
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 0
+ }
+}
