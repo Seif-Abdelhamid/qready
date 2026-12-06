@@ -99,7 +99,7 @@ build.
 | B7  | Hands-on comparison vs CBOMkit (sonar-cryptography) and sslscan on the B3 corpus                                            | next  | Table of measured differences, reproducible script                                                                                                        |
 | B8  | First migration recipe: TLS config (nginx/OpenSSL) to offer `X25519MLKEM768` first, validated in the lab before and after   | next  | Patch generated for a lab nginx config; lab test shows PQ negotiated after and classical clients still connect                                            |
 | B9  | GitHub Action (composite) running `qready scan --fail-on` and uploading the CBOM                                            | next  | Example workflow in README; used in qready's own CI                                                                                                       |
-| B10 | Backend, dashboard, GitHub App, AI-assisted patches, scheduled monitoring                                                   | later | Needs owner decisions: hosting cost, AI provider, data handling (see §8)                                                                                  |
+| B10 | Static dashboard on GitHub Pages fed by scan JSON; scheduled scans in Actions; Claude-assisted patch proposals behind a provider interface | next | Dashboard renders only real scan output; AI patches always pass deterministic checks and lab validation before a PR; no secrets in prompts (tested) |
 
 ## 7. Smallest meaningful end-to-end migration demo
 
@@ -117,11 +117,16 @@ X25519MLKEM768:X25519:prime256v1`).
 This proves discover → explain → change → validate → evidence on one narrow, well-understood migration.
 Signature, JWT and CA migrations stay advisory until compatibility analysis exists.
 
-## 8. Decisions that need the owner
+## 8. Owner decisions (2026-12-06)
 
-- **Hosted platform** (FastAPI + PostgreSQL + dashboard + GitHub App): roughly $41–218/month by the brief's own
-  estimate, unverified. Not started.
-- **AI provider for patch suggestions**: which provider, and whether code may leave the machine at all. A
-  local-only default is recommended.
-- **GitHub App permissions**: read-only by default; write only for the fixture repo in the demo.
-- **Public claims**: the website must keep to what primary sources say (no "RSA is broken").
+- **Hosting: GitHub only.** No paid servers or databases. GitHub Pages serves the website and the dashboard as
+  a static app. GitHub Actions does scanning, scheduled monitoring and lab validation. Scan history goes in
+  versioned JSON/CBOM artifacts (in-repo `history/` or Action artifacts), not PostgreSQL. A GitHub App comes
+  only if Actions cannot do the job. This replaces the FastAPI/PostgreSQL/Redis architecture in the brief,
+  which the current needs do not justify.
+- **AI provider: Anthropic Claude**, latest most capable model (Claude Opus 5.5, `claude-opus-5-5`), behind a
+  small provider-independent interface so it can be swapped. The AI only proposes patches, tests and
+  explanations. Deterministic policy checks and lab validation decide, and nothing merges without human
+  review. Only the minimal snippet around a finding is sent: never secrets, keys, PINs or whole repositories.
+  The API key lives in GitHub Actions secrets and is never committed.
+- **Public claims** stay with what primary sources say (no "RSA is broken").

@@ -188,6 +188,7 @@ def test_cli_rejects_bad_targets_and_options(tmp_path, capsys):
 def test_cli_probe_and_token_paths(monkeypatch, tmp_path):
     ep = endpoint("X25519MLKEM768", "X25519MLKEM768", chain=[cert("pqc.lab")])
     monkeypatch.setattr(cli, "probe", lambda t, openssl: ep)
+    monkeypatch.setattr(cli, "check_openssl", lambda openssl: None)  # CI runners ship OpenSSL 3.0
     keys = parse_objects((F / "pkcs11_objects.txt").read_text())
     monkeypatch.setattr(cli, "list_token", lambda module, token: keys)
     targets = tmp_path / "t.txt"
@@ -231,3 +232,15 @@ def test_p256_leaf_key_is_not_a_chrome_p0_but_is_noted():
 def test_p256_ca_in_tls_chain_is_flagged():
     fs = endpoint_findings(endpoint("X25519MLKEM768", "X25519MLKEM768", chain=[cert("pqc.lab"), cert("p256ca")]))
     assert any(f.priority == "P0" and "P-256 CA key" in f.message for f in fs)
+
+
+def test_cli_refuses_tls_scan_with_unusable_openssl(monkeypatch, capsys):
+    from qready.tlsprobe import ClientError
+
+    def bad(openssl):
+        raise ClientError("openssl is LibreSSL 3.3.6; TLS probing needs OpenSSL >= 3.5")
+
+    monkeypatch.setattr(cli, "check_openssl", bad)
+    monkeypatch.setattr(cli, "probe", lambda t, openssl: pytest.fail("must not probe"))
+    assert cli.main(["scan", "--tls", "lab:443"]) == 2
+    assert "OpenSSL >= 3.5" in capsys.readouterr().err
