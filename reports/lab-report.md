@@ -1,0 +1,76 @@
+# qready crypto inventory
+
+Generated 2026-12-06 01:39 UTC. Scope: 5 TLS endpoints, 19 source call sites, 23 certificate files, 3 HSM keys. Transition dates from NIST IR 8547 ipd; categories from FIPS 203/204/205.
+
+| Priority | Findings |
+|---|---|
+| P0: fix now (broken or failing today) | 9 |
+| P1: key exchange (harvest-now-decrypt-later exposure) | 5 |
+| P2: signatures and long-lived keys | 22 |
+| P3: quantum-safe or tracked | 10 |
+
+## P0: fix now (broken or failing today)
+
+| Source | Location | Asset | Finding | NIST transition |
+|---|---|---|---|---|
+| code | `Signer.java:8` | SHA-1 | SHA-1 in use (MessageDigest.getInstance("SHA-1") | collisions; disallowed for signatures (SP 800-131A) |
+| code | `payments.py:7` | MD5 | MD5 in use (hashlib.md5) | broken (collisions); replace now |
+| code | `tls.go:14` | RSA-1024 | RSA-1024 below 112-bit strength (rsa.GenerateKey(rand.Reader, 1024) | already disallowed (below 112-bit strength) |
+| code | `tls.go:16` | SHA-1 | SHA-1 in use (sha1.Sum() | collisions; disallowed for signatures (SP 800-131A) |
+| code | `webcrypto.ts:5` | SHA-1 | SHA-1 in use (createHash("sha1") | collisions; disallowed for signatures (SP 800-131A) |
+| file | `expiring.lab.chain.pem (+1 more: expiring.lab.pem)` | cert CN=expiring.lab,O=qready lab | expires in 4 days (2026-12-11); renew |  |
+| file | `legacy-1024.pem` | cert CN=legacy-1024,O=qready lab | RSA-1024 key below 112-bit strength | already disallowed (below 112-bit strength) |
+| file | `legacy-1024.pem` | cert CN=legacy-1024,O=qready lab | signed with sha1WithRSAEncryption | SHA-1/MD5 signatures disallowed (SP 800-131A) |
+| tls | `127.0.0.1:44304` | cert CN=expiring.lab,O=qready lab | expires in 4 days (2026-12-11); renew |  |
+
+## P1: key exchange (harvest-now-decrypt-later exposure)
+
+| Source | Location | Asset | Finding | NIST transition |
+|---|---|---|---|---|
+| code | `Signer.java:10` | X25519 | quantum-vulnerable key agreement (KeyAgreement.getInstance("X25519") | disallowed after 2035 (NIST IR 8547) |
+| code | `payments.py:15` | X25519 | quantum-vulnerable key agreement (X25519PrivateKey.generate() | disallowed after 2035 (NIST IR 8547) |
+| code | `webcrypto.ts:6` | P-384 | quantum-vulnerable key agreement (subtle.generateKey({ name: "ECDH", namedCurve: "P-384) | disallowed after 2035 (NIST IR 8547) |
+| tls | `127.0.0.1:44301` | key exchange | no ML-KEM hybrid key exchange (negotiates X25519; protocol TLSv1.3); recorded traffic is exposed to harvest-now-decrypt-later | disallowed after 2035 (NIST IR 8547) |
+| tls | `127.0.0.1:44305` | key exchange | no ML-KEM hybrid key exchange (negotiates prime256v1; protocol TLSv1.2; a client offering only ML-KEM groups fell back to DH-2048); recorded traffic is exposed to harvest-now-decrypt-later; hybrid ML-KEM groups need TLS 1.3 | disallowed after 2035 (NIST IR 8547) |
+
+## P2: signatures and long-lived keys
+
+| Source | Location | Asset | Finding | NIST transition |
+|---|---|---|---|---|
+| code | `Signer.java:5` | RSA | quantum-vulnerable signature (KeyPairGenerator.getInstance("RSA") | disallowed after 2035 (NIST IR 8547) |
+| code | `Signer.java:7` | ECDSA | quantum-vulnerable signature (Signature.getInstance("SHA256withECDSA") | disallowed after 2035 (NIST IR 8547) |
+| code | `payments.py:11` | RSA-2048 | quantum-vulnerable signature (rsa.generate_private_key(public_exponent=65537, key_size=2048) | deprecated after 2030, disallowed after 2035 (NIST IR 8547) |
+| code | `payments.py:19` | ECDSA-P-384 | quantum-vulnerable signature (ec.generate_private_key(ec.SECP384R1) | disallowed after 2035 (NIST IR 8547) |
+| code | `payments.py:23` | Ed25519 | quantum-vulnerable signature (Ed25519PrivateKey.generate() | disallowed after 2035 (NIST IR 8547) |
+| code | `tls.go:15` | ECDSA-P-256 | quantum-vulnerable signature (ecdsa.GenerateKey(elliptic.P256()) | disallowed after 2035 (NIST IR 8547) |
+| code | `webcrypto.ts:3` | RSA-4096 | quantum-vulnerable signature (generateKeyPairSync("rsa", { modulusLength: 4096) | disallowed after 2035 (NIST IR 8547) |
+| code | `webcrypto.ts:4` | ECDSA-P-256 | quantum-vulnerable signature (generateKeyPairSync("ec", { namedCurve: "P-256) | disallowed after 2035 (NIST IR 8547) |
+| file | `classic.lab.chain.pem (+1 more: classic.lab.pem)` | cert CN=classic.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| file | `classic.lab.chain.pem#1 (+5 more: classical-bundle.pem#1, classical-int.pem, expiring.lab.chain.pem#1, hybridkex.lab.chain.pem#1, tls12.lab.chain.pem#1)` | cert CN=classical-int,O=qready lab | CA key RSA-2048 is quantum-vulnerable | deprecated after 2030, disallowed after 2035 (NIST IR 8547) |
+| file | `classical-bundle.pem (+1 more: classical-root.pem)` | cert CN=classical-root,O=qready lab | CA key RSA-3072 is quantum-vulnerable; valid until 2036-12-03, past the 2035 disallow date | disallowed after 2035 (NIST IR 8547) |
+| file | `expiring.lab.chain.pem (+1 more: expiring.lab.pem)` | cert CN=expiring.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| file | `hybridkex.lab.chain.pem (+1 more: hybridkex.lab.pem)` | cert CN=hybridkex.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| file | `revoked.lab.pem` | cert CN=revoked.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| file | `tls12.lab.chain.pem (+1 more: tls12.lab.pem)` | cert CN=tls12.lab,O=qready lab | leaf key RSA-2048 is quantum-vulnerable | deprecated after 2030, disallowed after 2035 (NIST IR 8547) |
+| hsm | `qready-lab/lab-rsa-3072` | RSA-3072 | HSM key RSA-3072 is quantum-vulnerable; plan ML-DSA keys (check HSM firmware support) | disallowed after 2035 (NIST IR 8547) |
+| hsm | `qready-lab/lab-signing-v1` | ECDSA-P-256 | HSM key ECDSA-P-256 is quantum-vulnerable; plan ML-DSA keys (check HSM firmware support) | disallowed after 2035 (NIST IR 8547) |
+| hsm | `qready-lab/lab-signing-v2` | ECDSA-P-256 | HSM key ECDSA-P-256 is quantum-vulnerable; plan ML-DSA keys (check HSM firmware support) | disallowed after 2035 (NIST IR 8547) |
+| tls | `127.0.0.1:44301` | cert CN=classic.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| tls | `127.0.0.1:44303` | cert CN=hybridkex.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| tls | `127.0.0.1:44304` | cert CN=expiring.lab,O=qready lab | leaf key ECDSA-P-256 is quantum-vulnerable | disallowed after 2035 (NIST IR 8547) |
+| tls | `127.0.0.1:44305` | cert CN=tls12.lab,O=qready lab | leaf key RSA-2048 is quantum-vulnerable | deprecated after 2030, disallowed after 2035 (NIST IR 8547) |
+
+## P3: quantum-safe or tracked
+
+| Source | Location | Asset | Finding | NIST transition |
+|---|---|---|---|---|
+| code | `Signer.java:9` | ML-DSA-65 | post-quantum signature (KeyPairGenerator.getInstance("ML-DSA-65") | FIPS 204 |
+| code | `tls.go:17` | ML-KEM-768 | post-quantum kem (mlkem.GenerateKey768() | FIPS 203 |
+| code | `tls.go:18` | X25519MLKEM768 | post-quantum kem (tls.X25519MLKEM768) | hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker |
+| file | `pqc-int.pem (+1 more: pqc.lab.chain.pem#1)` | cert CN=pqc-int,O=qready lab | ML-DSA-65 key (quantum-safe) | FIPS 204 |
+| file | `pqc-root.pem` | cert CN=pqc-root,O=qready lab | ML-DSA-87 key (quantum-safe) | FIPS 204 |
+| file | `pqc.lab.chain.pem (+1 more: pqc.lab.pem)` | cert CN=pqc.lab,O=qready lab | ML-DSA-65 key (quantum-safe) | FIPS 204 |
+| tls | `127.0.0.1:44302` | cert CN=pqc.lab,O=qready lab | ML-DSA-65 key (quantum-safe) | FIPS 204 |
+| tls | `127.0.0.1:44302` | key exchange | supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker) |  |
+| tls | `127.0.0.1:44303` | key exchange | supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker) |  |
+| tls | `127.0.0.1:44304` | key exchange | supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker) |  |

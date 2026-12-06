@@ -1,0 +1,88 @@
+Connecting to 127.0.0.1
+Can't use SSL_get_servername
+depth=0 O=qready lab, CN=tls12.lab
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 O=qready lab, CN=tls12.lab
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 O=qready lab, CN=tls12.lab
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:O=qready lab, CN=tls12.lab
+   i:O=qready lab, CN=classical-int
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec  6 01:27:58 2026 GMT; NotAfter: Mar  6 01:27:58 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDMzCCAhugAwIBAgIUNEJ3Fwq3WywXevmDyXQsaf/Sm7EwDQYJKoZIhvcNAQEL
+BQAwLTETMBEGA1UECgwKcXJlYWR5IGxhYjEWMBQGA1UEAwwNY2xhc3NpY2FsLWlu
+dDAeFw0yNjEyMDYwMTI3NThaFw0yNzAzMDYwMTI3NThaMCkxEzARBgNVBAoMCnFy
+ZWFkeSBsYWIxEjAQBgNVBAMMCXRsczEyLmxhYjCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBAKV9L1jZ8rwUJ6Th/rtiU382iY1ye6nvDbxAMKwa6damFOCG
+joZaZldOJF+jgB+iIO/mShwxQxjWdwf6ktNwIAMGjz/Totf9JASr+Bm3S72xXNrg
+HmLnRfmxqyVWxLVlTRoWKEFGWK/YbvG6CRHa83oPe1tUSafQCbCpImih6XoO4Lym
+uKXkuOgrT6mGcYpB4mfGcdePXL0KNLv2JDU8Kd0951uw3BHxc7DLZrhj5RdLmmlg
+pnFtnKPIRgHtbYbTK2QjgNmevaDKdeHkK70cUP1NKgtTrkos3rxEg7XGjBHsEzJI
+cyPx2x69EsWV5dQNKlER+5i3BGiuoOK/2+kCzJ8CAwEAAaNPME0wCQYDVR0TBAIw
+ADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwGwYDVR0RBBQw
+EoIKbGVnYWN5LmxhYocEfwAAATANBgkqhkiG9w0BAQsFAAOCAQEAhP9xn7soArYT
+NEvJ5Po6ErCnIAufZTQaRJxDNbMTOvoDW0BD8+2Z2PXDUNnAda+7vV4jofVFH+LN
+axObN+184rZR5sGkHgeuncF8NEyrTjmDSNGV9Uyo8JVzuMZi6aAFyzGenciXhpQD
+w/TRrEBZdspsZpf/uxQA6Jic51eAPUFPmjypfdg+cq0II73SQ3MGVagJCMSQd8mO
+hM6UkFcKCgU6PKeiUx2qk0m/HftVkPfyDSNaxQB9uM/QSKjiX1SiflpxxKNy4K18
+L+eiuSotNQNxtCKIvigjzKCKb35c8nSjcNLhOcSLRIVGAeH3HjgBpNtQJK/H3qtY
+5jPiQ7NjHQ==
+-----END CERTIFICATE-----
+subject=O=qready lab, CN=tls12.lab
+issuer=O=qready lab, CN=classical-int
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: ECDH, prime256v1, 256 bits
+---
+SSL handshake has read 1495 bytes and written 473 bytes
+Verification error: unable to verify the first certificate
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: 84430FFD7A99A347107515D0351948A55A504BD19D8AB398EFBB14D7658E71E8
+    Session-ID-ctx: 
+    Master-Key: 2FC6C9CFC03343F25DE995A9D95DDB2B4FECFB7C62CFB1DF8510C9EF619DDFE658F9A58B06C5D557C1DB10CC0974D591
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - 6f 01 b3 28 28 b6 0b 29-2f c5 3b a6 04 2a e0 e3   o..((..)/.;..*..
+    0010 - 3c 38 d6 e3 71 73 d9 2d-ff e8 2b bb 94 2e 80 dc   <8..qs.-..+.....
+    0020 - 9a 04 fc 1b 1c 16 1b 10-2e 0d d9 7a d0 52 bf 58   ...........z.R.X
+    0030 - fc e3 14 31 76 1c 7a 27-28 a6 0f 91 cc 45 f4 22   ...1v.z'(....E."
+    0040 - b5 ff e8 6e 77 a6 58 a9-89 c3 4e cf 77 4f 23 b4   ...nw.X...N.wO#.
+    0050 - c1 ac 41 4d 91 60 08 c0-b4 b8 3a ee e7 47 51 62   ..AM.`....:..GQb
+    0060 - a6 5d 9b 10 84 9c a7 63-fa 45 5a 73 02 24 0f d2   .].....c.EZs.$..
+    0070 - 10 14 72 1d d3 c6 de db-7f 6f de b2 f0 64 7a b0   ..r......o...dz.
+    0080 - 3e 2f 71 01 2f 64 4c 97-1f 95 bd 19 7e d7 c9 cb   >/q./dL.....~...
+    0090 - fe 64 d2 88 55 e3 93 07-17 92 83 0e 9f 15 8c 92   .d..U...........
+    00a0 - fb 06 a8 65 31 d2 d6 5c-f1 83 6a 9a cb 41 a3 40   ...e1..\..j..A.@
+
+    Start Time: 1796520779
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: yes
+---
+ECH: NOT CONFIGURED: -103
+---
+DONE

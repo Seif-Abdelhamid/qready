@@ -1,0 +1,177 @@
+# qready
+
+**A quantum-readiness crypto inventory.** qready finds where quantum-vulnerable cryptography lives
+in TLS endpoints you own, in source code, in certificate files and in PKCS#11 HSM tokens. It writes
+one CycloneDX 1.6 **CBOM** (cryptographic bill of materials) and a migration plan ordered the way
+NIST's transition guidance implies: key exchange first, then signatures and long-lived keys.
+
+```
+qready scan --tls payments.internal:443 --code ./src --certs /etc/pki --pkcs11-module libsofthsm2.so \
+            --token signing --cbom cbom.json --report migration.md --fail-on P1
+```
+
+## The problem
+
+NIST IR 8547 (initial public draft, Nov 2024) sets the timeline. RSA, ECDSA, EdDSA, DH and ECDH at
+112-bit strength are _deprecated after 2030_, and every quantum-vulnerable public-key algorithm is
+_disallowed after 2035_. Replacements are ML-KEM (FIPS 203) for key establishment and ML-DSA
+(FIPS 204) / SLH-DSA (FIPS 205) for signatures.
+
+Migration starts with an inventory, and that inventory is scattered:
+
+- **Key exchange on the wire.** Traffic recorded today can be decrypted once a quantum computer
+  exists ("harvest now, decrypt later"), so knowing which endpoints already negotiate a hybrid
+  ML-KEM group matters first.
+- **Certificates and CAs.** Long-lived roots signed with RSA can outlive the 2035 cutoff.
+- **Keys in HSMs.** Signing keys in hardware are the slowest to replace (firmware, ceremonies).
+- **Code.** Every `rsa.generate_private_key`, `ecdsa.Sign` and `KeyPairGenerator.getInstance("EC")`
+  is a place that has to change.
+
+Intended users are security engineers and PKI / platform teams who must produce a cryptographic
+inventory (a CBOM) and a prioritized plan, and AppSec teams who want a CI gate that stops new
+SHA-1, RSA-1024 or non-hybrid TLS from shipping.
+
+## Existing tools and the gap
+
+Checked on 2026-12-05 against each project's repository:
+
+| Tool                                                                                                                | What it does                                                                                        | What it does not do                                       |
+| ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [testssl.sh](https://github.com/testssl/testssl.sh)                                                                 | Deep TLS endpoint testing, including ML-KEM hybrid groups (per its CHANGELOG); CSV/JSON/HTML output | No CBOM, no source/HSM inventory, no migration priorities |
+| [sslyze](https://github.com/nabla-c0d3/sslyze)                                                                      | TLS scanning library with JSON output                                                               | No CBOM output (no `cbom`/`cyclonedx` in the repository)  |
+| [CBOMkit](https://github.com/cbomkit/cbomkit) + [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) | CBOMs from source code (Java, Python, Go) via SonarQube rules                                       | Does not probe live TLS key exchange or read HSM tokens   |
+| [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia)                                                           | Finds certificates, keys and secrets in container images and directories, emits a CBOM              | Same: no live TLS or HSM                                  |
+
+qready's angle is **one CBOM across all four places**, with each asset classified against IR 8547
+dates and NIST security categories, and findings ordered into a plan. It is deliberately small:
+for deep TLS analysis use testssl.sh, and for build-aware Java analysis use sonar-cryptography.
+
+## What it checks
+
+| Source            | How                                                                                                                                                                  | Findings                                                                                                                                                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TLS endpoints     | `openssl s_client` (OpenSSL >= 3.5) three times per target: hybrid ML-KEM groups only, classical groups only, and the default list                                   | ML-KEM support; servers that _prefer_ classical; servers that answer an ML-KEM-only client by falling back to finite-field DHE (TLS 1.2); certificate chain                                                           |
+| Certificate files | `openssl x509` (parses ML-DSA certificates too)                                                                                                                      | quantum-vulnerable leaf vs CA keys, CA certificates valid past 2035, SHA-1/MD5 signatures, keys below 112 bits, expired or expiring within 30 days; one finding per certificate even when it appears in several files |
+| Source code       | Pattern rules for Python (`cryptography`, `hashlib`, PyCryptodome), Go (`crypto/*`, `crypto/mlkem`), Java (JCA) and JavaScript/TypeScript (Node `crypto`, WebCrypto) | key generation, sign/verify, key agreement, padding, MD5/SHA-1/DES/RC4, and PQC uses (ML-KEM, ML-DSA, `tls.X25519MLKEM768`)                                                                                           |
+| PKCS#11 tokens    | `pkcs11-tool --list-objects` (metadata only; private key material is never requested)                                                                                | key type and size, sensitive/extractable flags                                                                                                                                                                        |
+
+**Priorities:**
+
+- **P0, fix now:** broken today (MD5/SHA-1, <112-bit keys, expired or expiring certificates, extractable HSM keys).
+- **P1, key exchange:** quantum-vulnerable key establishment (harvest-now-decrypt-later).
+- **P2, signatures and long-lived keys:** certificates, CAs, HSM signing keys.
+- **P3, tracked:** already quantum-safe or symmetric.
+
+`--fail-on P0|P1|P2` turns the scan into a CI gate.
+
+## Architecture
+
+```
+qready/algorithms.py  catalogue: SP 800-57 strength, NIST category, IR 8547 transition (sources in the docstring)
+qready/tlsprobe.py    three s_client handshakes per target -> Endpoint
+qready/certs.py       openssl x509 -text -> Certificate (classical and ML-DSA)
+qready/codescan.py    per-language regex rules -> Usage (file:line, algorithm)
+qready/hsm.py         pkcs11-tool listing -> TokenKey
+qready/findings.py    rules -> prioritized Finding list
+qready/cbom.py        CycloneDX 1.6 CBOM (algorithm / certificate / protocol / related-crypto-material)
+qready/report.py      Markdown migration report
+qready/cli.py         qready scan ...
+```
+
+The CBOM puts each algorithm in once, with `nistQuantumSecurityLevel` and `classicalSecurityLevel`.
+Certificates, TLS endpoints and HSM keys reference algorithms by `bom-ref`, and code call sites are
+`evidence.occurrences`. Tests validate every generated CBOM against the official
+`bom-1.6.schema.json`.
+
+## Setup and usage
+
+Needs Python >= 3.12 and, for TLS and certificate checks, **OpenSSL >= 3.5** (ML-KEM/ML-DSA). On
+macOS: `brew install openssl@3 softhsm opensc`. On Debian 13: `apt install openssl softhsm2 opensc`.
+
+```
+pip install -e .
+qready scan --code ./src --report crypto.md                      # source only, no OpenSSL needed
+qready scan --tls api.internal:443 --tls 10.0.4.12:8443 --cbom cbom.json
+qready scan --targets hosts.txt --certs /etc/ssl/certs --fail-on P1
+QREADY_PKCS11_PIN=... qready scan --pkcs11-module /usr/lib/softhsm/libsofthsm2.so --token signing
+```
+
+**Only scan endpoints you own or are authorized to test.** Targets are taken literally (`host:port`).
+There is no CIDR or range expansion, and a run probes at most 256 targets.
+
+## Reproducible demo (local lab)
+
+`lab/demo.sh` builds everything on localhost and scans it:
+
+- `lab/pki.sh`: a classical hierarchy (RSA-3072 root, RSA-2048 intermediate, ECDSA P-256 leaves)
+  and a post-quantum one (ML-DSA-87 root, ML-DSA-65 intermediate and leaf). Also a legacy
+  RSA-1024/SHA-1 certificate, a leaf that expires in 5 days, and a leaf revoked through a CRL.
+  The script verifies both chains and checks that the revoked leaf fails `-crl_check`.
+- `lab/hsm.sh`: a SoftHSM2 token with non-extractable ECDSA P-256 and RSA-3072 keys. It signs
+  through PKCS#11, verifies the signature with only the exported public key, rotates the signing
+  key (v1 to v2), and checks that the token refuses to export a private key.
+- `lab/servers.py`: five `openssl s_server` endpoints.
+
+| Port  | Server    | Key exchange        | Certificate        | qready result                                                                          |
+| ----- | --------- | ------------------- | ------------------ | -------------------------------------------------------------------------------------- |
+| 44301 | classic   | X25519 / P-256 only | ECDSA P-256        | P1: no ML-KEM (harvest-now-decrypt-later)                                              |
+| 44302 | pqc       | X25519MLKEM768      | ML-DSA-65          | P3 only: quantum-safe end to end                                                       |
+| 44303 | hybridkex | X25519MLKEM768      | ECDSA P-256        | key exchange safe; P2 for the classical certificate chain                              |
+| 44304 | expiring  | X25519MLKEM768      | ECDSA, 5 days left | P0: expiring certificate                                                               |
+| 44305 | tls12     | TLS 1.2, P-256      | RSA-2048           | P1: falls back to DH-2048 when a client offers only ML-KEM; hybrid groups need TLS 1.3 |
+
+```
+OPENSSL=/opt/homebrew/bin/openssl lab/demo.sh   # writes reports/lab-cbom.json and reports/lab-report.md
+QREADY_LAB=1 pytest -m lab                      # asserts each server's classification and CBOM schema validity
+```
+
+The lab run produces 46 findings (9 P0, 5 P1, 22 P2, 10 P3) and a 50-component CBOM that validates
+against the CycloneDX 1.6 schema. **These are synthetic lab results**: they show the checks behave
+as designed, not how common these states are in real deployments. CI runs the same lab in a
+Debian 13 container (OpenSSL 3.5) on every push.
+
+## Measured results: source scanner on real code
+
+`bench/run.py` downloads five pinned, SHA-256-verified releases (paramiko, PyJWT, mkcert, jwcrypto,
+golang-jwt), and `bench/RESULTS.md` has the full method. On the **held-out** set (rules frozen
+before looking), qready found 18 call sites:
+
+- **Precision: 100% (18/18)** by manual review.
+- **Recall: 62% (18/29)** against a manual grep. The misses were mostly Go sign/verify calls,
+  which were then added. After that fix, the same projects (no longer held out) score 26/29.
+
+That is five projects, so treat it as a sanity check, not a benchmark of the field.
+
+## Limitations
+
+- The source scanner matches call sites, not data flow. Key sizes and curves passed through
+  variables are reported as unknown, and generic methods (`key.sign()`, `key.exchange()`) are not
+  matched without type information. One measured mislabel: an EC key generated for ECDH is
+  reported as ECDSA, because it is the same API call.
+- TLS checks depend on the local OpenSSL build: OpenSSL < 3.5 cannot offer ML-KEM groups, so every
+  endpoint would look classical.
+- Only the ML-KEM hybrids OpenSSL ships are probed (X25519MLKEM768, SecP256r1MLKEM768,
+  SecP384r1MLKEM1024). Other draft or vendor groups are not tested.
+- The PKCS#11 reader trusts the token's reported attributes and reads only metadata. It does not
+  check firmware PQC support; the finding tells you to check.
+- IR 8547 is an initial public draft; its dates may change. The catalogue cites each source.
+
+## Extending it
+
+- **New code patterns:** add `(regex, builder)` to `RULES` in `qready/codescan.py` and a planted
+  example to `tests/fixtures/code`. The fixture test asserts every expected `file:line`.
+- **New algorithms or groups:** extend `qready/algorithms.py` with a source comment.
+- **Policy:** findings are plain data (`qready.findings.Finding`), so a team can post-process the
+  CBOM or the findings to apply its own deadlines.
+
+## Development
+
+```
+pip install -r requirements-dev.txt && pip install -e .
+ruff check . && ruff format --check . && pytest -m "not lab" --cov=qready
+bandit -c pyproject.toml -r qready lab bench && pip-audit -r requirements-dev.txt
+```
+
+## License
+
+MIT

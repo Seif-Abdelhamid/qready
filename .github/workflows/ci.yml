@@ -1,0 +1,65 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt && pip install -e .
+      - name: Ruff (lint + format)
+        run: ruff check . && ruff format --check .
+      - name: Pytest (unit; lab tests skipped)
+        run: pytest -m "not lab" --cov=qready --cov-report=term --cov-fail-under=85
+
+  security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Bandit (SAST)
+        run: bandit -c pyproject.toml -r qready lab bench
+      - name: pip-audit
+        run: pip-audit -r requirements-dev.txt
+
+  lab:
+    # Debian 13 ships OpenSSL 3.5 (ML-KEM / ML-DSA), SoftHSM2 and OpenSC
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    steps:
+      - name: Install OpenSSL 3.5, SoftHSM2, OpenSC, Python
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates openssl softhsm2 opensc python3 python3-venv
+          openssl version
+      - uses: actions/checkout@v4
+      - name: Lab end to end (real PQC handshakes, ML-DSA PKI, SoftHSM2 token)
+        env:
+          QREADY_LAB: "1"
+        run: |
+          python3 -m venv /tmp/venv
+          . /tmp/venv/bin/activate
+          pip install -r requirements-dev.txt && pip install -e .
+          pytest -m lab -q
+      - name: Upload lab reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qready-lab-reports
+          path: reports/

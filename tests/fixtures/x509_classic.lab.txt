@@ -1,0 +1,47 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            34:42:77:17:0a:b7:5b:2c:17:7a:f9:83:c9:74:2c:69:ff:d2:9b:ae
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=classical-int,O=qready lab
+        Validity
+            Not Before: Dec  6 01:27:58 2026 GMT
+            Not After : Mar  6 01:27:58 2027 GMT
+        Subject: CN=classic.lab,O=qready lab
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit field, 128 bit security level)
+                pub:
+                    04:8a:d1:81:7a:ed:f6:6d:f9:ad:33:bd:3c:9e:68:c2:
+                    28:31:9a:95:6b:55:07:e4:d7:2a:67:c5:b4:7d:9e:61:
+                    27:ff:b1:58:5e:46:47:5d:ff:04:63:b3:66:3e:9e:73:
+                    8d:82:ff:ff:9c:ac:0e:92:e5:0b:6d:11:99:d6:e2:ba:
+                    f8
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:classic.lab, IP Address:127.0.0.1
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        39:82:76:7f:2a:da:bf:a4:84:b4:4f:75:6b:6f:d2:ce:02:0e:3f:77:50:06:b3:fb:
+        bd:d0:66:be:58:ae:ee:9a:f2:90:ab:88:eb:49:79:5a:7c:03:ad:71:f7:7f:7f:ce:
+        75:d9:ee:e2:10:e1:c5:e9:58:f7:fe:66:67:1f:25:f9:40:48:75:2c:2b:e7:02:2e:
+        a5:a1:3d:ad:c6:28:af:08:97:d5:42:1f:1c:07:7b:76:04:5f:cb:5b:60:4e:80:34:
+        fe:45:53:76:cc:8c:ae:df:d2:20:25:dd:41:f4:a2:37:c5:7c:0e:56:b7:b1:70:11:
+        c7:92:4f:19:cc:03:1b:05:d2:5d:a8:77:8e:e9:ad:95:0b:01:ff:79:e9:fa:b5:9f:
+        b0:46:9a:d7:83:71:2a:0f:5b:9c:e1:a9:1c:55:ce:07:3c:ce:96:7a:f6:d7:8f:1b:
+        14:c8:ec:10:7a:50:d6:43:04:68:18:cf:57:58:09:81:6d:b9:2a:73:3f:ff:84:63:
+        52:cc:28:ac:60:c7:ff:b8:99:d1:b2:a2:7f:79:b0:51:90:6d:22:50:60:c6:33:21:
+        f3:6e:c0:8b:b4:fd:d0:b9:90:f3:a9:17:a5:f3:57:6a:38:85:09:e0:bb:aa:3f:df:
+        60:d0:1d:15:07:91:32:f6:59:a0:46:db:b5:fb:c9:ef
+subject=CN=classic.lab,O=qready lab
+issuer=CN=classical-int,O=qready lab
+sha256 Fingerprint=6C:1B:4F:DA:CE:54:23:FD:F7:ED:FD:64:E0:B1:88:6B:2D:2C:BC:41:51:05:68:98:B1:5A:B5:EB:B9:D9:9A:D5

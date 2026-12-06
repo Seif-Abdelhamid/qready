@@ -1,0 +1,150 @@
+from pathlib import Path
+
+from qready.algorithms import BROKEN, HYBRID, SAFE, VULNERABLE
+from qready.codescan import scan, scan_text
+from qready.hsm import list_token, parse_objects
+
+F = Path(__file__).parent / "fixtures"
+
+
+def by_loc(usages):
+    return {f"{u.path}:{u.line}": u.algo for u in usages}
+
+
+def test_fixture_tree_finds_every_planted_call_site():
+    found = by_loc(scan(F / "code"))
+    expected = {
+        "payments.py:7": ("MD5", BROKEN),
+        "payments.py:11": ("RSA-2048", VULNERABLE),
+        "payments.py:15": ("X25519", VULNERABLE),
+        "payments.py:19": ("ECDSA-P-384", VULNERABLE),
+        "payments.py:23": ("Ed25519", VULNERABLE),
+        "tls.go:14": ("RSA-1024", VULNERABLE),
+        "tls.go:15": ("ECDSA-P-256", VULNERABLE),
+        "tls.go:16": ("SHA-1", BROKEN),
+        "tls.go:17": ("ML-KEM-768", SAFE),
+        "tls.go:18": ("X25519MLKEM768", HYBRID),
+        "Signer.java:5": ("RSA", VULNERABLE),
+        "Signer.java:7": ("ECDSA", VULNERABLE),
+        "Signer.java:8": ("SHA-1", BROKEN),
+        "Signer.java:9": ("ML-DSA-65", SAFE),
+        "Signer.java:10": ("X25519", VULNERABLE),
+        "webcrypto.ts:3": ("RSA-4096", VULNERABLE),
+        "webcrypto.ts:4": ("ECDSA-P-256", VULNERABLE),
+        "webcrypto.ts:5": ("SHA-1", BROKEN),
+        "webcrypto.ts:6": ("P-384", VULNERABLE),
+    }
+    assert {k: (v.name, v.status) for k, v in found.items()} == expected
+
+
+def test_comments_are_ignored():
+    assert scan_text("# hashlib.md5(x)\n    // nope", "python") == []
+    assert scan_text("// md5.New()", "go") == []
+
+
+def test_skip_dirs_symlinks_and_other_extensions(tmp_path):
+    (tmp_path / "node_modules").mkdir()
+    (tmp_path / "node_modules" / "x.js").write_text('createHash("md5")')
+    (tmp_path / "ok.py").write_text("hashlib.sha1(b'x')")
+    (tmp_path / "link.py").symlink_to(tmp_path / "ok.py")
+    (tmp_path / "readme.md").write_text("hashlib.md5()")
+    assert [(u.path, u.algo.name) for u in scan(tmp_path)] == [("ok.py", "SHA-1")]
+
+
+def test_single_file_and_misc_patterns(tmp_path):
+    f = tmp_path / "a.go"
+    f.write_text("ecdh.P256()\necdh.X25519()\nmd5.Sum(b)\ndes.NewTripleDESCipher(k)\nrc4.NewCipher(k)\ned25519.GenerateKey(r)")
+    names = [u.algo.name for u in scan(f)]
+    assert names == ["P-256", "X25519", "MD5", "DES", "RC4", "Ed25519"]
+    js = scan_text(
+        'createECDH("prime256v1"); generateKeyPairSync("ed25519"); createHash("md5");'
+        ' subtle.generateKey({ name: "RSA-PSS", modulusLength: 3072 }); createCipheriv("des-ede3", k, iv);'
+        ' subtle.generateKey({ name: "X25519" }); subtle.generateKey({ name: "Ed25519" });'
+        ' subtle.generateKey({ name: "ECDSA", namedCurve: "P-521" })',
+        "js",
+    )
+    assert [u.algo.name for u in js] == [
+        "P-256",
+        "Ed25519",
+        "MD5",
+        "RSA-3072",
+        "DES",
+        "X25519",
+        "Ed25519",
+        "ECDSA-P-521",
+    ]
+    java = scan_text(
+        'KeyPairGenerator.getInstance("EC"); KeyPairGenerator.getInstance("Ed25519"); KeyAgreement.getInstance("DH");'
+        ' KeyPairGenerator.getInstance("ML-KEM"); Signature.getInstance("SHA1withRSA"); Signature.getInstance("SHA256withRSA");'
+        ' Signature.getInstance("Ed25519"); Cipher.getInstance("DES/CBC/PKCS5Padding"); Cipher.getInstance("RC4");'
+        ' MessageDigest.getInstance("MD5"); KeyPairGenerator.getInstance("Foo")',
+        "java",
+    )
+    assert [u.algo.name for u in java] == [
+        "ECDSA",
+        "Ed25519",
+        "DH-2048",
+        "ML-KEM-768",
+        "SHA-1",
+        "RSA",
+        "Ed25519",
+        "DES",
+        "RC4",
+        "MD5",
+        "Foo",
+    ]
+    py = scan_text(
+        "RSA.generate(1024)\nECC.generate(curve='P-256')\nDES.new(k)\nARC4.new(k)\n"
+        "dsa.generate_private_key(key_size=2048)\nk.sign(d, ec.ECDSA(h))\npadding.OAEP(mgf)\nhashes.SHA1()\n"
+        "hashes.MD5()\ndh.generate_parameters(2, 2048)\nk.exchange(ec.ECDH(), pub)\nec.generate_private_key(curve)",
+        "python",
+    )
+    assert [u.algo.name for u in py] == [
+        "RSA-1024",
+        "ECDSA-P-256",
+        "DES",
+        "RC4",
+        "DSA",
+        "ECDSA",
+        "RSA",
+        "SHA-1",
+        "MD5",
+        "DH-2048",
+        "P-256",
+        "ECDSA",
+    ]
+    go = scan_text(
+        "rsa.SignPKCS1v15(r, k, h, d)\nrsa.VerifyPSS(k, h, d, s, o)\necdsa.SignASN1(r, k, d)\ned25519.Verify(k, m, s)",
+        "go",
+    )
+    assert [u.algo.name for u in go] == ["RSA", "RSA", "ECDSA", "Ed25519"]
+
+
+def test_pkcs11_listing():
+    keys = parse_objects((F / "pkcs11_objects.txt").read_text())
+    assert {k.label: k.algo.name for k in keys} == {
+        "lab-signing-v1": "ECDSA-P-256",
+        "lab-signing-v2": "ECDSA-P-256",
+        "lab-rsa-3072": "RSA-3072",
+    }
+    assert all(k.sensitive and not k.extractable and k.local for k in keys)
+
+
+def test_pkcs11_extractable_key_detected():
+    listing = (
+        "Private Key Object; RSA\n  label:      exported\n  ID:         09\n  Access:     extractable\n"
+        "Public Key Object; RSA 1024 bits\n  label:      exported\n"
+    )
+    (k,) = parse_objects(listing)
+    assert k.extractable and not k.sensitive and k.algo.name == "RSA-1024"
+
+
+def test_list_token_needs_pin_env(monkeypatch):
+    monkeypatch.delenv("QREADY_PKCS11_PIN", raising=False)
+    monkeypatch.setenv("QREADY_PKCS11_PIN", "")
+    try:
+        list_token("/nonexistent.so", "t")
+    except RuntimeError as exc:
+        assert "QREADY_PKCS11_PIN" in str(exc)
+    else:
+        raise AssertionError("expected RuntimeError")

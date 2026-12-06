@@ -1,0 +1,7 @@
+[
+  {"name": "paramiko", "repo": "paramiko/paramiko", "tag": "3.5.1", "set": "tuning", "sha256": "364658d3cabb7bf5a9e4dbbf7fdb8f9ef646c6af06a15c5a2cf8305666d5635a"},
+  {"name": "pyjwt", "repo": "jpadilla/pyjwt", "tag": "2.10.1", "set": "tuning", "sha256": "f48fa1fe8305d417ec3b1f9ad68d9c45db1f944da557d48e75e35947553e662b"},
+  {"name": "mkcert", "repo": "FiloSottile/mkcert", "tag": "v1.4.4", "set": "tuning", "sha256": "32bd5519581bf0b03f53e5b22721692b99f39ab5b161dc27532c51eafa512ca9"},
+  {"name": "jwcrypto", "repo": "latchset/jwcrypto", "tag": "v1.5.6", "set": "held-out", "sha256": "14f0673131e3612cdef22c81b84db4c32a9ee4d94c0053579c92e3af613ab51f"},
+  {"name": "golang-jwt", "repo": "golang-jwt/jwt", "tag": "v5.2.1", "set": "held-out", "sha256": "76d1c81a7cd38ed03309f770f60ac3417f16c75b4c53a0c01bb783863783fef0"}
+]

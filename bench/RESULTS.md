@@ -1,0 +1,56 @@
+# Source scanner benchmark
+
+What was measured: how well `qready.codescan` finds cryptographic call sites (key generation,
+signing/verification, key agreement, padding/hash choices) in real open-source code.
+
+## Dataset
+
+Five pinned GitHub release tarballs (`bench/releases.json`, SHA-256 verified by `bench/run.py`):
+
+| Project         | Tag    | Language | Set      |
+| --------------- | ------ | -------- | -------- |
+| paramiko (SSH)  | 3.5.1  | Python   | tuning   |
+| PyJWT           | 2.10.1 | Python   | tuning   |
+| mkcert          | v1.4.4 | Go       | tuning   |
+| jwcrypto (JOSE) | v1.5.6 | Python   | held-out |
+| golang-jwt      | v5.2.1 | Go       | held-out |
+
+## Method
+
+1. Version 1 of the rules was run on the tuning set. Every hit was read in context and labeled a
+   true positive (a real cryptographic operation or algorithm choice) or a false positive. Misses
+   were found by grepping each tree for the `cryptography`, `hashlib`, Go `crypto/*` APIs the
+   scanner targets (key generation, sign/verify, key agreement, padding, hashes).
+2. The rules were fixed for the tuning-set misses (EC keys with a curve passed as a variable, DSA
+   key generation, `ec.ECDSA`, RSA padding objects, `hashes.SHA1`/`MD5`, DH parameters) and then
+   **frozen**.
+3. The frozen rules were run once on the held-out set, reviewed the same way.
+4. The held-out misses were then fixed too (Go sign/verify, `ec.ECDH`). The re-run after that fix is
+   reported separately below and is **not** a held-out result any more.
+
+A "call site" is one matched API use on one line; recall counts call sites the manual grep found,
+which is itself an approximation (it only looks for the APIs listed above).
+
+## Results
+
+| Run                   | Set                                  | Hits   | True positives | Missed (manual grep)                                                                                                       | Precision | Recall          |
+| --------------------- | ------------------------------------ | ------ | -------------- | -------------------------------------------------------------------------------------------------------------------------- | --------- | --------------- |
+| rules v1              | tuning                               | 9      | 9              | 20 (found after tuning: ECDSA/DSA keys, RSA padding, SHA-1 in paramiko and PyJWT)                                          | 100%      | 31% (9/29)      |
+| rules v2 (frozen)     | tuning (after tuning)                | 29     | 29             | not re-counted                                                                                                             | 100%      | -               |
+| **rules v2 (frozen)** | **held-out**                         | **18** | **18**         | **11** (golang-jwt: 7 sign/verify; jwcrypto: ECDH, X25519/X448 exchange, EdDSA sign/verify)                                | **100%**  | **62% (18/29)** |
+| rules v3              | former held-out (no longer held out) | 26     | 26             | 3 (jwcrypto X25519/X448 exchange and EdDSA sign/verify through generic `.exchange()`/`.sign()` on objects of unknown type) | 100%      | 90% (26/29)     |
+
+One true positive is mislabeled by primitive: paramiko `kex_ecdh_nist.py:59` generates an EC key
+for ECDH key exchange, and qready reports it as an ECDSA key because `ec.generate_private_key` is
+the same call for both. It is still correctly flagged as quantum-vulnerable.
+
+## Limits
+
+- Five projects, three of them used for tuning; the held-out precision rests on 18 hits.
+- Pattern matching sees call sites, not data flow: key sizes and curves passed through variables
+  are reported as unknown, and generic method calls (`key.sign(...)`, `key.exchange(...)`) are not
+  matched because they cannot be told apart from non-crypto methods without type information.
+- Java and JavaScript rules are exercised only by the fixtures in `tests/fixtures/code`, not by a
+  real-project benchmark.
+- These numbers say nothing about the TLS, certificate or PKCS#11 parts; those are tested against
+  the local lab (`lab/demo.sh`), which is synthetic by design.

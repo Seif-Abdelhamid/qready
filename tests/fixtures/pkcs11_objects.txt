@@ -1,0 +1,70 @@
+Private Key Object; EC
+  label:      lab-signing-v2
+  ID:         2 (0x02)
+  Usage:      decrypt, sign, signRecover, unwrap
+  Access:     sensitive, always sensitive, never extractable, local
+  uri:        pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=cebc9f79198445cf;token=qready-lab;id=%02;object=lab-signing-v2;type=private
+Private Key Object; EC
+  label:      lab-signing-v1
+  ID:         1 (0x01)
+  Usage:      decrypt, sign, signRecover, unwrap
+  Access:     sensitive, always sensitive, never extractable, local
+  uri:        pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=cebc9f79198445cf;token=qready-lab;id=%01;object=lab-signing-v1;type=private
+Public Key Object; EC  EC_POINT 256 bits
+  EC Point:   044104814a363bd1c2553345f468f9388e6af8d59c3ee3cf360b37bff3cbb626
+              a8162fcd7bfb0b7dcd8dd3e4d4d1dbd44516864eae1c6b742e46be40cd0623de
+              51f9e5
+  EC Params:  06:08:2a:86:48:ce:3d:03:01:07 ("prime256v1" OID:"1.2.840.10045.3.1.7")
+  label:      lab-signing-v1
+  ID:         1 (0x01)
+  Usage:      encrypt, verify, verifyRecover, wrap
+  Access:     local
+  uri:        pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=cebc9f79198445cf;token=qready-lab;id=%01;object=lab-signing-v1;type=public
+Public Key Object; RSA  3072 bits
+  Modulus:    c3130acb9eb829ffb1d683e37a182849ac42bbed3d3c60f8ae8f37007a0aaaf3
+              6f2309ce1e3d8a57b992c136978da8a7761eac91d30bc86f9a57f3a38f9cb42d
+              da9c7dd24aa90659456887d30c083b6352a4fb45e7b600deea06f5b6bb506d84
+              5238e2f83aac2693511813c2310436f5e11bdd39eee202f79046a65cdba71e18
+              b879f51b444ee2fd00854a816c09915ebe2c42eed0dac0927d5cacfd79c05dac
+              dc7d2b5f8310e010a64a127a9fad4386da596913c3c3ad274c21b24052adabaf
+              95dce9723ab296a69e6653d2411cbe7a9e5f19b4d3090214778e7556e11bf83e
+              1104a0821d362c323ed93ed5f0613b9b4ed862ece2675a034f40a04b40ae10a2
+              8cdd785a5464548694d9bd8b24e5a9101b7cc24ee3c2fd47d274e0f6106f0e35
+              c95016150438b0e69afca378f522a2abe0f3d0aba01dcc04717d0600726b6902
+              3c68c4d50d3ab08bac3c5bfa4791db3723d2fe847b706e70c2ad9acbc9e44472
+              3f73587006470e630585cf368d8121909ae85b08ece39fe44481f3525ad41bf1
+  Public exp: 65537 (0x010001)
+  label:      lab-rsa-3072
+  ID:         3 (0x03)
+  Usage:      encrypt, verify, verifyRecover, wrap
+  Access:     local
+  uri:        pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=cebc9f79198445cf;token=qready-lab;id=%03;object=lab-rsa-3072;type=public
+Private Key Object; RSA  3072 bits
+  Modulus:    c3130acb9eb829ffb1d683e37a182849ac42bbed3d3c60f8ae8f37007a0aaaf3
+              6f2309ce1e3d8a57b992c136978da8a7761eac91d30bc86f9a57f3a38f9cb42d
+              da9c7dd24aa90659456887d30c083b6352a4fb45e7b600deea06f5b6bb506d84
+              5238e2f83aac2693511813c2310436f5e11bdd39eee202f79046a65cdba71e18
+              b879f51b444ee2fd00854a816c09915ebe2c42eed0dac0927d5cacfd79c05dac
+              dc7d2b5f8310e010a64a127a9fad4386da596913c3c3ad274c21b24052adabaf
+              95dce9723ab296a69e6653d2411cbe7a9e5f19b4d3090214778e7556e11bf83e
+              1104a0821d362c323ed93ed5f0613b9b4ed862ece2675a034f40a04b40ae10a2
+              8cdd785a5464548694d9bd8b24e5a9101b7cc24ee3c2fd47d274e0f6106f0e35
+              c95016150438b0e69afca378f522a2abe0f3d0aba01dcc04717d0600726b6902
+              3c68c4d50d3ab08bac3c5bfa4791db3723d2fe847b706e70c2ad9acbc9e44472
+              3f73587006470e630585cf368d8121909ae85b08ece39fe44481f3525ad41bf1
+  Public exp: 65537 (0x010001)
+  label:      lab-rsa-3072
+  ID:         3 (0x03)
+  Usage:      decrypt, sign, signRecover, unwrap
+  Access:     sensitive, always sensitive, never extractable, local
+  uri:        pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=cebc9f79198445cf;token=qready-lab;id=%03;object=lab-rsa-3072;type=private
+Public Key Object; EC  EC_POINT 256 bits
+  EC Point:   04410433d4084f1ee385cfc916ae7d32e9aff8259e158a522a7a3f8caec40287
+              815f06d73ca197122721ba1a37c771bcb1b452d74e10b48410a06a4a0512d6f9
+              857cda
+  EC Params:  06:08:2a:86:48:ce:3d:03:01:07 ("prime256v1" OID:"1.2.840.10045.3.1.7")
+  label:      lab-signing-v2
+  ID:         2 (0x02)
+  Usage:      encrypt, verify, verifyRecover, wrap
+  Access:     local
+  uri:        pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=cebc9f79198445cf;token=qready-lab;id=%02;object=lab-signing-v2;type=public

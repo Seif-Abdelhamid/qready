@@ -1,0 +1,40 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            2d:30:f8:99:5f:68:5c:a3:5a:b7:24:5b:29:5a:fe:f4:06:dd:c6:61
+        Signature Algorithm: sha1WithRSAEncryption
+        Issuer: CN=legacy-1024,O=qready lab
+        Validity
+            Not Before: Dec  6 01:27:58 2026 GMT
+            Not After : Dec  6 01:27:58 2027 GMT
+        Subject: CN=legacy-1024,O=qready lab
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (1024 bit)
+                Modulus:
+                    a7:f8:9a:a4:bc:67:86:6c:bf:54:a8:83:3b:66:b6:6d:
+                    fd:73:e7:ef:d1:94:e7:8a:a8:91:61:ab:e5:76:6e:45:
+                    d4:24:4e:88:af:04:70:5c:65:e8:66:c8:85:1f:2d:02:
+                    ab:27:2f:d6:3e:06:8f:aa:d7:02:3a:ae:b1:21:e8:69:
+                    6c:32:65:1a:15:63:06:3d:25:2f:62:4e:63:44:64:13:
+                    a0:d1:9a:cd:49:02:41:ca:b7:a6:78:6d:fa:b4:ac:96:
+                    24:20:6a:3f:20:91:20:49:14:59:ee:e0:6f:2f:14:3f:
+                    00:14:fc:20:a4:94:2a:f0:91:0c:2c:5f:b9:86:60:c7
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                A9:B1:60:AB:3F:AD:BB:90:4C:40:9C:A5:4E:01:5F:3C:10:28:22:EE
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha1WithRSAEncryption
+    Signature Value:
+        69:e3:b3:d2:c0:2c:26:d2:5c:61:43:cd:ce:c7:d6:8f:7e:c2:d4:4d:1b:f7:5d:9b:
+        96:ff:cf:ee:c0:d2:fb:7c:d0:6c:29:6d:52:4f:79:49:af:b5:f8:08:52:69:32:1a:
+        46:30:64:7b:1f:5d:f0:1e:5d:a7:bf:83:5b:4d:5f:18:74:49:65:ef:33:28:d0:91:
+        16:3c:c4:d0:5d:96:0b:e7:46:eb:10:4e:ee:27:49:75:d8:00:28:f7:3b:ae:69:fb:
+        a5:38:fc:d8:4d:a9:e0:f0:89:09:eb:4d:95:71:b0:68:59:6e:5e:24:dc:83:28:89:
+        92:2d:93:72:4a:63:fd:bd
+subject=CN=legacy-1024,O=qready lab
+issuer=CN=legacy-1024,O=qready lab
+sha256 Fingerprint=6F:2C:5C:F1:90:A9:15:54:05:11:30:A1:73:17:01:99:86:33:44:1B:72:34:7F:E6:D5:36:E2:46:C4:E2:FB:4D

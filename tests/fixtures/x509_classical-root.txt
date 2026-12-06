@@ -1,0 +1,68 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            20:93:11:5a:c8:aa:46:28:4e:87:78:6b:8f:7d:04:17:8c:b1:e6:7e
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=classical-root,O=qready lab
+        Validity
+            Not Before: Dec  6 01:27:58 2026 GMT
+            Not After : Dec  3 01:27:58 2036 GMT
+        Subject: CN=classical-root,O=qready lab
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (3072 bit)
+                Modulus:
+                    a2:ff:27:aa:6e:64:4d:ce:20:68:47:b2:65:a3:c4:5f:
+                    75:b3:76:b8:c2:14:59:09:6e:da:7f:b3:b7:f8:82:28:
+                    18:2c:d8:3e:49:77:89:24:e2:88:70:f2:41:01:48:d6:
+                    1c:ec:22:90:ba:15:74:85:c6:14:80:bd:25:9e:d0:7f:
+                    cb:a7:29:54:b8:06:a5:15:69:1e:b9:2b:73:67:df:fe:
+                    ac:0d:4d:20:96:71:2b:15:ca:09:f1:60:e8:52:52:63:
+                    f9:65:4c:30:44:54:9c:73:e9:98:7f:9b:b7:7f:e2:07:
+                    ed:a9:f6:12:db:d7:fc:51:97:df:14:de:87:32:86:01:
+                    86:3d:3c:26:f2:08:26:9d:25:cc:38:40:68:a9:46:50:
+                    b0:a5:c2:12:2d:23:a4:2e:27:71:38:ed:dc:bd:74:11:
+                    6f:ef:d1:4e:c8:ad:2a:03:c2:e4:46:e9:08:75:45:42:
+                    b7:51:6a:0a:b8:13:61:1d:30:92:f3:e2:d0:c0:3a:78:
+                    e3:2f:2b:85:24:7f:59:ec:f2:27:94:2f:8d:5b:a1:30:
+                    bd:42:03:67:5d:82:9f:54:66:e9:91:d4:59:ca:de:4c:
+                    65:b2:10:7d:c8:9f:27:24:e4:fc:f4:53:47:df:2b:a5:
+                    48:88:d1:bb:37:f5:e2:e5:32:8c:e8:df:f4:1b:28:e7:
+                    62:d3:9d:0f:c9:61:4c:f5:76:16:11:f8:af:b3:b2:7b:
+                    44:62:b7:aa:06:77:9b:43:df:cd:94:75:b6:17:ed:e3:
+                    7b:5e:29:5e:26:26:c4:93:7c:92:95:41:06:e4:ac:0b:
+                    ff:91:4b:2a:19:31:3c:94:20:75:21:3f:f0:e7:ad:e3:
+                    30:0d:0a:f9:b6:6c:bd:b5:21:57:8c:13:fa:be:9f:5c:
+                    25:9f:1a:0f:3e:86:3b:45:78:ae:e5:43:96:02:9a:60:
+                    1e:e1:b3:cc:14:9f:21:67:c4:f1:73:56:e4:4c:22:20:
+                    df:01:e3:d8:97:2b:ca:dc:95:e6:3d:02:9b:ac:1e:57
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                C2:75:B5:FF:A6:E5:52:04:E1:F9:B4:32:98:ED:E3:EA:A2:95:FA:E6
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        9b:7b:49:0a:5c:1f:c5:bf:60:74:aa:3a:36:fd:f6:fb:eb:78:ac:2d:e1:9e:44:70:
+        63:c1:5a:0b:ab:0a:ac:0f:b9:aa:3b:c8:16:3f:7d:5b:be:f0:6d:9b:f9:da:a3:5a:
+        af:72:12:01:2c:1c:34:9f:36:e2:09:b8:f7:e2:93:93:f8:01:a9:43:08:21:e9:03:
+        c1:50:fe:29:64:c9:ec:b1:d8:0b:86:e6:ba:3f:f4:b3:2d:ef:83:f1:52:d1:d2:57:
+        6e:39:de:2a:af:1e:c0:b6:51:6c:71:f1:1d:9e:b9:21:4d:dc:a8:a9:22:a3:04:7d:
+        73:82:48:c7:5b:e7:cf:40:6d:69:f0:72:f2:b5:2e:7f:d2:f6:30:5e:4b:94:d9:48:
+        64:a3:10:1e:51:22:19:30:1d:4c:8d:46:c6:31:e5:26:cd:2a:84:19:64:0a:00:8a:
+        90:62:2d:58:89:0f:b1:3c:05:85:97:d6:cd:06:a0:84:5c:57:40:98:f9:ff:76:ac:
+        be:4a:75:71:be:40:d3:1f:f4:78:d1:fe:ad:9f:b3:6f:cc:68:ae:40:4b:ff:2b:48:
+        d8:c9:0c:4c:ca:71:25:e3:3c:61:4d:77:11:5a:0a:a3:b0:5d:a2:ee:e5:8a:b8:96:
+        e2:fe:72:40:90:96:0f:d1:49:fe:5d:f1:48:3c:18:12:1d:aa:cd:b9:1b:13:5b:4d:
+        28:de:11:3b:9e:1d:af:72:fa:14:13:bb:29:3a:fb:6e:3a:ce:f8:15:2f:4a:a5:ed:
+        32:30:9e:57:22:6d:74:63:a0:77:0c:9c:1c:41:1c:30:2f:8e:35:ba:3a:9e:de:f2:
+        55:99:b3:e4:69:8a:99:eb:80:f4:ac:2f:ac:01:69:ae:ba:c9:2d:eb:73:8b:c1:9c:
+        d3:0f:81:dc:41:83:eb:9f:e3:1c:90:a0:34:0b:07:7a:a9:75:68:7a:1c:71:56:c7:
+        95:6c:55:6e:02:35:24:1e:d6:87:d2:76:aa:1e:76:e3:8e:d9:80:47:ff:35:63:54
+subject=CN=classical-root,O=qready lab
+issuer=CN=classical-root,O=qready lab
+sha256 Fingerprint=E2:05:A1:93:62:CC:F7:EF:27:6C:FC:5A:17:3F:22:18:E7:06:2A:15:0E:5F:D3:3A:91:13:0C:A7:F1:58:D9:43

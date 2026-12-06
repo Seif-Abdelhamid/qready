@@ -1,0 +1,7 @@
+lab/out/
+__pycache__/
+*.egg-info/
+.venv/
+.coverage
+.pytest_cache/
+.ruff_cache/

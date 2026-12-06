@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qready"
+version = "0.1.0"
+description = "Quantum-readiness crypto inventory: TLS endpoints, source code and HSM keys into one CycloneDX CBOM with a NIST IR 8547 migration plan"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+qready = "qready.cli:main"
+
+[tool.setuptools]
+packages = ["qready"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["lab: needs OpenSSL >= 3.5 (ML-KEM/ML-DSA) and the local lab (set QREADY_LAB=1)"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+# planted insecure code the scanner must find
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+# S603: subprocess always gets an argument list (never a shell); targets are validated in tlsprobe.parse_target
+ignore = ["S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603", "S607", "S108"]
+"lab/*" = ["S603", "S607"]
+# rule table of long regexes; wrapping them makes the patterns harder to review
+"qready/codescan.py" = ["E501"]
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = ["B404", "B603"]
