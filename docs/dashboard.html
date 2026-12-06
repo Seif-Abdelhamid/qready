@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qready dashboard</title>
+    <meta
+      name="description"
+      content="Read a qready scan and CycloneDX CBOM in your browser: priorities, findings, algorithms, certificate chains and crypto libraries. Files never leave your machine."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Martian+Mono:wght@400&family=Michroma&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css?v=81988139b8caccc2" />
+    <link rel="stylesheet" href="assets/dashboard.css?v=f5e993cd8c555cc8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232ff6e1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <nav class="top">
+      <div class="wrap">
+        <a class="brand" href="./"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v18M3 12h18" stroke="#2ff6e1" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="#2ff6e1" stroke-opacity=".35" /></svg
+          >QREADY</a
+        >
+        <ul>
+          <li><a href="./#demo">Live demo</a></li>
+          <li><a href="./#results">Findings</a></li>
+          <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+        </ul>
+        <a class="cta-teal" href="https://github.com/Seif-Abdelhamid/qready">Get the code</a>
+      </div>
+    </nav>
+
+    <header class="dash-head">
+      <div class="wrap">
+        <div class="eyebrow">CBOM dashboard</div>
+        <h1 class="dash-title">Your crypto inventory, <span class="o">at a glance</span></h1>
+        <p class="sub">
+          Drop the output of <code>qready scan --json findings.json --cbom cbom.json</code> here. Both files are read by
+          this page in your browser and never uploaded. Until you do, it shows the qready lab scan: real handshakes,
+          certificates, code and HSM keys from <code>lab/demo.sh</code>, all on localhost.
+        </p>
+        <label class="drop-zone" id="drop">
+          <input type="file" id="files" accept=".json,application/json" multiple hidden />
+          <span>Drop <b>findings.json</b> and/or <b>cbom.json</b> here, or click to choose</span>
+        </label>
+        <p class="status" id="dataset">Loading the lab scan…</p>
+      </div>
+    </header>
+
+    <main class="wrap dash">
+      <section class="kpis-row" id="kpis" aria-label="Summary"></section>
+
+      <section class="dash-panel">
+        <div class="panel-head">
+          <h3>Findings</h3>
+          <span class="status" id="f-count"></span>
+        </div>
+        <div class="filters">
+          <div class="btabs" role="group" aria-label="Priority" id="prio-filter"></div>
+          <select id="source-filter" aria-label="Source">
+            <option value="">All sources</option>
+          </select>
+          <input
+            id="search"
+            type="search"
+            placeholder="Filter: location, asset, message…"
+            aria-label="Filter findings"
+          />
+        </div>
+        <div class="table-wrap">
+          <table id="findings">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Source</th>
+                <th>Location</th>
+                <th>Asset</th>
+                <th>Finding</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="dash-grid">
+        <section class="dash-panel">
+          <div class="panel-head"><h3>Findings by source</h3></div>
+          <div id="by-source"></div>
+        </section>
+        <section class="dash-panel">
+          <div class="panel-head">
+            <h3>Algorithms</h3>
+            <span class="status" id="a-count"></span>
+          </div>
+          <div class="table-wrap short">
+            <table id="algos">
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Primitive</th>
+                  <th>Status</th>
+                  <th>NIST cat.</th>
+                  <th>Seen</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-grid">
+        <section class="dash-panel">
+          <div class="panel-head">
+            <h3>Certificate chains</h3>
+            <span class="status" id="c-count"></span>
+          </div>
+          <div id="chains"></div>
+        </section>
+        <section class="dash-panel">
+          <div class="panel-head">
+            <h3>Crypto libraries</h3>
+            <span class="status" id="l-count"></span>
+          </div>
+          <div class="table-wrap short">
+            <table id="libs">
+              <thead>
+                <tr>
+                  <th>Library</th>
+                  <th>Version</th>
+                  <th>Post-quantum</th>
+                  <th>Manifest</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Every number on this page comes from the loaded scan. Nothing is sent anywhere.
+          <a href="./">Back to qready</a>
+        </p>
+      </div>
+    </footer>
+    <script src="assets/dashboard.js?v=5518d77a61075864"></script>
+  </body>
+</html>

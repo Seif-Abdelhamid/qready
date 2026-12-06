@@ -39,6 +39,7 @@
           <li><a href="#demo">Live demo</a></li>
           <li><a href="#results">Findings</a></li>
           <li><a href="#how">Install</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
         </ul>
         <a class="cta-teal" href="https://github.com/Seif-Abdelhamid/qready">Get the code</a>
       </div>
@@ -326,10 +327,10 @@
         <div class="proof">
           <div>
             <div class="n">ACCURACY</div>
-            <h3>97.5% precision, 86.5% recall</h3>
+            <h3>97.7% precision, 85.9% recall</h3>
             <p>
-              Measured on 10 open-source projects it had never seen (Python, Go, Java, JS), with every hit labeled by
-              hand and the labels published. It also shows what it misses.
+              Measured on open-source projects it had never seen, in three held-out rounds (24 projects in Python, Go,
+              Java and JS), with every hit labeled by hand and the labels published, including what it still misses.
               <a href="https://github.com/Seif-Abdelhamid/qready/tree/main/bench/labels">Labels and method</a>.
             </p>
           </div>
@@ -362,11 +363,21 @@
 <span class="kw">pip install</span> git+https://github.com/Seif-Abdelhamid/qready
 
 <span class="kw">qready scan</span> --tls api.internal:443 \
-            --code ./src \
+            --code ./src --deps . \
             --certs /etc/pki \
             --pkcs11-module libsofthsm2.so --token signing \
+            --policy qready.toml --json findings.json \
             --cbom cbom.json --report plan.md \
-            --fail-on P1   <span class="cm"># CI gate</span></pre>
+            --fail-on P1   <span class="cm"># CI gate</span>
+
+<span class="cm"># turn on hybrid ML-KEM in nginx: diff, validation, rollback</span>
+<span class="kw">qready migrate</span> tls-groups --nginx shop.conf
+
+<span class="cm"># pull requests fail only on NEW problems</span>
+<span class="kw">qready diff</span> base.json head.json --fail-on-new P1
+
+<span class="cm"># AI-proposed fix, accepted only if qready re-scan agrees</span>
+<span class="kw">qready suggest</span> --code ./src --location app/hash.py:42</pre>
           <div>
             <p class="sub" style="font-size: 15.5px">
               A migration plan in four priorities: <span class="prio P0">P0</span> broken today or soon (MD5/SHA-1, RSA-1024, expiring certificates, P-256 CAs Chrome will distrust), <span class="prio P1">P1</span> quantum-vulnerable key exchange,
@@ -374,11 +385,13 @@
               post-quantum. Plus a CBOM your other tools can read.
             </p>
             <p class="sub" style="font-size: 15.5px">
-              Only scan systems you own or are authorized to test. Targets are taken literally: no ranges, at most 256
+              Also a GitHub Action, policy as code with expiring exceptions, dependency checks (which crypto libraries
+              can do post-quantum), and a dashboard for any scan. Only scan systems you own or are authorized to test. Targets are taken literally: no ranges, at most 256
               per run.
             </p>
             <div class="buttons">
               <a class="btn primary" href="https://github.com/Seif-Abdelhamid/qready">Read the code</a
+              ><a class="btn" href="dashboard.html">Open the dashboard</a
               ><a class="btn" href="https://github.com/Seif-Abdelhamid/qready#limitations">Limitations</a>
             </div>
           </div>
@@ -424,6 +437,6 @@
     <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
     <script src="assets/globe.js?v=9b7ab4389c802fd7"></script>
-    <script src="assets/app.js?v=d7c7701ddfeadcab"></script>
+    <script src="assets/app.js?v=940c02ad8eab12c3"></script>
   </body>
 </html>

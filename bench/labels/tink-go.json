@@ -1,0 +1,532 @@
+{
+ "project": "tink-go",
+ "repo": "tink-crypto/tink-go",
+ "tag": "v2.9.0",
+ "set": "held-out-4",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'; audit reviewed package-qualified calls only (identifier mentions of mldsa/mlkem counted as out)",
+ "hits": [
+  {
+   "loc": "hybrid/ecies/key.go:59",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/ecies/key.go:61",
+   "algo": "P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/ecies/key.go:63",
+   "algo": "P-521",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/ecies/key.go:65",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:69",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:71",
+   "algo": "P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:73",
+   "algo": "P-521",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:75",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:129",
+   "algo": "X-Wing",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:139",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:145",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:176",
+   "algo": "X-Wing",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:189",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/hpke/key.go:198",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/mlkem_kem.go:45",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/mlkem_kem.go:52",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/mlkem_kem.go:66",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/mlkem_kem.go:72",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/nist_curves_kem.go:48",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/nist_curves_kem.go:49",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/nist_curves_kem.go:55",
+   "algo": "P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/nist_curves_kem.go:56",
+   "algo": "P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/nist_curves_kem.go:62",
+   "algo": "P-521",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/nist_curves_kem.go:63",
+   "algo": "P-521",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/xwing_kem.go:31",
+   "algo": "X-Wing",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/hpke/xwing_kem.go:35",
+   "algo": "X-Wing",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/xwing/xwing.go:58",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/xwing/xwing.go:90",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/internal/xwing/xwing.go:127",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "hybrid/subtle/elliptic_curves.go:256",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/jwk/jwk.go:391",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/jwk/jwk.go:395",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/rsassapkcs1_signer.go:58",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/rsassapkcs1_verifier.go:58",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/rsassapss_signer.go:67",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/rsassapss_verifier.go:64",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:143",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:149",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:151",
+   "algo": "ECDSA-P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:153",
+   "algo": "ECDSA-P-521",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:183",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:185",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/signature/compositemldsa/util.go:187",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:110",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:114",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:273",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:277",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:345",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:349",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:437",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwt_full_signer_verifier.go:441",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwtecdsa/key.go:43",
+   "algo": "P-256",
+   "label": "tp-mislabeled",
+   "note": "ecdh.P-curve used to validate ECDSA key points, reported as ECDH"
+  },
+  {
+   "loc": "jwt/jwtecdsa/key.go:45",
+   "algo": "P-384",
+   "label": "tp-mislabeled",
+   "note": "ecdh.P-curve used to validate ECDSA key points, reported as ECDH"
+  },
+  {
+   "loc": "jwt/jwtecdsa/key.go:47",
+   "algo": "P-521",
+   "label": "tp-mislabeled",
+   "note": "ecdh.P-curve used to validate ECDSA key points, reported as ECDH"
+  },
+  {
+   "loc": "jwt/jwtrsassapkcs1/key.go:240",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwt/jwtrsassapss/key.go:240",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "keyderivation/internal/keyderivers/keyderivers.go:159",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/compositemldsa/signer.go:72",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/compositemldsa/signer.go:74",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/compositemldsa/verifier.go:66",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/compositemldsa/verifier.go:68",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ecdsa/key.go:278",
+   "algo": "P-256",
+   "label": "tp-mislabeled",
+   "note": "ecdh.P-curve used to validate ECDSA key points, reported as ECDH"
+  },
+  {
+   "loc": "signature/ecdsa/key.go:280",
+   "algo": "P-384",
+   "label": "tp-mislabeled",
+   "note": "ecdh.P-curve used to validate ECDSA key points, reported as ECDH"
+  },
+  {
+   "loc": "signature/ecdsa/key.go:282",
+   "algo": "P-521",
+   "label": "tp-mislabeled",
+   "note": "ecdh.P-curve used to validate ECDSA key points, reported as ECDH"
+  },
+  {
+   "loc": "signature/ecdsa/signer.go:75",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ecdsa/signer.go:82",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ecdsa/verifier.go:129",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ed25519/key.go:185",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ed25519/key.go:207",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ed25519/key.go:249",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ed25519/signer.go:42",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ed25519/signer.go:57",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/ed25519/verifier.go:64",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/rsassapkcs1/key.go:383",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/rsassapss/key.go:384",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/subtle/ecdsa_signer.go:75",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/subtle/ecdsa_signer.go:85",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/subtle/ecdsa_verifier.go:89",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/subtle/ed25519_signer.go:32",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/subtle/ed25519_signer.go:45",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "signature/subtle/ed25519_verifier.go:50",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [
+   {
+    "loc": "jwt/jwt_full_signer_verifier.go:106",
+    "text": "ecdsaParams, err := ecdsa.NewParameters(curveType, hashType, ecdsa.IEEEP1363, ecdsa.VariantNoPrefix)",
+    "note": "Tink ecdsa.NewParameters not recognised"
+   },
+   {
+    "loc": "jwt/jwt_full_signer_verifier.go:341",
+    "text": "ecdsaParams, err := ecdsa.NewParameters(curveType, hashType, ecdsa.IEEEP1363, ecdsa.VariantNoPrefix)",
+    "note": "Tink ecdsa.NewParameters not recognised"
+   }
+  ],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "hybrid/subtle/public_key.go:82",
+    "text": "pubKey, err := hpke.NewPublicKey(pubKeyBytes, 0, paramsHPKE)",
+    "note": ""
+   },
+   {
+    "loc": "jwt/jwt_full_signer_verifier.go:269",
+    "text": "mldsaParams, err := mldsa.NewParameters(instance, mldsa.VariantNoPrefix)",
+    "note": ""
+   },
+   {
+    "loc": "jwt/jwt_full_signer_verifier.go:433",
+    "text": "mldsaParams, err := mldsa.NewParameters(instance, mldsa.VariantNoPrefix)",
+    "note": ""
+   }
+  ],
+  "out": 623
+ },
+ "v6_heldout_result": "bench/results/heldout4_rules-v6.json"
+}

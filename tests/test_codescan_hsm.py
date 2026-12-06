@@ -83,7 +83,7 @@ def test_single_file_and_misc_patterns(tmp_path):
     assert [u.algo.name for u in java] == [
         "ECDSA",
         "Ed25519",
-        "DH-2048",
+        "DH",
         "ML-KEM-768",
         "SHA-1",
         "RSA",
@@ -245,3 +245,187 @@ def test_python_dh_group_size_and_unknown():
         "python",
     )
     assert [u.algo.name for u in us] == ["DH-1024", "DH"]
+
+
+# ---- rules v5 (B12: API gaps found in held-out-2; B11: algorithm names in string literals) ----
+
+
+def test_go_rules_v5():
+    go = (
+        "rsa.EncryptPKCS1v15(r, pub, m)\n"
+        "rsa.DecryptPKCS1v15SessionKey(r, priv, c, k)\n"
+        "ecdsa.GenerateKey(pub.Curve, r)\n"
+        "ed25519.NewKeyFromSeed(seed)\n"
+        "k, _ := hpke.MLKEM768X25519().GenerateKey()\n"
+        "hpke.MLKEM768P256().NewPublicKey(b)\n"
+        "dk, _ := mlkem.GenerateKey1024()\n"
+    )
+    got = [(u.algo.name, u.algo.status) for u in scan_text(go, "go")]
+    assert got == [
+        ("RSA", VULNERABLE),
+        ("RSA", VULNERABLE),
+        ("ECDSA", VULNERABLE),
+        ("Ed25519", VULNERABLE),
+        ("X25519MLKEM768", HYBRID),
+        ("SecP256r1MLKEM768", HYBRID),
+        ("ML-KEM-1024", SAFE),
+    ]
+
+
+def test_js_rules_v5():
+    js = (
+        "generateKeyPairSync('x25519')\n"
+        "generateKeyPair('ed448', cb)\n"
+        "createDiffieHellman(prime, gen)\n"
+        "createDiffieHellmanGroup('modp14')\n"
+        "createDiffieHellmanGroup(name)\n"
+    )
+    assert [u.algo.name for u in scan_text(js, "js")] == ["X25519", "Ed448", "DH", "DH-2048", "DH"]
+
+
+def test_java_dh_size_is_not_guessed():
+    assert [u.algo.name for u in scan_text('KeyAgreement.getInstance("DH", p);', "java")] == ["DH"]
+
+
+def test_string_literal_algorithm_names_are_inferred_evidence():
+    java = (
+        'super("SHA1withRSA", KeyType.RSA);\n'
+        'new SignatureECDSA("SHA256withECDSA", t);\n'
+        'private static final String ALGORITHM = "X25519";\n'
+        'md5 = getMessageDigest("MD5");\n'
+        'MessageDigest.getInstance("MD5");\n'  # already a direct hit: no second, literal-only usage
+        'log.info("RSA keys are fine");\n'  # not an exact algorithm literal
+    )
+    us = scan_text(java, "java")
+    assert [(u.line, u.algo.name, u.confidence) for u in us] == [
+        (1, "SHA-1", "inferred"),
+        (2, "ECDSA", "inferred"),
+        (3, "X25519", "inferred"),
+        (4, "MD5", "inferred"),
+        (5, "MD5", "pattern"),
+    ]
+    assert us[0].note == "algorithm named in a string literal"
+
+
+def test_python_literals_skip_docstrings_and_existing_hits():
+    py = (
+        '"""Supports ARC4 and "MD5" for legacy peers."""\n'
+        "_ciphers = (('arcfour', 'ARC4', None), ('des3-cbc', 'TripleDES', CBC))\n"
+        "import hashlib\nhashlib.new('md5')\n"
+    )
+    us = scan_text(py, "python")
+    assert [(u.line, u.algo.name, u.confidence) for u in us] == [
+        (2, "RC4", "inferred"),
+        (2, "3DES", "inferred"),
+        (4, "MD5", "confirmed"),
+    ]
+
+
+def test_js_webcrypto_and_pq_literals():
+    js = "const alg = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };\nconst kem = 'ML-KEM-768';\n"
+    assert [(u.algo.name, u.confidence) for u in scan_text(js, "js")] == [("RSA", "inferred"), ("ML-KEM-768", "inferred")]
+
+
+def test_python_jwk_curve_names_are_not_literal_evidence():
+    py = "if key['crv'] in ['Ed25519', 'Ed448']:\n    alg = 'EdDSA'\nkem = 'ML-KEM-768'\n"
+    assert [(u.line, u.algo.name) for u in scan_text(py, "python")] == [(3, "ML-KEM-768")]
+
+
+# ---- rules v6 (gaps found in held-out-3): ML-DSA/ML-KEM everywhere, Java name bugs, JS createSign ----
+
+
+def test_go_mldsa_and_mlkem_constructors():
+    go = (
+        "key, err := mldsa.NewPublicKey(params, pub)\n"
+        "err = mldsa.Verify(key, data, sig, nil)\n"
+        "return mldsa.MLDSA65(), true\n"
+        "ek, _ := mlkem.NewEncapsulationKey768(b)\n"
+    )
+    got = [(u.algo.name, u.algo.status) for u in scan_text(go, "go")]
+    assert got == [("ML-DSA", SAFE), ("ML-DSA", SAFE), ("ML-DSA-65", SAFE), ("ML-KEM-768", SAFE)]
+
+
+def test_python_pyca_mldsa_and_eddsa_public_keys():
+    py = (
+        "from cryptography.hazmat.primitives.asymmetric import ed25519, ed448, mldsa\n"
+        "pk = mldsa.MLDSA44PublicKey.from_public_bytes(b)\n"
+        "sk = mldsa.MLDSA87PrivateKey.generate()\n"
+        "ed25519.Ed25519PublicKey.from_public_bytes(b).verify(s, m)\n"
+        "ed448.Ed448PublicKey.from_public_bytes(b).verify(s, m)\n"
+    )
+    got = [(u.line, u.algo.name, u.confidence) for u in scan_text(py, "python")]
+    assert got == [
+        (2, "ML-DSA-44", "confirmed"),
+        (3, "ML-DSA-87", "confirmed"),
+        (4, "Ed25519", "confirmed"),
+        (5, "Ed448", "confirmed"),
+    ]
+
+
+def test_java_pq_and_name_fixes():
+    java = (
+        "MLKEMKeyPairGenerator kpg = new MLKEMKeyPairGenerator();\n"
+        "params = MLKEMParameters.ml_kem_1024;\n"
+        "params = MLDSAParameters.ml_dsa_65;\n"
+        'KEM kem = KEM.getInstance("ML-KEM");\n'
+        'cipher = Cipher.getInstance("DESede/CBC/NoPadding");\n'
+        'myKeyAgree = KeyAgreement.getInstance("ECDH");\n'
+        'myKeyAgree = KeyAgreement.getInstance("XDH");\n'
+        'signature = Signature.getInstance("EdDSA");\n'
+        'config.put("mlkem768x25519-sha256", "com.x.DH25519MLKEM768");\n'
+    )
+    assert [u.algo.name for u in scan_text(java, "java")] == [
+        "ML-KEM",
+        "ML-KEM-1024",
+        "ML-DSA-65",
+        "ML-KEM",
+        "3DES",
+        "ECDH",
+        "XDH",
+        "EdDSA",
+        "X25519MLKEM768",
+    ]
+
+
+def test_js_create_sign_with_visible_family():
+    js = "crypto.createSign('RSA-SHA256')\ncrypto.createSign(('rsa-' + hashAlgo).toUpperCase())\ncrypto.createSign('SHA256')\n"
+    assert [u.algo.name for u in scan_text(js, "js")] == ["RSA", "RSA"]
+
+
+# ---- rules v7 (gaps found in held-out-4) ----
+
+
+def test_go_skips_string_contents_and_duplicate_mldsa():
+    go = 'return nil, fmt.Errorf("ed25519.GenerateKey() failed: %v", err)\nprivKey, err := mldsa.GenerateKey(mldsa.MLDSA44())\n'
+    assert [u.algo.name for u in scan_text(go, "go")] == ["ML-DSA-44"]
+
+
+def test_go_xwing_tink_and_elliptic():
+    go = (
+        "return xwing.Encapsulate(recipientPubKey)\n"
+        "return ecdsa.NewParameters(ecdsa.NistP384, ecdsa.SHA384, ecdsa.DER, ecdsa.VariantNoPrefix)\n"
+        "return ed25519.NewSigner(k, internalapi.Token{})\n"
+        "return mldsa.NewParameters(mldsa.MLDSA87, mldsa.VariantNoPrefix)\n"
+        "v, err := mldsa.NewVerifier(pk, internalapi.Token{})\n"
+        "p, x, y, err := elliptic.GenerateKey(c, rand.Reader)\n"
+    )
+    got = [(u.algo.name, u.algo.status) for u in scan_text(go, "go")]
+    assert got == [
+        ("X-Wing", HYBRID),
+        ("ECDSA-P-384", VULNERABLE),
+        ("Ed25519", VULNERABLE),
+        ("ML-DSA-87", SAFE),
+        ("ML-DSA", SAFE),
+        ("ECDSA", VULNERABLE),
+    ]
+
+
+def test_md4_and_pyca_legacy_ciphers():
+    assert [u.algo.name for u in scan_text('md4 = securityProvider.getDigest("MD4");', "java")] == ["MD4"]
+    py = (
+        "from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES\n"
+        "from cryptography.hazmat.primitives.ciphers import algorithms\n"
+        "TripleDES(key)\nalgorithms.ARC4(key)\nimport hashlib\nhashlib.new('md4', b'x')\n"
+    )
+    got = [(u.algo.name, u.algo.status) for u in scan_text(py, "python")]
+    assert got == [("3DES", BROKEN), ("RC4", BROKEN), ("MD4", BROKEN)]

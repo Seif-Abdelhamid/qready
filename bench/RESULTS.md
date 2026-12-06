@@ -93,3 +93,25 @@ Precision 97.5% (strict 93.7%), recall 86.5%, recall incl. indirect 67.0%.
 
 Protocol going forward: fixing the misses found here (backlog B11, B12) turns held-out-2 into a development
 set. The next independent number needs a fresh held-out-3, chosen and pinned before rules change.
+
+## Held-out rounds 3 and 4, and a correction to round 2 (2026-12-06)
+
+- **held-out-3, rules v5** (frozen at project-lab 57ccadd, set pinned at b0a6526): 147 hits, precision 100% (strict
+  91.8%), recall 86.5%, incl. indirect 79.9%. `bench/results/heldout3_rules-v5.json`.
+- **held-out-4, rules v6** (frozen at 12d2d52, set pinned at 959548a): 174 hits, precision 97.7% (strict 93.7%),
+  recall 85.9%, incl. indirect 82.9%. `bench/results/heldout4_rules-v6.json`.
+- **Correction, held-out-2 (v4):** the round-2 audit grep did not search for ML-DSA or EdDSA/XDH key loaders.
+  Reviewing v6 output found 22 call sites v4 had missed (go-jose 16, py_webauthn 4, asyncssh 2). Corrected recall
+  is 69.4% (incl. indirect 56.2%), not the 86.5% first published. `bench/results/heldout2_rules-v4_corrected.json`.
+  The audit greps for rounds 3 and 4 include PQ names.
+- Labelling conventions kept across rounds: curve or parameter *checks* (`!= ecdh.X25519()`) are false positives;
+  key parsing, type switches and curve-constant returns are out of scope for recall; a duplicate report of one
+  call site is a false positive.
+
+## Rules v7 (development numbers only)
+
+v7 fixes the held-out-4 gaps: X-Wing, Tink's `ecdsa`/`ed25519`/`mldsa` packages, MD4 in the catalogue, pyca
+`algorithms.TripleDES`/`ARC4`, Go patterns no longer match inside string literals, and no duplicate ML-DSA report.
+On the three earlier rounds, now development sets, v7 scores: held-out-2 P 97.5% / R 100%, held-out-3 P 100% /
+R 99.5%, held-out-4 P 99.0% / R 99.0%. **These are tuned numbers, not claims.** The published accuracy stays at
+v6 on held-out-4 until a fresh held-out-5 is pinned and scanned.

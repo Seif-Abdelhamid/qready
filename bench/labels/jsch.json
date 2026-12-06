@@ -1,0 +1,697 @@
+{
+ "project": "jsch",
+ "repo": "mwiede/jsch",
+ "tag": "jsch-2.28.9",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "examples/KeyGen.java:25",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "examples/KeyGen.java:27",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "examples/KeyGenOpenSSHv1.java:27",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "examples/KeyGenOpenSSHv1.java:29",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "examples/KeyGenOpenSSHv1.java:40",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "examples/KeyGenOpenSSHv1.java:43",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DH25519.java:32",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DH25519MLKEM768.java:31",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DH25519MLKEM768.java:33",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DH25519SNTRUP761.java:33",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DH448.java:32",
+   "algo": "X448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHEC256MLKEM768.java:31",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHEC384MLKEM1024.java:31",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHG1.java:64",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHG14.java:33",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHGEX.java:80",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHGEX1.java:31",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHGN.java:74",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHXEC.java:76",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/DHXECKEM.java:86",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:118",
+   "algo": "X25519MLKEM768",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:119",
+   "algo": "SecP256r1MLKEM768",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:120",
+   "algo": "SecP384r1MLKEM1024",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:125",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:126",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:128",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:129",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:133",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:153",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:158",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:159",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:208",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:230",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/JSch.java:232",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyExchange.java:98",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyExchange.java:100",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyExchange.java:102",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "name corrected (Ed25519 -> EdDSA) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyPair.java:820",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyPair.java:1732",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyPairEd25519.java:60",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/KeyPairEd448.java:60",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/SignatureWrapper.java:43",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/SignatureWrapper.java:47",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/SignatureWrapper.java:55",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "name corrected (Ed25519 -> EdDSA) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/Util.java:343",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java:42",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java:42",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java:48",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java:71",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java:71",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java:76",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/MLKEM.java:46",
+   "algo": "ML-KEM",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/MLKEM1024.java:33",
+   "algo": "ML-KEM-1024",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/MLKEM768.java:33",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEd25519.java:37",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEd448.java:37",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:54",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:54",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:58",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:68",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java:83",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/XDH.java:45",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/XDH.java:45",
+   "algo": "X448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/XDH.java:50",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/bc/XDH.java:69",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ARCFOUR.java:57",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ARCFOUR.java:58",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ARCFOUR128.java:57",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ARCFOUR128.java:58",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ARCFOUR256.java:57",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ARCFOUR256.java:58",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/DH.java:52",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/DH.java:53",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/DH.java:74",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/ECDHN.java:49",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": "name corrected (X25519 -> ECDH) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/KeyPairGenDSA.java:48",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/KeyPairGenECDSA.java:59",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/KeyPairGenRSA.java:51",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/MD5.java:42",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/MD5.java:57",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SHA1.java:42",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SHA1.java:57",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureDSA.java:46",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureDSA.java:47",
+   "algo": "DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java:53",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java:55",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java:57",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:50",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:52",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:54",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:56",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:58",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:60",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/TripleDESCBC.java:65",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "name corrected (DES -> 3DES) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/TripleDESCBC.java:72",
+   "algo": "3DES",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/TripleDESCTR.java:65",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "name corrected (DES -> 3DES) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java/com/jcraft/jsch/jce/TripleDESCTR.java:72",
+   "algo": "3DES",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java11/com/jcraft/jsch/jce/XDH.java:50",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "name corrected (X25519 -> XDH) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java11/com/jcraft/jsch/jce/XDH.java:51",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "name corrected (X25519 -> XDH) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java11/com/jcraft/jsch/jce/XDH.java:74",
+   "algo": "XDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java15/com/jcraft/jsch/jce/SignatureEd25519.java:37",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java15/com/jcraft/jsch/jce/SignatureEd448.java:37",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java15/com/jcraft/jsch/jce/SignatureEdDSA.java:55",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "name corrected (Ed25519 -> EdDSA) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java15/com/jcraft/jsch/jce/SignatureEdDSA.java:56",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "name corrected (Ed25519 -> EdDSA) in v6 (development set from v6 on)"
+  },
+  {
+   "loc": "src/main/java24/com/jcraft/jsch/jce/MLKEM.java:43",
+   "algo": "ML-KEM-768",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java24/com/jcraft/jsch/jce/MLKEM.java:46",
+   "algo": "ML-KEM",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [
+   {
+    "loc": "src/main/java/com/jcraft/jsch/bc/SNTRUP761.java:47",
+    "text": "SNTRUPrimeKeyPairGenerator kpg = new SNTRUPrimeKeyPairGenerator();",
+    "note": "BouncyCastle SNTRUPrimeKeyPairGenerator (sntrup761, non-NIST PQ KEM) not in catalogue"
+   }
+  ],
+  "indirect": [
+   {
+    "loc": "tools/bin/gen-ed448-keys.py:5",
+    "text": "user_key = asyncssh.generate_private_key('ssh-ed448', 'test')",
+    "note": ""
+   },
+   {
+    "loc": "tools/bin/gen-ed448-keys.py:9",
+    "text": "host_key = asyncssh.generate_private_key('ssh-ed448', 'test')",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "src/main/java/com/jcraft/jsch/jce/HMAC.java:56",
+    "text": "mac = Mac.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/jcraft/jsch/jce/PBKDF2.java:120",
+    "text": "skf = SecretKeyFactory.getInstance(jceName);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java:58",
+    "text": "signature = Signature.getInstance(foo);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java:59",
+    "text": "signature = Signature.getInstance(foo);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java15/com/jcraft/jsch/jce/KeyPairGenEdDSA.java:45",
+    "text": "KeyPairGenerator keyGen = KeyPairGenerator.getInstance(name);",
+    "note": ""
+   }
+  ],
+  "out": 77
+ }
+}

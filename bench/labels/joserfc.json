@@ -1,0 +1,224 @@
+{
+ "project": "joserfc",
+ "repo": "authlib/joserfc",
+ "tag": "1.8.0",
+ "set": "held-out-4",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/joserfc/_rfc7518/ec_key.py:57",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/ec_key.py:141",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/ec_key.py:246",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jwe_algs.py:309",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jwe_algs.py:323",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jwe_algs.py:323",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jwe_algs.py:323",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jwe_algs.py:329",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jws_algs.py:116",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jws_algs.py:153",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jws_algs.py:171",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/jws_algs.py:189",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/joserfc/_rfc7518/rsa_key.py:43",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:200",
+    "text": "raw_key = cls.binding.generate_private_key(\"Ed25519\")",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "src/joserfc/_rfc7515/compact.py:27",
+    "text": "signature = urlsafe_b64encode(alg.sign(signing_input, key))",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7515/compact.py:37",
+    "text": "return alg.verify(signing_input, sig, key)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7515/json.py:80",
+    "text": "signature = urlsafe_b64encode(alg.sign(signing_input, key))",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7515/json.py:153",
+    "text": "return alg.verify(signing_input, sig, key)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7516/message.py:90",
+    "text": "ciphertext, tag = enc.encrypt(plaintext, cek, iv, aad)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7516/message.py:150",
+    "text": "msg = enc.decrypt(ciphertext, tag, cek, iv, aad)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7518/ec_key.py:183",
+    "text": "raw_key = cls.binding.generate_private_key(crv)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7518/jwe_algs.py:73",
+    "text": "return op_key.encrypt(cek, self.padding)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7518/jwe_algs.py:82",
+    "text": "cek = op_key.decrypt(recipient.encrypted_key, self.padding)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7518/jws_algs.py:97",
+    "text": "return op_key.sign(msg, self.padding, self.hash_alg())",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7518/jws_algs.py:102",
+    "text": "op_key.verify(sig, msg, self.padding, self.hash_alg())",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7518/rsa_key.py:178",
+    "text": "raw_key = cls.binding.generate_private_key(key_size)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7638/__init__.py:30",
+    "text": "hash_value = hashlib.new(digest_method, to_bytes(json_data))",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc7797/compact.py:21",
+    "text": "signature = urlsafe_b64encode(alg.sign(signing_input, key))",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/jws_eddsa.py:20",
+    "text": "return op_key.sign(msg)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/jws_eddsa.py:27",
+    "text": "op_key.verify(sig, msg)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:81",
+    "text": "return crv_key.from_private_bytes(data)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:86",
+    "text": "return crv_key.from_public_bytes(data)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:133",
+    "text": "return self.private_key.exchange(pubkey)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:135",
+    "text": "return self.private_key.exchange(pubkey)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:202",
+    "text": "raw_key = cls.binding.generate_private_key(crv)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc8037/okp_key.py:296",
+    "text": "raw_key = cls.binding.from_private_bytes(crv, seed)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc9864/jws_eddsa.py:27",
+    "text": "return op_key.sign(msg)",
+    "note": ""
+   },
+   {
+    "loc": "src/joserfc/_rfc9864/jws_eddsa.py:32",
+    "text": "op_key.verify(sig, msg)",
+    "note": ""
+   }
+  ],
+  "out": 13
+ },
+ "v6_heldout_result": "bench/results/heldout4_rules-v6.json"
+}

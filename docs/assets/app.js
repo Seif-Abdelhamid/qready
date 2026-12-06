@@ -83,6 +83,7 @@ const SAMPLES = {
     ["Typical website certificate (ECDSA + RSA chain)", "samples/cert-classic.pem"],
     ["Post-quantum certificate (ML-DSA-65)", "samples/cert-pqc.pem"],
     ["Legacy certificate (RSA-1024, SHA-1)", "samples/cert-legacy.pem"],
+    ["Chain to a P-256 CA (Chrome, March 2027)", "samples/cert-p256-chain.pem"],
   ],
   code: [
     ["Python app", "samples/code-python.py", "python"],

@@ -101,3 +101,21 @@ def test_symmetric_and_hashes():
     assert classify_symmetric("sha256").status == SYMMETRIC
     assert not needs_migration(classify_symmetric("aes-gcm"))
     assert needs_migration(classify_symmetric("des"))
+
+
+def test_xwing_and_md4():
+    from qready.algorithms import HYBRID, classify_group, classify_symmetric
+
+    x = classify_group("X-Wing")
+    assert x.status == HYBRID and x.nist_category == 3 and x.parameter_set == "ML-KEM-768"
+    assert classify_symmetric("md4").status == "classically-broken"
+
+
+def test_pq_oids_classify_without_openssl_names():
+    # OpenSSL < 3.5 prints the OID instead of "ML-DSA-65"; the catalogue must still recognise it
+    from qready.algorithms import SAFE
+
+    assert classify_public_key("2.16.840.1.101.3.4.3.18").name == "ML-DSA-65"
+    assert classify_public_key("2.16.840.1.101.3.4.3.18").status == SAFE
+    assert classify_signature("2.16.840.1.101.3.4.3.31").name == "SLH-DSA-SHAKE-256f"
+    assert classify_public_key("2.16.840.1.101.3.4.4.2").name == "ML-KEM-768"

@@ -34,7 +34,7 @@ def test_each_endpoint_classified(lab):
     pqc = {
         c["name"]: next(p["value"] for p in c["properties"] if p["name"] == "qready:pqc-key-exchange")
         for c in cbom["components"]
-        if c["cryptoProperties"]["assetType"] == "protocol"
+        if c.get("cryptoProperties", {}).get("assetType") == "protocol"
     }
     assert pqc == {
         "TLS 127.0.0.1:44301": "false",

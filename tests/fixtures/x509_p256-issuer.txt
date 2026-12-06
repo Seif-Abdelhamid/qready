@@ -1,0 +1,36 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            6b:67:7f:48:4c:25:3f:b2:40:15:9b:34:86:24:97:1a:d6:2b:44:91
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=p256-issuing-ca,O=qready lab
+        Validity
+            Not Before: Dec  6 09:10:59 2026 GMT
+            Not After : Dec  3 09:10:59 2036 GMT
+        Subject: CN=p256-issuing-ca,O=qready lab
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit field, 128 bit security level)
+                pub:
+                    04:58:a2:1e:a2:5c:62:15:0a:a4:97:bc:81:27:fa:53:
+                    31:1d:8c:42:15:d5:16:cc:f9:95:6d:c6:a9:14:81:e3:
+                    67:a3:fe:27:00:f4:30:a7:56:fe:81:f0:d6:15:2e:bd:
+                    96:b4:7f:bb:55:80:24:0e:c3:2f:31:dc:5c:02:f9:3e:
+                    51
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Subject Key Identifier: 
+                BA:B3:8A:D0:97:D3:ED:D7:6C:68:DF:D0:85:3E:4F:2A:38:BE:59:59
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:21:00:ad:da:36:76:df:75:aa:32:ac:44:6a:b1:cb:52:eb:5b:68:96:15:
+        79:4a:ae:90:6e:e8:8b:18:bb:fb:1c:93:ed:02:20:54:2e:a5:1b:fa:d8:31:08:a4:
+        66:a2:09:e8:9b:6b:6f:ae:dc:4a:84:16:e5:00:30:0c:49:55:71:5d:97:7c:43
+subject=CN=p256-issuing-ca,O=qready lab
+issuer=CN=p256-issuing-ca,O=qready lab

@@ -90,8 +90,32 @@ def _vuln(name: str, family: str, primitive: str, bits: int | None, curve: str =
     return Algo(name, family, primitive, VULNERABLE, bits, 0, ir8547_transition(bits), curve=curve)
 
 
+# NIST CSOR OIDs (FIPS 203/204/205): an OpenSSL older than 3.5 prints these instead of the names
+PQ_OIDS = {
+    "2.16.840.1.101.3.4.3.17": "ML-DSA-44",
+    "2.16.840.1.101.3.4.3.18": "ML-DSA-65",
+    "2.16.840.1.101.3.4.3.19": "ML-DSA-87",
+    "2.16.840.1.101.3.4.3.20": "SLH-DSA-SHA2-128s",
+    "2.16.840.1.101.3.4.3.21": "SLH-DSA-SHA2-128f",
+    "2.16.840.1.101.3.4.3.22": "SLH-DSA-SHA2-192s",
+    "2.16.840.1.101.3.4.3.23": "SLH-DSA-SHA2-192f",
+    "2.16.840.1.101.3.4.3.24": "SLH-DSA-SHA2-256s",
+    "2.16.840.1.101.3.4.3.25": "SLH-DSA-SHA2-256f",
+    "2.16.840.1.101.3.4.3.26": "SLH-DSA-SHAKE-128s",
+    "2.16.840.1.101.3.4.3.27": "SLH-DSA-SHAKE-128f",
+    "2.16.840.1.101.3.4.3.28": "SLH-DSA-SHAKE-192s",
+    "2.16.840.1.101.3.4.3.29": "SLH-DSA-SHAKE-192f",
+    "2.16.840.1.101.3.4.3.30": "SLH-DSA-SHAKE-256s",
+    "2.16.840.1.101.3.4.3.31": "SLH-DSA-SHAKE-256f",
+    "2.16.840.1.101.3.4.4.1": "ML-KEM-512",
+    "2.16.840.1.101.3.4.4.2": "ML-KEM-768",
+    "2.16.840.1.101.3.4.4.3": "ML-KEM-1024",
+}
+
+
 def classify_public_key(algorithm: str, size: int | None = None, curve: str = "") -> Algo:
-    """Classify a public key as reported by OpenSSL ("rsaEncryption", "id-ecPublicKey", "ML-DSA-65"...)."""
+    """Classify a public key as reported by OpenSSL ("rsaEncryption", "id-ecPublicKey", "ML-DSA-65", or an OID)."""
+    algorithm = PQ_OIDS.get(algorithm.strip(), algorithm)
     a = algorithm.strip().lower().replace("_", "-")
     if a in ("rsaencryption", "rsa", "rsassa-pss"):
         bits = rsa_bits(size) if size else None
@@ -123,6 +147,26 @@ def classify_public_key(algorithm: str, size: int | None = None, curve: str = ""
 def ecdh_unknown() -> Algo:
     """EC Diffie-Hellman whose curve cannot be read from the call site."""
     return _vuln("ECDH", "ECDH", "key-agree", None)
+
+
+def mldsa_unknown() -> Algo:
+    """ML-DSA whose parameter set is not visible at the call site (category 2 at the least, FIPS 204)."""
+    return Algo("ML-DSA", "ML-DSA", "signature", SAFE, None, 2, "FIPS 204 (parameter set not visible)")
+
+
+def mlkem_unknown() -> Algo:
+    """ML-KEM whose parameter set is not visible at the call site (category 1 at the least, FIPS 203)."""
+    return Algo("ML-KEM", "ML-KEM", "kem", SAFE, None, 1, "FIPS 203 (parameter set not visible)")
+
+
+def xdh_unknown() -> Algo:
+    """X25519 or X448 key agreement where the curve is chosen elsewhere."""
+    return _vuln("XDH", "ECDH", "key-agree", None)
+
+
+def eddsa_unknown() -> Algo:
+    """Ed25519 or Ed448 signatures where the curve is chosen elsewhere."""
+    return _vuln("EdDSA", "EdDSA", "signature", None)
 
 
 def dh_unknown() -> Algo:
@@ -161,6 +205,17 @@ def classify_group(group: str) -> Algo:
             "hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker",
             f"ML-KEM-{m.group(2)}",
         )
+    if gl in ("xwing", "xwingmlkem768x25519"):
+        return Algo(
+            "X-Wing",
+            "hybrid-KEM",
+            "kem",
+            HYBRID,
+            None,
+            3,
+            "hybrid: ML-KEM-768 (FIPS 203) + X25519 (X-Wing, IETF CFRG draft)",
+            "ML-KEM-768",
+        )
     m = re.fullmatch(r"mlkem(512|768|1024)", gl)
     if m:
         return Algo(f"ML-KEM-{m.group(1)}", "ML-KEM", "kem", SAFE, None, _MLKEM[m.group(1)], "FIPS 203")
@@ -177,6 +232,7 @@ def classify_group(group: str) -> Algo:
 # AES-128+ and SHA-256+ need no PQC migration; MD5/SHA-1/DES/RC4 are already broken classically.
 _SYMMETRIC = {
     "md5": ("MD5", "hash", BROKEN, "broken (collisions); replace now"),
+    "md4": ("MD4", "hash", BROKEN, "broken (collisions and preimage attacks); replace now"),
     "sha1": (
         "SHA-1",
         "hash",

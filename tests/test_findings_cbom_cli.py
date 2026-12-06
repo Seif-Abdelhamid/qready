@@ -263,3 +263,33 @@ def test_confidence_flows_from_code_to_findings_report_and_cbom():
     ctx = [o["additionalContext"] for c in b.document()["components"] for o in c.get("evidence", {}).get("occurrences", [])]
     assert any("[confidence: inferred]" in c for c in ctx)
     assert {f.confidence for f in endpoint_findings(endpoint(None, "X25519"))} == {"confirmed"}
+
+
+# ---- B4: chain awareness (SKI/AKI) ----
+
+
+def test_key_identifiers_are_parsed():
+    leaf, ca = cert("p256-leaf"), cert("p256-issuer")
+    assert leaf.extras["aki"] == ca.extras["ski"] == "bab38ad097d3edd76c68dfd0853e4f2a38be5959"
+
+
+def test_leaf_chaining_to_p256_ca_in_another_file_is_p0():
+    now = datetime(2026, 12, 6, tzinfo=UTC)
+    fs = file_findings([("leaf.pem", cert("p256-leaf")), ("ca.pem", cert("p256-issuer"))], now=now)
+    chained = [f for f in fs if f.location == "leaf.pem" and "chains to" in f.message]
+    assert len(chained) == 1 and chained[0].priority == "P0" and "CN=p256-issuing-ca" in chained[0].message
+    alone = file_findings([("leaf.pem", cert("p256-leaf"))], now=now)
+    assert not [f for f in alone if "chains to" in f.message]  # issuer unknown: no guess
+
+
+def test_cbom_records_issuer_dependencies():
+    b = CbomBuilder()
+    b.certificate(cert("p256-leaf"), "leaf.pem")
+    b.certificate(cert("p256-issuer"), "ca.pem")
+    doc = b.document()
+    deps = {d["ref"]: d.get("dependsOn", []) for d in doc["dependencies"]}
+    leaf_ref = next(c["bom-ref"] for c in doc["components"] if c["name"] == "CN=shop.lab,O=qready lab")
+    ca_ref = next(c["bom-ref"] for c in doc["components"] if c["name"] == "CN=p256-issuing-ca,O=qready lab")
+    assert deps[leaf_ref] == [ca_ref]
+    errors = list(validator().iter_errors(doc))
+    assert not errors, errors[0].message

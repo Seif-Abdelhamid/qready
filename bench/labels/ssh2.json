@@ -3,10 +3,178 @@
  "repo": "mscdex/ssh2",
  "tag": "v1.17.0",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
  "hits": [
+  {
+   "loc": "lib/client.js:2172",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/keygen.js:40",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/keygen.js:63",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/keygen.js:64",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/keygen.js:279",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/constants.js:121",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:66",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:74",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:85",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:86",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:87",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:88",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:103",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:104",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:106",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:107",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/crypto.js:108",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/kex.js:1289",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/kex.js:1358",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/kex.js:1405",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/kex.js:1569",
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "lib/protocol/kex.js:1604",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/kex.js:1606",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/kex.js:1619",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/kex.js:1836",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/kex.js:1839",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:686",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:716",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
   {
    "loc": "lib/protocol/keyParser.js:852",
    "algo": "MD5",
@@ -18,6 +186,18 @@
    "algo": "MD5",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:909",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:935",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
   },
   {
    "loc": "lib/protocol/keyParser.js:1056",
@@ -32,30 +212,44 @@
    "note": ""
   },
   {
+   "loc": "lib/protocol/keyParser.js:1103",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
    "loc": "lib/protocol/keyParser.js:1104",
    "algo": "SHA-1",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1173",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1307",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1331",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "lib/protocol/keyParser.js:1349",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
   }
  ],
  "audit": {
-  "miss": [
-   {
-    "loc": "lib/protocol/kex.js:1289",
-    "text": "this._keys = generateKeyPairSync('x25519');",
-    "note": "generateKeyPairSync('x25519') not in JS rules"
-   },
-   {
-    "loc": "lib/protocol/kex.js:1405",
-    "text": "this._dh = createDiffieHellman(this._prime, this._generator);",
-    "note": "createDiffieHellman not in JS rules"
-   },
-   {
-    "loc": "lib/protocol/kex.js:1569",
-    "text": "this._dh = createDiffieHellmanGroup(this.groupName);",
-    "note": "createDiffieHellmanGroup not in JS rules"
-   }
-  ],
+  "miss": [],
   "indirect": [],
   "wrapper": [],
   "generic": [
@@ -156,5 +350,6 @@
    }
   ],
   "out": 26
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

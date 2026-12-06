@@ -1,0 +1,487 @@
+{
+ "project": "oauth4webapi",
+ "repo": "panva/oauth4webapi",
+ "tag": "v3.8.9",
+ "set": "held-out-4",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "conformance/config.ts:135",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "conformance/config.ts:197",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "conformance/runner.ts:280",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "conformance/runner.ts:281",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:127",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:134",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:135",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:136",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:138",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1799",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1801",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1803",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1805",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1806",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1807",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1808",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1810",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1811",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:3352",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:3353",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:3353",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5168",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5169",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5170",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5171",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5172",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5212",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5217",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5232",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5235",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5236",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5237",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5238",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5481",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5482",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5485",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5486",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5487",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5978",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5982",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5985",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5987",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5988",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5989",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5990",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5991",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5992",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:5993",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/generate.ts:43",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/generate.ts:46",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/generate.ts:49",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/generate.ts:52",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:14",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:15",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:26",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:26",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:26",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:28",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:28",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/keys.ts:28",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/server.mjs:17",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "tap/helper.ts:46",
+    "text": "const encKp = await jose.generateKeyPair('ECDH-ES')",
+    "note": ""
+   },
+   {
+    "loc": "tap/modulus_length.ts:17",
+    "text": "RS256: await lib.generateKeyPair('RS256', { modulusLength: 1024 }),",
+    "note": ""
+   },
+   {
+    "loc": "tap/modulus_length.ts:18",
+    "text": "PS256: await lib.generateKeyPair('PS256', { modulusLength: 1024 }),",
+    "note": ""
+   },
+   {
+    "loc": "tap/request_object.ts:14",
+    "text": "const { privateKey, publicKey } = await lib.generateKeyPair('ES256')",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "conformance/config.ts:45",
+    "text": "const kp = await jose.generateKeyPair(alg, { extractable: true })",
+    "note": ""
+   },
+   {
+    "loc": "conformance/runner.ts:382",
+    "text": "DPoPKeyPair = await oauth.generateKeyPair(ALG)",
+    "note": ""
+   },
+   {
+    "loc": "src/index.ts:2044",
+    "text": "key ||= await crypto.subtle.importKey(",
+    "note": ""
+   },
+   {
+    "loc": "src/index.ts:2058",
+    "text": "const hmac = await crypto.subtle.sign(key.algorithm, key, buf(data) as Uint8Array<ArrayBuffer>)",
+    "note": ""
+   },
+   {
+    "loc": "src/index.ts:2117",
+    "text": "await crypto.subtle.sign(keyToSubtle(key), key, buf(input) as Uint8Array<ArrayBuffer>),",
+    "note": ""
+   },
+   {
+    "loc": "src/index.ts:5252",
+    "text": "const verified = await crypto.subtle.verify(",
+    "note": ""
+   },
+   {
+    "loc": "src/index.ts:6002",
+    "text": "return crypto.subtle.importKey('jwk', key, algToSubtle(alg), true, ['verify'])",
+    "note": ""
+   },
+   {
+    "loc": "src/index.ts:6280",
+    "text": "return crypto.subtle.generateKey(algorithm, options?.extractable ?? false, [",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end-ciba.ts:27",
+    "text": "const DPoPKeyPair = await lib.generateKeyPair(alg)",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end-client-credentials.ts:68",
+    "text": "const DPoP = dpop ? lib.DPoP(client, await lib.generateKeyPair(alg)) : undefined",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end-device-code.ts:27",
+    "text": "const DPoPKeyPair = await lib.generateKeyPair(alg)",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end.ts:72",
+    "text": "const DPoP = dpop ? lib.DPoP(client, await lib.generateKeyPair(alg)) : undefined",
+    "note": ""
+   },
+   {
+    "loc": "tap/generate.ts:21",
+    "text": "await t.rejects(lib.generateKeyPair(value as any), /\"alg\" must (?:be a string|not be empty)/)",
+    "note": ""
+   },
+   {
+    "loc": "tap/generate.ts:26",
+    "text": "await t.rejects(lib.generateKeyPair('foo' as any), lib.UnsupportedOperationError)",
+    "note": ""
+   },
+   {
+    "loc": "tap/generate.ts:31",
+    "text": "await t.rejects(lib.generateKeyPair(alg))",
+    "note": ""
+   },
+   {
+    "loc": "tap/keys.ts:33",
+    "text": "acc[alg] = lib.generateKeyPair(alg)",
+    "note": ""
+   }
+  ],
+  "out": 2
+ },
+ "v6_heldout_result": "bench/results/heldout4_rules-v6.json"
+}

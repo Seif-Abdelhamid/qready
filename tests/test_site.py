@@ -37,8 +37,23 @@ def test_nojekyll_so_pages_serves_init_py():
     assert (ROOT / "docs" / ".nojekyll").exists()
 
 
-def test_index_references_current_asset_versions():
-    html = (ROOT / "docs/index.html").read_text()
-    for asset in ("assets/app.js", "assets/style.css", "assets/globe.js"):
-        digest = hashlib.sha256((ROOT / "docs" / asset).read_bytes()).hexdigest()[:16]
-        assert f"{asset}?v={digest}" in html, f"{asset} version is stale: run python scripts/build_site.py"
+def test_pages_reference_current_asset_versions():
+    pages = {
+        "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
+        "dashboard.html": ("assets/dashboard.js", "assets/dashboard.css", "assets/style.css"),
+    }
+    for page, assets in pages.items():
+        html = (ROOT / "docs" / page).read_text()
+        for asset in assets:
+            digest = hashlib.sha256((ROOT / "docs" / asset).read_bytes()).hexdigest()[:16]
+            assert f"{asset}?v={digest}" in html, f"{page}: {asset} version is stale: run python scripts/build_site.py"
+
+
+def test_dashboard_dataset_is_the_committed_lab_scan():
+    # the lab regenerates reports/ (new serial numbers and timestamps) whenever it runs, so the dashboard copy is
+    # checked for completeness and consistency, not byte equality
+    findings = json.loads((ROOT / "docs/data/lab-findings.json").read_text())["findings"]
+    assert {f["priority"] for f in findings} == {"P0", "P1", "P2", "P3"}
+    cbom = json.loads((ROOT / "docs/data/lab-cbom.json").read_text())
+    assert cbom["bomFormat"] == "CycloneDX" and cbom["specVersion"] == "1.6"
+    assert cbom["dependencies"] and any(c["type"] == "library" for c in cbom["components"])

@@ -64,6 +64,13 @@ def parse_text(text: str, fingerprint: str = "") -> Certificate:
     sig_alg = grab(r"^\s*Signature Algorithm:\s*(\S+)")
     key = classify_public_key(key_alg, int(size) if size else None, curve)
     is_ca = bool(re.search(r"CA:TRUE", text))
+    extras = {}
+    ski = grab(r"X509v3 Subject Key Identifier:[^\n]*\n\s*([0-9A-Fa-f:]+)")
+    aki = grab(r"X509v3 Authority Key Identifier:[^\n]*\n\s*(?:keyid:)?([0-9A-Fa-f:]+)")
+    if ski:
+        extras["ski"] = ski.replace(":", "").lower()
+    if aki:
+        extras["aki"] = aki.replace(":", "").lower()
     return Certificate(
         subject=subject,
         issuer=issuer,
@@ -75,6 +82,7 @@ def parse_text(text: str, fingerprint: str = "") -> Certificate:
         signature=classify_signature(sig_alg),
         self_signed=subject == issuer,
         is_ca=is_ca,
+        extras=extras,
     )
 
 

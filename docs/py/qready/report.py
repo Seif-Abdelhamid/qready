@@ -22,7 +22,7 @@ def _esc(text: str) -> str:
 def render(findings: list[Finding], scope: dict[str, int], now: datetime | None = None) -> str:
     """Render prioritized findings as Markdown."""
     now = now or datetime.now(UTC)
-    counts = Counter(f.priority for f in findings)
+    counts = Counter(f.priority for f in findings if not f.exception)
     lines = [
         "# qready crypto inventory",
         "",
@@ -38,6 +38,8 @@ def render(findings: list[Finding], scope: dict[str, int], now: datetime | None 
         *[f"| {TITLES[p]} | {counts.get(p, 0)} |" for p in TITLES],
         "",
     ]
+    accepted = [f for f in findings if f.exception]
+    findings = [f for f in findings if not f.exception]
     for p, title in TITLES.items():
         items = [f for f in findings if f.priority == p]
         if not items:
@@ -51,6 +53,18 @@ def render(findings: list[Finding], scope: dict[str, int], now: datetime | None 
         lines += [
             f"| {f.source} | `{_esc(f.location)}` | {_esc(f.asset)} | {_esc(f.message)} | {f.confidence} | {_esc(f.transition)} |"
             for f in items
+        ]
+        lines.append("")
+    if accepted:
+        lines += [
+            "## Accepted exceptions (policy)",
+            "",
+            "| Priority | Source | Location | Asset | Finding | Exception |",
+            "|---|---|---|---|---|---|",
+        ]
+        lines += [
+            f"| {f.priority} | {f.source} | `{_esc(f.location)}` | {_esc(f.asset)} | {_esc(f.message)} | {_esc(f.exception)} |"
+            for f in accepted
         ]
         lines.append("")
     return "\n".join(lines)

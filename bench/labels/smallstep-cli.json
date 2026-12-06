@@ -1,0 +1,96 @@
+{
+ "project": "smallstep-cli",
+ "repo": "smallstep/cli",
+ "tag": "v0.31.0",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "command/crypto/key/verify.go:142",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "command/crypto/key/verify.go:150",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "command/crypto/key/verify.go:152",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "command/crypto/key/verify.go:154",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "command/crypto/key/verify.go:156",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/crlutil/crlutil.go:125",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/crlutil/crlutil.go:129",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/crlutil/crlutil.go:133",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/crlutil/crlutil.go:136",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "internal/crlutil/crlutil.go:138",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "utils/cautils/acmeutils.go:449",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "utils/cautils/acmeutils.go:451",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "utils/cautils/acmeutils.go:453",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 46
+ }
+}

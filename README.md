@@ -20,7 +20,8 @@ sets the timeline. Every quantum-vulnerable RSA, ECDSA, EdDSA, DH and ECDH schem
 _deprecated after 2030_ and _disallowed after 2035_ (the 2024 draft had deprecated only the 112-bit
 sizes in 2030). A nearer date: Chrome intends to stop trusting ECDSA P-256 CA keys on
 **March 15, 2027** ([Chrome Security, Dec 3, 2026](https://blog.google/security/keeping-https-connections-safe-in-chrome/)),
-so certificates that chain to a P-256 CA need re-issuing before then. Replacements are ML-KEM (FIPS 203) for key establishment and ML-DSA
+so certificates that chain to a P-256 CA need re-issuing before then. qready flags P-256 CA keys, and also
+leaves whose issuing CA (matched by key identifier, never guessed) is in the same scan. Replacements are ML-KEM (FIPS 203) for key establishment and ML-DSA
 (FIPS 204) / SLH-DSA (FIPS 205) for signatures.
 
 Migration starts with an inventory, and that inventory is scattered:
@@ -69,6 +70,124 @@ for deep TLS analysis use testssl.sh, and for build-aware Java analysis use sona
 - **P3, tracked:** already quantum-safe or symmetric.
 
 `--fail-on P0|P1|P2` turns the scan into a CI gate.
+
+## Migrate: turn on hybrid post-quantum key exchange (nginx)
+
+```bash
+qready migrate tls-groups --nginx /etc/nginx/sites-enabled/shop.conf            # dry run: diff + why + rollback
+qready migrate tls-groups --nginx /etc/nginx/sites-enabled/shop.conf --write    # applies it, keeps shop.conf.bak
+```
+
+The recipe puts `X25519MLKEM768` first in every `ssl_ecdh_curve` list that lacks an ML-KEM group, keeping the
+classical groups so older clients still connect. It adds `TLSv1.3` to `ssl_protocols` where it is missing,
+because the hybrid groups exist only in TLS 1.3. `auto` or no directive (OpenSSL defaults) and `include` files
+are reported, not rewritten. Every change is one directive on one line, shown as a unified diff with its
+rationale, prerequisites (nginx built against OpenSSL 3.5 or newer), validation steps and rollback; `--plan
+plan.json` saves that as evidence.
+
+Validated in the lab (`tests/test_lab_migrate.py`): before, a classical server negotiates no ML-KEM; after the
+proposed change it negotiates X25519MLKEM768, and a classical-only client still connects. This is checked with
+OpenSSL directly, and on a real nginx in the Debian 13 CI job. Nothing is applied to a production system by
+qready; review and reload are yours.
+
+## Dependencies: which crypto libraries, and can they do post-quantum?
+
+`qready scan --deps .` reads `requirements*.txt`, `pyproject.toml`, `poetry.lock`, `package.json`,
+`package-lock.json`, `go.mod`, `pom.xml` and `build.gradle(.kts)`. It lists the cryptographic libraries and
+runtimes it knows, adds them to the CBOM as CycloneDX `library` components with a purl, and says what each pinned
+version can do: for example pyca/cryptography 49 or newer (ML-KEM/ML-DSA with OpenSSL 3.5 or newer), Bouncy Castle
+1.79 or newer, Go 1.24 or newer (`crypto/mlkem`), Node.js 24.7.0 or newer (WebCrypto ML-KEM/ML-DSA), Java 24 or
+newer (JEP 496/497), plus dedicated post-quantum libraries (liboqs bindings, CIRCL, `@noble/post-quantum`). A
+version range like `>=45` is reported as not pinned, never guessed. `pom.xml` is read with narrow patterns, not
+an XML parser, so a hostile repository cannot use XML tricks against the scanner.
+
+## AI-suggested fixes, judged by qready
+
+```bash
+export ANTHROPIC_API_KEY=...        # optional; without it qready prints the redacted request instead
+qready suggest --code src --location app/hash.py:42 --out fix.diff
+```
+
+The model proposes, and deterministic checks decide. Only about 12 lines around the one finding are sent, after
+PEM blocks, private keys, cloud keys, `password=`/`token=` values and long base64 strings are redacted. The code is
+marked as untrusted data, so instructions inside it are ignored. The reply must be a unified diff for that one
+file. qready applies it to a temporary copy, re-scans it, and accepts it only if the finding is gone and no new
+P0/P1 appears; otherwise it says why it rejected it. Your files are never modified: `--out` writes the validated
+patch for you to review. Default model `claude-opus-5-5` (set `QREADY_AI_MODEL` to change it); the provider is a
+small interface, so any model can be plugged in.
+
+## Guard pull requests: fail only on new problems
+
+`qready diff old.json new.json` compares two `qready scan --json` outputs and sorts every finding into **new**,
+**resolved**, **priority changed** or unchanged. Numbers inside messages ("expires in 29 days") do not change a
+finding's identity. `--fail-on-new P1` exits 1 only when the change introduces (or worsens) a finding at P1 or
+above, so existing debt does not block every pull request:
+
+```yaml
+# .github/workflows/qready-pr.yml
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  crypto-regressions:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install git+https://github.com/Seif-Abdelhamid/qready
+      - run: |
+          git worktree add ../base "${{ github.event.pull_request.base.sha }}"
+          qready scan --code ../base --deps ../base --json base.json --report /dev/null
+          qready scan --code .       --deps .       --json head.json --report /dev/null
+          qready diff base.json head.json --fail-on-new P1 >> "$GITHUB_STEP_SUMMARY"
+```
+
+## Policy as code
+
+`--policy qready.toml` applies an organization's rules deterministically on top of qready's defaults
+(see `examples/qready.toml`):
+
+- `disallowed = ["3DES", "SHA-1"]`: always P0 for this organization.
+- `min_rsa_bits = 3072`: RSA keys with a known smaller size become P0. An unknown size is never guessed.
+- `[[exception]]` with `asset`, `location` (globs), `reason`, `owner` and `expires`, all required. An excepted
+  finding stays in the report under "Accepted exceptions" but does not trip `--fail-on`. After its expiry date the
+  exception stops applying and raises its own P0, so accepted risk cannot silently become permanent.
+
+`--json findings.json` writes the same findings, including `confidence` and `exception`, for other tools.
+
+## Dashboard
+
+[seif-abdelhamid.github.io/qready/dashboard.html](https://seif-abdelhamid.github.io/qready/dashboard.html) reads a
+`qready scan --json` output and its CBOM in your browser (nothing is uploaded) and shows priorities, a filterable
+findings table, algorithms, certificate chains and crypto libraries. It opens on the lab scan.
+
+## GitHub Action
+
+Add qready to any repository's CI. It writes the CBOM and the migration report as a build artifact, puts the
+report in the job summary, and can fail the build at a priority you choose:
+
+```yaml
+# .github/workflows/crypto-inventory.yml
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  qready:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Seif-Abdelhamid/qready@main   # pin to a commit SHA in production
+        with:
+          code: src            # space-separated directories
+          certs: deploy/certs  # optional
+          deps: .              # optional: dependency manifests
+          fail-on: P0          # P0, P1, P2, or empty to only report
+```
+
+TLS probing is not exposed in the Action: hosted runners ship OpenSSL 3.0, which cannot offer ML-KEM groups, and
+qready refuses to guess. Run `qready scan --tls` from a machine with OpenSSL 3.5 or newer.
 
 ## Roadmap
 
@@ -169,34 +288,35 @@ by the project owner and recorded before it ran. The CT and code surveys read pu
 
 ## Measured results: source scanner on real code
 
-**Held-out set (Dec 2026): 10 projects qready had never scanned**, in Python, Go, Java and JS/TS (asyncssh,
-py_webauthn, josepy, go-jose, nebula, age, sshj, ssh2, web-push, SimpleWebAuthn), pinned by SHA-256. The
-rules were frozen before any of them was looked at. Every hit outside test code was labeled by reading the
-code, and a broader per-language audit grep found what was missed. The labels are committed in
-`bench/labels/`, and `python bench/evaluate.py` recomputes everything from them, failing if they go stale.
+The scanner is measured on **held-out** open-source projects: picked and pinned by SHA-256 *before* the rules
+under test were written, then scanned once with the rules frozen. Every hit outside test code is labeled by
+reading the code, and a broader per-language audit grep finds what was missed. The labels are committed in
+`bench/labels/`, and `python bench/evaluate.py --set held-out-N` recomputes every number from them (it fails
+if the labels go stale). Each round's misses became the next rules version, so each round needs fresh
+projects.
 
-| | Precision | Recall | Recall incl. "indirect" |
-|---|---|---|---|
-| **All (79 hits)** | **97.5%** (strict 93.7%) | **86.5%** (77 of 89) | 67.0% |
-| Python (28 hits) | 100% | 100% | 75.7% |
-| Go (41) | 95.1% | 81.2% | 81.2% |
-| JS/TS (7) | 100% | 70.0% | 70.0% |
-| Java (3) | 100% | 100% | 15.0% |
+| Round (rules) | Unseen projects | Hits | Precision (strict) | Recall | Recall incl. indirect |
+|---|---|---|---|---|---|
+| held-out-2 (v4) | 10: asyncssh, py_webauthn, josepy, go-jose, nebula, age, sshj, ssh2, web-push, SimpleWebAuthn | 79 | 97.5% (93.7%) | 69.4%* | 56.2%* |
+| held-out-3 (v5) | 8: sigstore-python, python-fido2, smallstep/cli, go-webauthn, JSch, openid-client, nodemailer, node-jws | 147 | 100% (91.8%) | 86.5% | 79.9% |
+| **held-out-4 (v6)** | 6: yubikey-manager, joserfc, tink-go, sigstore-go, smbj, oauth4webapi | 174 | **97.7%** (93.7%) | **85.9%** | **82.9%** |
 
-- **Strict** precision also counts the 3 hits whose algorithm was mislabeled (an ECDH key reported as ECDSA, a
-  DH size guessed as 2048, a VAPID signing key reported as ECDH). The 2 false positives are curve type checks
-  in age.
-- **Misses (12)** are APIs the rules lack: Go `rsa.EncryptPKCS1v15`, `DecryptPKCS1v15SessionKey`,
-  `ed25519.NewKeyFromSeed`, `ecdsa.GenerateKey` with a variable curve, **age's post-quantum
-  `hpke.MLKEM768X25519` / `MLKEM768P256`** (so qready under-counted quantum-safe use there), and Node
-  `generateKeyPairSync('x25519')`, `createDiffieHellman(Group)`.
-- **Indirect (26)**: weak or quantum-vulnerable algorithms named only as string literals passed to wrappers
-  (sshj's `"SHA1withRSA"`, asyncssh's `ARC4`/`TripleDES` tables). This is why Java recall drops to 15%.
-- **97 generic calls** (`key.sign(...)` on objects whose algorithm is not visible at the call site) are out of
-  reach for a call-site scanner and are reported, not hidden.
+\* Corrected. The first held-out-2 audit grep did not search for ML-DSA or EdDSA key loaders, so 22 misses
+were found only later. The earlier published 86.5% overstated that round.
 
-79 hits across 10 projects is still a small sample: read it as an honest measurement, not a ranking. The
-earlier five-project benchmark is kept in `bench/RESULTS.md`.
+What the rounds found and fixed:
+
+- **v5:** Go `rsa.EncryptPKCS1v15`, `ed25519.NewKeyFromSeed`, `ecdsa.GenerateKey` with a variable curve; **age's
+  post-quantum `hpke.MLKEM768X25519`**; Node X25519 and Diffie-Hellman; algorithm names in string literals
+  (`"SHA1withRSA"`, cipher tables). Indirect recall went from 56% to 80%.
+- **v6:** **ML-DSA** in Go (`crypto/mldsa`), Python (pyca `mldsa`) and Java (BouncyCastle), ML-KEM constructors,
+  SSH hybrid names (`mlkem768x25519-sha256`), Java `DESede` reported as DES, `ECDH`/`XDH`/`EdDSA` reported as a
+  guessed curve, Node `createSign('RSA-SHA256')`.
+- **Still open (held-out-4):** Tink's own `ecdsa`/`ed25519`/`mldsa` packages and **X-Wing** (25 of 30 misses come
+  from that one library), MD4 (not in the catalogue), pyca `algorithms.TripleDES`, a Go pattern matching inside
+  an error-message string, and EC keys generated for ECDH reported as ECDSA (the same API call).
+
+Read this as an honest measurement on 24 projects, not a ranking: each round shows a long tail of crypto APIs.
 
 ## Limitations
 

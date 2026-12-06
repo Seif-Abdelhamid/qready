@@ -1,0 +1,168 @@
+{
+ "project": "sigstore-python",
+ "repo": "sigstore/sigstore-python",
+ "tag": "v4.6.0",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "sigstore/sign.py:106",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/sign.py:115",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/sign.py:258",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/_internal/trust.py:119",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/_internal/trust.py:129",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/dsse/__init__.py:277",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/dsse/__init__.py:310",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/dsse/_predicate.py:45",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "sigstore/verify/verifier.py:496",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "sigstore/models.py:208",
+    "text": "keyring.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/sign.py:142",
+    "text": "return builder.sign(self._private_key, hashes.SHA256())",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/sign.py:257",
+    "text": "artifact_signature = self._private_key.sign(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/sct.py:231",
+    "text": "ct_keyring.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/trust.py:115",
+    "text": "self.key.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/trust.py:126",
+    "text": "self.key.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/trust.py:135",
+    "text": "self.key.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/trust.py:184",
+    "text": "candidate.verify(signature, data)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/rekor/checkpoint.py:184",
+    "text": "rekor_keyring.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/_internal/rekor/checkpoint.py:231",
+    "text": "signed_checkpoint.signed_note.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/dsse/__init__.py:308",
+    "text": "key.verify(signature, pae)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/__init__.py:34",
+    "text": "result = verifier.verify(",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/policy.py:371",
+    "text": "child.verify(cert)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/policy.py:407",
+    "text": "child.verify(cert)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/policy.py:461",
+    "text": "self._issuer.verify(cert)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/verifier.py:283",
+    "text": "return verifier.verify(certificate, []).chain[1:]",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/verifier.py:359",
+    "text": "policy.verify(cert)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/verifier.py:491",
+    "text": "signing_key.verify(bundle_signature.signature, input_)",
+    "note": ""
+   },
+   {
+    "loc": "sigstore/verify/verifier.py:493",
+    "text": "signing_key.verify(",
+    "note": ""
+   }
+  ],
+  "out": 17
+ }
+}

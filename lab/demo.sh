@@ -16,7 +16,8 @@ SOFTHSM2_CONF=lab/out/hsm/softhsm2.conf QREADY_PKCS11_PIN=1234 qready scan --ope
   --tls 127.0.0.1:44301 --tls 127.0.0.1:44302 --tls 127.0.0.1:44303 --tls 127.0.0.1:44304 --tls 127.0.0.1:44305 \
   --code tests/fixtures/code --certs lab/out/pki \
   --pkcs11-module "$MODULE" --token qready-lab \
-  --cbom reports/lab-cbom.json --report reports/lab-report.md --fail-on P0
+  --deps tests/fixtures/deps \
+  --cbom reports/lab-cbom.json --report reports/lab-report.md --json reports/lab-findings.json --fail-on P0
 rc=$?
 set -e
 echo "qready exit code: $rc (1 = P0 findings present, expected for the lab)"

@@ -1,0 +1,17 @@
+{
+ "project": "node-jws",
+ "repo": "auth0/node-jws",
+ "tag": "v4.0.1",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 2
+ }
+}

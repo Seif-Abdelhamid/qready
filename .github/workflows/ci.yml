@@ -46,7 +46,7 @@ jobs:
       - name: Install OpenSSL 3.5, SoftHSM2, OpenSC, Python
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates openssl softhsm2 opensc python3 python3-venv
+          apt-get install -y --no-install-recommends git ca-certificates openssl softhsm2 opensc python3 python3-venv nginx
           openssl version
       - uses: actions/checkout@v4
       - name: Lab end to end (real PQC handshakes, ML-DSA PKI, SoftHSM2 token)
@@ -63,3 +63,33 @@ jobs:
         with:
           name: qready-lab-reports
           path: reports/
+
+  action:
+    # the composite action in action.yml, used exactly as a consumer would
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory (no gate)
+        id: inventory
+        uses: ./
+        with:
+          code: tests/fixtures/code
+          certs: "tests/fixtures/classic.chain.pem tests/fixtures/p256-ca.pem"
+          deps: tests/fixtures/deps
+          cbom: inventory-cbom.json
+          report: inventory-report.md
+          upload: "false"
+      - name: CBOM was written and is CycloneDX 1.6
+        run: python3 -c "import json; d=json.load(open('inventory-cbom.json')); assert d['specVersion']=='1.6' and len(d['components'])>5; print(len(d['components']), 'components')"
+      - name: Gate trips on the planted MD5/SHA-1 (P0)
+        id: gate
+        continue-on-error: true
+        uses: ./
+        with:
+          code: tests/fixtures/code
+          fail-on: P0
+          cbom: gate-cbom.json
+          report: gate-report.md
+          upload: "false"
+      - name: The gate must have failed
+        run: test "${{ steps.gate.outcome }}" = "failure" && test "${{ steps.gate.outputs.exit-code }}" = "1"

@@ -47,6 +47,7 @@ class Finding:
     message: str
     transition: str = ""
     confidence: str = "confirmed"  # observed directly (TLS, certificates, HSM) unless a code scan says otherwise
+    exception: str = ""  # set by an unexpired policy exception: kept in the report, ignored by --fail-on
 
 
 def _cert_findings(cert: Certificate, source: str, where: str, now: datetime) -> list[Finding]:
@@ -130,9 +131,29 @@ def file_findings(certs: list[tuple[str, Certificate]], now: datetime | None = N
         by_cert.setdefault(key, []).append(path)
         first.setdefault(key, cert)
     out = []
+    issuers = {c.extras["ski"]: c for c in first.values() if c.is_ca and c.extras.get("ski")}
     for key, paths in by_cert.items():
         where = paths[0] if len(paths) == 1 else f"{paths[0]} (+{len(paths) - 1} more: {', '.join(paths[1:])})"
-        out.extend(_cert_findings(first[key], "file", where, now))
+        cert = first[key]
+        out.extend(_cert_findings(cert, "file", where, now))
+        issuer = issuers.get(cert.extras.get("aki", ""))
+        if issuer is not None and issuer is not cert and _is_p256(issuer.key):
+            left = (CHROME_P256_CA_DISTRUST - now).days
+            when = (
+                f"on {CHROME_P256_CA_DISTRUST:%Y-%m-%d} (in {left} days)"
+                if left > 0
+                else f"since {CHROME_P256_CA_DISTRUST:%Y-%m-%d}"
+            )
+            out.append(
+                Finding(
+                    "P0",
+                    "file",
+                    where,
+                    f"cert {cert.subject}",
+                    f"chains to {issuer.subject}, a P-256 CA key Chrome stops trusting {when}; re-issue under a non-P-256 CA",
+                    CHROME_P256_SOURCE,
+                )
+            )
     return out
 
 
@@ -166,6 +187,25 @@ def code_findings(usages: list[Usage]) -> list[Finding]:
             out.append(Finding("P3", "code", where, a.name, f"post-quantum {a.primitive} ({u.api})", a.transition))
         for k in range(before, len(out)):
             out[k] = replace(out[k], confidence=u.confidence)
+    return out
+
+
+def dep_findings(deps: list) -> list[Finding]:
+    """Tracking findings (P3) for crypto libraries: what each version can do for post-quantum migration."""
+    out = []
+    for d in deps:
+        if d.pq in ("n/a",):
+            continue
+        label = f"{d.name} {d.version}".strip()
+        if d.pq == "no":
+            msg = f"{label}: no post-quantum algorithms in this version; {d.note}"
+        elif d.pq == "unknown":
+            msg = f"{label}: {d.note}"
+        elif d.pq == "conditional":
+            msg = f"{label}: post-quantum only in some builds; {d.note}"
+        else:
+            msg = f"{label}: {d.note}"
+        out.append(Finding("P3", "deps", d.path, d.name, msg, "", "pattern" if d.pq == "unknown" else "confirmed"))
     return out
 
 

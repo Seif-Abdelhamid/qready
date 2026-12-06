@@ -3,10 +3,100 @@
  "repo": "hierynomus/sshj",
  "tag": "v0.41.2",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
  "hits": [
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/common/KeyAlgorithm.java:20",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/common/KeyAlgorithm.java:21",
+   "algo": "DSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureEdDSA.java:48",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureSkEcdsa.java:55",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureSkEd25519.java:40",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/transport/cipher/BlockCiphers.java:114",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/transport/cipher/BlockCiphers.java:117",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/transport/cipher/StreamCiphers.java:30",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/transport/cipher/StreamCiphers.java:33",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/sshj/transport/cipher/StreamCiphers.java:36",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/Ed25519KeyFactory.java:33",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/KeyType.java:209",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/KeyType.java:209",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/KeyType.java:277",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/KeyType.java:277",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
   {
    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:93",
    "algo": "MD5",
@@ -15,106 +105,140 @@
   },
   {
    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:94",
-   "algo": "DH-2048",
-   "label": "tp-mislabeled",
-   "note": "KeyAgreement DH reported as DH-2048; size not known at the call site"
+   "algo": "DH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:127",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureDSA.java:51",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:40",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:55",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:70",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:36",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:51",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:65",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:80",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/cipher/TripleDESCBC.java:50",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/digest/MD5.java:33",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/digest/MD5.java:39",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/digest/SHA1.java:33",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/digest/SHA1.java:39",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/kex/Curve25519DH.java:35",
+   "algo": "X25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/kex/DH.java:39",
+   "algo": "DH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/kex/DH.java:57",
+   "algo": "DH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/kex/ECDH.java:42",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/transport/verification/FingerprintVerifier.java:52",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
   },
   {
    "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/PuTTYKeyFile.java:337",
    "algo": "SHA-1",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/V1PuTTYSecretKeyDerivationFunction.java:35",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
   }
  ],
  "audit": {
   "miss": [],
-  "indirect": [
-   {
-    "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureEdDSA.java:48",
-    "text": "return SecurityUtils.getSignature(\"Ed25519\");",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureSkEcdsa.java:55",
-    "text": "super(\"SHA256withECDSA\", KeyType.SK_ECDSA.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/com/hierynomus/sshj/signature/SignatureSkEd25519.java:40",
-    "text": "super(\"Ed25519\", KeyType.SK_ED25519.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/common/Ed25519KeyFactory.java:33",
-    "text": "private static final String KEY_ALGORITHM = \"Ed25519\";",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/common/SecurityUtils.java:127",
-    "text": "md5 = getMessageDigest(\"MD5\");",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:40",
-    "text": "return new SignatureECDSA(\"SHA256withECDSA\", KeyType.ECDSA256.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:55",
-    "text": "return new SignatureECDSA(\"SHA384withECDSA\", KeyType.ECDSA384.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureECDSA.java:70",
-    "text": "return new SignatureECDSA(\"SHA512withECDSA\", KeyType.ECDSA521.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:36",
-    "text": "return new SignatureRSA(\"SHA1withRSA\", KeyType.RSA, KeyType.RSA.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:51",
-    "text": "return new SignatureRSA(\"SHA256withRSA\", KeyType.RSA, \"rsa-sha2-256\");",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:65",
-    "text": "return new SignatureRSA(\"SHA512withRSA\", KeyType.RSA, \"rsa-sha2-512\");",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/signature/SignatureRSA.java:80",
-    "text": "return new SignatureRSA(\"SHA1withRSA\", KeyType.RSA_CERT, KeyType.RSA.toString());",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/transport/digest/MD5.java:39",
-    "text": "super(\"MD5\", 16);",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/transport/digest/SHA1.java:39",
-    "text": "super(\"SHA-1\", 20);",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/transport/kex/Curve25519DH.java:35",
-    "text": "private static final String ALGORITHM = \"X25519\";",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/transport/verification/FingerprintVerifier.java:52",
-    "text": "return new FingerprintVerifier(\"SHA-1\", fingerprint.substring(5));",
-    "note": ""
-   },
-   {
-    "loc": "src/main/java/net/schmizz/sshj/userauth/keyprovider/V1PuTTYSecretKeyDerivationFunction.java:35",
-    "text": "private static final String DIGEST_ALGORITHM = \"SHA-1\";",
-    "note": ""
-   }
-  ],
+  "indirect": [],
   "wrapper": [],
   "generic": [
    {
@@ -184,5 +308,6 @@
    }
   ],
   "out": 27
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

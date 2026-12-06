@@ -1,0 +1,93 @@
+name: qready crypto inventory
+description: Inventory quantum-vulnerable and broken cryptography in your code and certificates, write a CycloneDX CBOM and a prioritized migration report, and optionally fail the build.
+author: Seif Abdelhamid
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  code:
+    description: Space-separated source directories to scan (Python, Go, Java, JavaScript/TypeScript).
+    default: "."
+  certs:
+    description: Space-separated directories of PEM certificates to scan (optional).
+    default: ""
+  deps:
+    description: Space-separated directories whose dependency manifests to inventory (optional).
+    default: ""
+  fail-on:
+    description: Fail the step if any finding is at or above this priority (P0, P1 or P2). Empty = never fail.
+    default: ""
+  cbom:
+    description: Path of the CycloneDX 1.6 CBOM to write.
+    default: qready-cbom.json
+  report:
+    description: Path of the Markdown migration report to write (also added to the job summary).
+    default: qready-report.md
+  upload:
+    description: Upload the CBOM and report as a workflow artifact ("true" or "false").
+    default: "true"
+  python-version:
+    description: Python version used to run qready.
+    default: "3.12"
+
+outputs:
+  exit-code:
+    description: qready's exit code (0 = no finding at or above fail-on, 1 = gate tripped, 2 = usage error).
+    value: ${{ steps.scan.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install qready
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install --quiet "$ACTION_PATH"
+
+    - name: Scan
+      id: scan
+      shell: bash
+      # inputs arrive as environment variables, never interpolated into the script (no shell injection)
+      env:
+        QR_CODE: ${{ inputs.code }}
+        QR_CERTS: ${{ inputs.certs }}
+        QR_DEPS: ${{ inputs.deps }}
+        QR_FAIL_ON: ${{ inputs.fail-on }}
+        QR_CBOM: ${{ inputs.cbom }}
+        QR_REPORT: ${{ inputs.report }}
+      run: |
+        args=(scan --cbom "$QR_CBOM" --report "$QR_REPORT")
+        read -r -a code_dirs <<< "$QR_CODE"
+        for d in "${code_dirs[@]}"; do args+=(--code "$d"); done
+        read -r -a cert_dirs <<< "$QR_CERTS"
+        for d in "${cert_dirs[@]}"; do args+=(--certs "$d"); done
+        read -r -a dep_dirs <<< "$QR_DEPS"
+        for d in "${dep_dirs[@]}"; do args+=(--deps "$d"); done
+        case "$QR_FAIL_ON" in
+          "") ;;
+          P0|P1|P2) args+=(--fail-on "$QR_FAIL_ON") ;;
+          *) echo "::error::fail-on must be P0, P1, P2 or empty"; exit 2 ;;
+        esac
+        set +e
+        qready "${args[@]}"
+        rc=$?
+        set -e
+        echo "exit-code=$rc" >> "$GITHUB_OUTPUT"
+        if [ -f "$QR_REPORT" ]; then cat "$QR_REPORT" >> "$GITHUB_STEP_SUMMARY"; fi
+        if [ "$rc" = "1" ]; then echo "::error::qready found cryptography at or above $QR_FAIL_ON (see the job summary)"; fi
+        exit "$rc"
+
+    - name: Upload CBOM and report
+      if: ${{ always() && inputs.upload == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: qready-${{ github.job }}-${{ strategy.job-index || 0 }}
+        path: |
+          ${{ inputs.cbom }}
+          ${{ inputs.report }}
+        if-no-files-found: ignore

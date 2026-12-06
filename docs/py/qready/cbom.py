@@ -31,6 +31,7 @@ class CbomBuilder:
     def __init__(self) -> None:
         """Start an empty CBOM."""
         self.components: dict[str, dict] = {}
+        self._cert_ids: dict[str, tuple[str, str]] = {}  # bom-ref -> (subject key id, authority key id)
 
     def algorithm(self, a: Algo, env: str | None = None) -> str:
         """Add (once) and return the bom-ref of an algorithm component."""
@@ -62,6 +63,7 @@ class CbomBuilder:
         ref = _ref("cert", c.sha256 or c.subject)
         if ref in self.components:
             return ref
+        self._cert_ids[ref] = (c.extras.get("ski", ""), c.extras.get("aki", ""))
         key_ref = _ref("key", f"{c.sha256 or c.subject}-pub")
         self.components[key_ref] = {
             "type": "cryptographic-asset",
@@ -125,6 +127,34 @@ class CbomBuilder:
         ctx = f"{u.language}: {u.api} [confidence: {u.confidence}]" + (f" ({u.note})" if u.note else "")
         occ.append({"location": u.path, "line": u.line, "additionalContext": ctx})
 
+    def library(self, d) -> None:
+        """Add a cryptographic library from a dependency manifest (CycloneDX ``library`` with a purl)."""
+        if d.ecosystem == "runtime":
+            return
+        name, namespace = d.name, ""
+        if d.ecosystem == "maven" and ":" in d.name:
+            namespace, name = d.name.split(":", 1)
+        elif d.ecosystem == "npm" and d.name.startswith("@"):
+            namespace, name = d.name.split("/", 1)
+        purl = f"pkg:{d.ecosystem}/" + (f"{namespace}/" if namespace else "") + name + (f"@{d.version}" if d.version else "")
+        ref = _ref("lib", purl)
+        self.components.setdefault(
+            ref,
+            {
+                "type": "library",
+                "bom-ref": ref,
+                "name": name,
+                **({"group": namespace} if namespace else {}),
+                **({"version": d.version} if d.version else {}),
+                "purl": purl,
+                "properties": [
+                    {"name": "qready:crypto-role", "value": d.role},
+                    {"name": "qready:pq-capable", "value": d.pq},
+                    {"name": "qready:manifest", "value": d.path},
+                ],
+            },
+        )
+
     def token_key(self, k: TokenKey, token: str) -> None:
         """Add a private key held in an HSM token."""
         algo_ref = self.algorithm(k.algo)
@@ -162,4 +192,15 @@ class CbomBuilder:
                 "tools": {"components": [{"type": "application", "name": "qready", "version": __version__}]},
             },
             "components": sorted(self.components.values(), key=lambda c: c["bom-ref"]),
+            **({"dependencies": deps} if (deps := self._dependencies()) else {}),
         }
+
+    def _dependencies(self) -> list[dict]:
+        """Certificate -> issuing certificate, linked by authority/subject key identifiers (never guessed)."""
+        by_ski = {ski: ref for ref, (ski, _) in self._cert_ids.items() if ski}
+        deps = []
+        for ref, (_ski, aki) in sorted(self._cert_ids.items()):
+            issuer = by_ski.get(aki)
+            if issuer and issuer != ref:
+                deps.append({"ref": ref, "dependsOn": [issuer]})
+        return deps

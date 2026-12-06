@@ -118,5 +118,117 @@
   "set": "held-out-2",
   "language": "js",
   "sha256": "3922e73abd0bf99fc5e2486cec238a24f7ed46563675d8041c3837b279b8ab14"
+ },
+ {
+  "name": "sigstore-python",
+  "repo": "sigstore/sigstore-python",
+  "tag": "v4.6.0",
+  "set": "held-out-3",
+  "language": "python",
+  "sha256": "7dc8a9e5ebdc922e03fbc23abcac9e63f1ded6963835e38a1529ec80f4bbe2a9"
+ },
+ {
+  "name": "python-fido2",
+  "repo": "Yubico/python-fido2",
+  "tag": "2.2.1",
+  "set": "held-out-3",
+  "language": "python",
+  "sha256": "de3d0be4530213c085c3398b57c8e463fc88091c53ef4dffde6f81512f7f6ed7"
+ },
+ {
+  "name": "smallstep-cli",
+  "repo": "smallstep/cli",
+  "tag": "v0.31.0",
+  "set": "held-out-3",
+  "language": "go",
+  "sha256": "cc79207697f733eade1017a2be0da067362bf3bc0c05a6c68eeb7bbd288713d3"
+ },
+ {
+  "name": "go-webauthn",
+  "repo": "go-webauthn/webauthn",
+  "tag": "v0.18.2",
+  "set": "held-out-3",
+  "language": "go",
+  "sha256": "3d1a81defaffb453c259075b7be0c8cd7cac19c7c88fb33e3c6fc28be1e46113"
+ },
+ {
+  "name": "jsch",
+  "repo": "mwiede/jsch",
+  "tag": "jsch-2.28.9",
+  "set": "held-out-3",
+  "language": "java",
+  "sha256": "03c3628f3931fcc8d0dcc3ff4f4cbafa0376edd633d92869c0d2a862e959bd39"
+ },
+ {
+  "name": "openid-client",
+  "repo": "panva/openid-client",
+  "tag": "v6.9.1",
+  "set": "held-out-3",
+  "language": "js",
+  "sha256": "5040f6f98edd30363d401241f4375b45ad47b625f13bfb90ad7fa6149a3a412c"
+ },
+ {
+  "name": "nodemailer",
+  "repo": "nodemailer/nodemailer",
+  "tag": "v10.6.3",
+  "set": "held-out-3",
+  "language": "js",
+  "sha256": "4e20c4f3c9d144cd61512987f7382794e61f78d9bc222d7cf7120e71525cf143"
+ },
+ {
+  "name": "node-jws",
+  "repo": "auth0/node-jws",
+  "tag": "v4.0.1",
+  "set": "held-out-3",
+  "language": "js",
+  "sha256": "77e1cb8ef57cf1d0be9bb5a8ff7336b770d49e31b78853046de2b39805cc2eca"
+ },
+ {
+  "name": "yubikey-manager",
+  "repo": "Yubico/yubikey-manager",
+  "tag": "5.9.2",
+  "set": "held-out-4",
+  "language": "python",
+  "sha256": "393fcd34b3b2215ad4b546e7086028881752713bcdcb730b057a9f523f87acff"
+ },
+ {
+  "name": "joserfc",
+  "repo": "authlib/joserfc",
+  "tag": "1.8.0",
+  "set": "held-out-4",
+  "language": "python",
+  "sha256": "b3b01b15d48c7510e1ede45785ecbeecb83e32da5373b356f697d1ac763323c5"
+ },
+ {
+  "name": "tink-go",
+  "repo": "tink-crypto/tink-go",
+  "tag": "v2.9.0",
+  "set": "held-out-4",
+  "language": "go",
+  "sha256": "f1cb0572ff3f1cf95e9fc20e5b0ab847ffa5895bee740702af96c53355a3a557"
+ },
+ {
+  "name": "sigstore-go",
+  "repo": "sigstore/sigstore-go",
+  "tag": "v1.4.1",
+  "set": "held-out-4",
+  "language": "go",
+  "sha256": "4f21cf4912b007bfa83354e0183396250789df64975b8f74b5d5cc5b88795f41"
+ },
+ {
+  "name": "smbj",
+  "repo": "hierynomus/smbj",
+  "tag": "v0.15.0",
+  "set": "held-out-4",
+  "language": "java",
+  "sha256": "c8c872240ad70c5620b2e75afda67071edeb52a580ad371a3b5a21f2e1f56fb6"
+ },
+ {
+  "name": "oauth4webapi",
+  "repo": "panva/oauth4webapi",
+  "tag": "v3.8.9",
+  "set": "held-out-4",
+  "language": "js",
+  "sha256": "05c0681881ac03b3b98b4fb3b0c41c2b71d8f7485f0f804f646c62e28026e858"
  }
 ]

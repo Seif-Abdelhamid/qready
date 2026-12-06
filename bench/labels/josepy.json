@@ -3,7 +3,7 @@
  "repo": "certbot/josepy",
  "tag": "v2.3.0",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
  "hits": [
@@ -84,5 +84,6 @@
    }
   ],
   "out": 0
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

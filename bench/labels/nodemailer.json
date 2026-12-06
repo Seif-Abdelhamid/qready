@@ -1,0 +1,36 @@
+{
+ "project": "nodemailer",
+ "repo": "nodemailer/nodemailer",
+ "tag": "v10.6.3",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/dkim/sign.ts:87",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/smtp-connection/index.ts:2521",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/xoauth2/index.ts:565",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 1
+ }
+}

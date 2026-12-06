@@ -1,0 +1,61 @@
+{
+ "project": "sigstore-go",
+ "repo": "sigstore/sigstore-go",
+ "tag": "v1.4.1",
+ "set": "held-out-4",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "pkg/root/trusted_root.go:214",
+   "algo": "ML-DSA-44",
+   "label": "fp",
+   "note": "parameter check (!= mldsa.MLDSA44()), not a crypto operation"
+  },
+  {
+   "loc": "pkg/root/trusted_root_create.go:263",
+   "algo": "ML-DSA-44",
+   "label": "fp",
+   "note": "parameter check (!= mldsa.MLDSA44()), not a crypto operation"
+  },
+  {
+   "loc": "pkg/sign/keys.go:80",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "pkg/sign/keys.go:89",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "pkg/sign/keys.go:94",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "pkg/sign/mldsa.go:40",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "pkg/tlog/entry.go:555",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 27
+ },
+ "v6_heldout_result": "bench/results/heldout4_rules-v6.json"
+}

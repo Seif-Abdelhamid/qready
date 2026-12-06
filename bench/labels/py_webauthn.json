@@ -3,7 +3,7 @@
  "repo": "duo-labs/py_webauthn",
  "tag": "v3.0.1",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
  "hits": [
@@ -22,6 +22,30 @@
   {
    "loc": "webauthn/helpers/algorithms.py:69",
    "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/decoded_public_key_to_cryptography.py:79",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/decoded_public_key_to_cryptography.py:85",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/decoded_public_key_to_cryptography.py:87",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "webauthn/helpers/decoded_public_key_to_cryptography.py:89",
+   "algo": "ML-DSA-87",
    "label": "tp",
    "note": ""
   },
@@ -71,5 +95,6 @@
    }
   ],
   "out": 17
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

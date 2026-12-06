@@ -1,0 +1,173 @@
+{
+ "set": "held-out-3",
+ "total": {
+  "hits": 184,
+  "tp": 181,
+  "mislabeled": 3,
+  "fp": 0,
+  "miss": 1,
+  "indirect": 7,
+  "wrapper": 0,
+  "generic": 50,
+  "precision": 1.0,
+  "strict_precision": 0.9836956521739131,
+  "recall": 0.9945945945945946,
+  "recall_incl_indirect": 0.9583333333333334
+ },
+ "by_language": {
+  "go": {
+   "hits": 25,
+   "tp": 25,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 0,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 1.0,
+   "recall_incl_indirect": 1.0
+  },
+  "java": {
+   "hits": 106,
+   "tp": 106,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 1,
+   "indirect": 2,
+   "wrapper": 0,
+   "generic": 5,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 0.9906542056074766,
+   "recall_incl_indirect": 0.9724770642201835
+  },
+  "js": {
+   "hits": 26,
+   "tp": 26,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 5,
+   "wrapper": 0,
+   "generic": 3,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 1.0,
+   "recall_incl_indirect": 0.8387096774193549
+  },
+  "python": {
+   "hits": 27,
+   "tp": 24,
+   "mislabeled": 3,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 42,
+   "precision": 1.0,
+   "strict_precision": 0.8888888888888888,
+   "recall": 1.0,
+   "recall_incl_indirect": 1.0
+  }
+ },
+ "projects": [
+  {
+   "project": "go-webauthn",
+   "language": "go",
+   "hits": 12,
+   "tp": 12,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 0
+  },
+  {
+   "project": "jsch",
+   "language": "java",
+   "hits": 106,
+   "tp": 106,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 1,
+   "indirect": 2,
+   "wrapper": 0,
+   "generic": 5
+  },
+  {
+   "project": "node-jws",
+   "language": "js",
+   "hits": 0,
+   "tp": 0,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 0
+  },
+  {
+   "project": "nodemailer",
+   "language": "js",
+   "hits": 3,
+   "tp": 3,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 0
+  },
+  {
+   "project": "openid-client",
+   "language": "js",
+   "hits": 23,
+   "tp": 23,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 5,
+   "wrapper": 0,
+   "generic": 3
+  },
+  {
+   "project": "python-fido2",
+   "language": "python",
+   "hits": 18,
+   "tp": 15,
+   "mislabeled": 3,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 23
+  },
+  {
+   "project": "sigstore-python",
+   "language": "python",
+   "hits": 9,
+   "tp": 9,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 19
+  },
+  {
+   "project": "smallstep-cli",
+   "language": "go",
+   "hits": 13,
+   "tp": 13,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 0
+  }
+ ]
+}

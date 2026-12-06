@@ -14,7 +14,18 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from .algorithms import Algo, classify_group, classify_public_key, classify_symmetric
+from .algorithms import (
+    Algo,
+    classify_group,
+    classify_public_key,
+    classify_symmetric,
+    dh_unknown,
+    ecdh_unknown,
+    eddsa_unknown,
+    mldsa_unknown,
+    mlkem_unknown,
+    xdh_unknown,
+)
 from .pyscan import scan_python
 
 SKIP_DIRS = {".git", "node_modules", "vendor", ".venv", "venv", "dist", "build", "__pycache__", ".tox", "target"}
@@ -80,14 +91,22 @@ def _java_kpg(m: re.Match) -> Algo:
         return classify_public_key("rsa")
     if alg in ("EC", "ECDSA"):
         return classify_public_key("ec")
-    if alg in ("ED25519", "EDDSA"):
+    if alg == "ED25519":
         return classify_public_key("ed25519")
-    if alg in ("X25519", "XDH", "ECDH"):
-        return classify_group("x25519")
+    if alg == "ED448":
+        return classify_public_key("ed448")
+    if alg == "EDDSA":
+        return eddsa_unknown()
+    if alg in ("X25519", "X448"):
+        return classify_group(alg.lower())
+    if alg == "XDH":
+        return xdh_unknown()
+    if alg == "ECDH":
+        return ecdh_unknown()
     if alg.startswith(("ML-KEM", "ML-DSA")):
         return classify_public_key(alg if alg[-2:].isdigit() else alg + "-768" if "KEM" in alg else alg + "-65")
     if alg in ("DH", "DIFFIEHELLMAN"):
-        return classify_group("DH2048")
+        return dh_unknown()  # the group size is chosen elsewhere; do not guess it
     return classify_public_key(m.group("alg"))
 
 
@@ -99,8 +118,12 @@ def _java_sig(m: re.Match) -> Algo:
         return classify_public_key("rsa")
     if "ECDSA" in alg:
         return classify_public_key("ec")
-    if alg in ("ED25519", "EDDSA"):
+    if alg == "ED25519":
         return classify_public_key("ed25519")
+    if alg == "ED448":
+        return classify_public_key("ed448")
+    if alg == "EDDSA":
+        return eddsa_unknown()
     return classify_public_key(alg)
 
 
@@ -123,6 +146,14 @@ def _js_subtle(m: re.Match) -> Algo:
 
 
 B = r"\s*"
+HPKE_HYBRID = {"MLKEM768X25519": "X25519MLKEM768", "MLKEM768P256": "SecP256r1MLKEM768", "MLKEM1024P384": "SecP384r1MLKEM1024"}
+MODP = {"1": 768, "2": 1024, "5": 1536, "14": 2048, "15": 3072, "16": 4096, "17": 6144, "18": 8192}  # RFC 2409/3526
+JS_OKP = {
+    "ed25519": lambda: classify_public_key("ed25519"),
+    "ed448": lambda: classify_public_key("ed448"),
+    "x25519": lambda: classify_group("x25519"),
+    "x448": lambda: classify_group("x448"),
+}
 RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
     "python": [
         (re.compile(r"hashlib\.(?:md5|new\(\s*['\"]md5['\"])"), _sym("md5")),
@@ -149,17 +180,49 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
     ],
     "go": [
         (re.compile(r"rsa\.GenerateKey\([^,]+," + B + r"(?P<bits>\d+)?"), _rsa),
-        (re.compile(r"ecdsa\.GenerateKey\(" + B + r"elliptic\.(?P<curve>P\d+)\(\)"), _ec()),
+        (re.compile(r"ecdsa\.GenerateKey\(" + B + r"(?:elliptic\.(?P<curve>P\d+)\(\))?"), _ec()),
         (re.compile(r"ecdh\.(?P<curve>P\d+)\(\)"), lambda m: classify_group("secp" + m.group("curve")[1:] + "r1")),
         (re.compile(r"ecdh\.X25519\(\)"), _grp("x25519")),
-        (re.compile(r"ed25519\.GenerateKey\("), _pk("ed25519")),
-        (re.compile(r"\brsa\.(?:SignPKCS1v15|VerifyPKCS1v15|SignPSS|VerifyPSS|EncryptOAEP|DecryptOAEP)\("), _pk("rsa")),
+        (re.compile(r"ed25519\.(?:GenerateKey|NewKeyFromSeed)\("), _pk("ed25519")),
+        (
+            re.compile(
+                r"\brsa\.(?:SignPKCS1v15|VerifyPKCS1v15|SignPSS|VerifyPSS|EncryptOAEP|DecryptOAEP|EncryptPKCS1v15|DecryptPKCS1v15|DecryptPKCS1v15SessionKey)\("
+            ),
+            _pk("rsa"),
+        ),
         (re.compile(r"\becdsa\.(?:Sign|Verify|SignASN1|VerifyASN1)\("), _pk("ec")),
         (re.compile(r"\bed25519\.(?:Sign|Verify)\("), _pk("ed25519")),
         (re.compile(r"\bmd5\.(?:New|Sum)\("), _sym("md5")),
         (re.compile(r"\bsha1\.(?:New|Sum)\("), _sym("sha1")),
-        (re.compile(r"mlkem\.GenerateKey(?P<n>768|1024)\("), lambda m: classify_group("MLKEM" + m.group("n"))),
+        (
+            re.compile(r"mlkem\.(?:GenerateKey|NewEncapsulationKey|NewDecapsulationKey)(?P<n>768|1024)\("),
+            lambda m: classify_group("MLKEM" + m.group("n")),
+        ),
+        (re.compile(r"\bmldsa\.MLDSA(?P<n>44|65|87)\(\)"), lambda m: classify_public_key(f"ML-DSA-{m.group('n')}")),
+        (
+            re.compile(r"\bmldsa\.NewParameters\(" + B + r"mldsa\.MLDSA(?P<n>44|65|87)\b"),
+            lambda m: classify_public_key(f"ML-DSA-{m.group('n')}"),
+        ),
+        (re.compile(r"\bmldsa\.NewVerifier\("), _const(mldsa_unknown)),
+        (re.compile(r"\bxwing\.(?:Encapsulate|Decapsulate|PublicFromSecret|GenerateKey)\("), _grp("X-Wing")),
+        (
+            re.compile(r"\becdsa\.NewParameters\(" + B + r"ecdsa\.NistP(?P<n>256|384|521)\b"),
+            lambda m: classify_public_key("ec", None, f"P-{m.group('n')}"),
+        ),
+        (re.compile(r"\becdsa\.(?:NewSigner|NewVerifier|NewPrivateKey|NewPublicKey)\("), _pk("ec")),
+        (re.compile(r"\bed25519\.(?:NewSigner|NewVerifier|NewPrivateKey|NewPublicKey|NewParameters)\("), _pk("ed25519")),
+        (re.compile(r"\belliptic\.GenerateKey\("), _pk("ec")),
+        (
+            re.compile(
+                r"\bmldsa\.(?:GenerateKey|NewPublicKey|NewPrivateKey|Verify|Sign|NewSigner)\w*\((?!" + B + r"mldsa\.MLDSA\d)"
+            ),
+            _const(mldsa_unknown),
+        ),
         (re.compile(r"tls\.X25519MLKEM768\b"), _grp("X25519MLKEM768")),
+        (
+            re.compile(r"hpke\.(?P<k>MLKEM768X25519|MLKEM768P256|MLKEM1024P384)\(\)"),
+            lambda m: classify_group(HPKE_HYBRID[m.group("k")]),
+        ),
         (re.compile(r"\bdes\.NewTripleDESCipher\("), _sym("3des")),
         (re.compile(r"\bdes\.NewCipher\("), _sym("des")),
         (re.compile(r"\brc4\.NewCipher\("), _sym("rc4")),
@@ -169,7 +232,16 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
         (re.compile(r"KeyAgreement\.getInstance\(" + B + r"\"(?P<alg>[\w-]+)\""), _java_kpg),
         (re.compile(r"Signature\.getInstance\(" + B + r"\"(?P<alg>[\w-]+)\""), _java_sig),
         (re.compile(r"MessageDigest\.getInstance\(" + B + r"\"(?P<alg>MD5|SHA-?1|SHA)\""), _java_digest),
-        (re.compile(r"Cipher\.getInstance\(" + B + r"\"(?:DES|DESede)[/\"]"), _sym("des")),
+        (re.compile(r"Cipher\.getInstance\(" + B + r"\"DESede[/\"]"), _sym("3des")),
+        (re.compile(r"Cipher\.getInstance\(" + B + r"\"DES[/\"]"), _sym("des")),
+        (re.compile(r"new MLKEMKeyPairGenerator\("), _const(mlkem_unknown)),
+        (re.compile(r"MLKEMParameters\.ml_kem_(?P<n>512|768|1024)\b"), lambda m: classify_group(f"MLKEM{m.group('n')}")),
+        (re.compile(r"MLDSAParameters\.ml_dsa_(?P<n>44|65|87)\b"), lambda m: classify_public_key(f"ML-DSA-{m.group('n')}")),
+        (re.compile(r"new MLDSASigner\("), _const(mldsa_unknown)),
+        (
+            re.compile(r"\bKEM\.getInstance\(" + B + r"\"ML-KEM(?:-(?P<n>512|768|1024))?\""),
+            lambda m: classify_group(f"MLKEM{m.group('n')}") if m.group("n") else mlkem_unknown(),
+        ),
         (re.compile(r"Cipher\.getInstance\(" + B + r"\"RC4[/\"]"), _sym("rc4")),
     ],
     "js": [
@@ -185,7 +257,21 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
             ),
             _ec(),
         ),
-        (re.compile(r"generateKeyPair(?:Sync)?\(" + B + r"['\"]ed25519['\"]"), _pk("ed25519")),
+        (
+            re.compile(r"generateKeyPair(?:Sync)?\(" + B + r"['\"](?P<k>ed25519|ed448|x25519|x448)['\"]"),
+            lambda m: JS_OKP[m.group("k")](),
+        ),
+        (re.compile(r"createDiffieHellman\("), _const(dh_unknown)),
+        (
+            re.compile(r"create(?:Sign|Verify)\(" + B + r"\(?" + B + r"['\"](?P<f>rsa|ecdsa|dsa)[-'\"]", re.I),
+            lambda m: {"rsa": classify_public_key("rsa"), "ecdsa": classify_public_key("ec", None, "unknown")}.get(
+                m.group("f").lower(), classify_public_key("dsa")
+            ),
+        ),
+        (
+            re.compile(r"createDiffieHellmanGroup\(" + B + r"(?:['\"]modp(?P<n>\d+)['\"])?"),
+            lambda m: classify_group(f"DH{MODP[m.group('n')]}") if m.group("n") in MODP else dh_unknown(),
+        ),
         (re.compile(r"createHash\(" + B + r"['\"]md5['\"]"), _sym("md5")),
         (re.compile(r"createHash\(" + B + r"['\"]sha1['\"]"), _sym("sha1")),
         (re.compile(r"createECDH\(" + B + r"['\"](?P<curve>[\w-]+)['\"]"), lambda m: classify_group(m.group("curve"))),
@@ -217,8 +303,98 @@ RULES: dict[str, list[tuple[re.Pattern[str], Builder]]] = {
 }
 
 COMMENT = {"python": "#", "go": "//", "java": "//", "js": "//"}
+# Go rules never need string contents, so they are blanked before matching (an error message that names
+# "ed25519.GenerateKey()" is not a call). Java and JS rules read algorithm names from strings, so not there.
+_GO_STRING = re.compile(r'"(?:[^"\\\n]|\\.)*"|`[^`]*`')
 # Python 3.9+ hashlib flag: the caller declares the hash is not used for security (checksums, cache keys)
 NON_SECURITY = re.compile(r"usedforsecurity\s*=\s*False")
+
+
+# B11: an algorithm named only as a string literal ("SHA1withRSA", 'TripleDES') is evidence too, but weaker:
+# the string may feed a wrapper or a lookup table, so these usages are "inferred". Only exact literals count
+# (not "RSA keys are fine"), and only on lines with no direct hit.
+LITERAL_RE = {
+    "java": re.compile(r'"((?:[^"\\\n]|\\.){1,48})"'),
+    "js": re.compile(r"""['"]((?:[^'"\\\n]|\\.){1,48})['"]"""),
+}
+_COMPOSITE = re.compile(r"(sha\d*|md5)with(rsa|ecdsa|dsa)(?:andmgf1|/pss|encryption)?", re.I)
+_LIT_ALL = {
+    "md5": lambda: classify_symmetric("md5"),
+    "md4": lambda: classify_symmetric("md4"),
+    "sha1": lambda: classify_symmetric("sha1"),
+    "sha-1": lambda: classify_symmetric("sha1"),
+    "des": lambda: classify_symmetric("des"),
+    "des-cbc": lambda: classify_symmetric("des"),
+    "desede": lambda: classify_symmetric("3des"),
+    "tripledes": lambda: classify_symmetric("3des"),
+    "3des": lambda: classify_symmetric("3des"),
+    "des-ede3": lambda: classify_symmetric("3des"),
+    "des-ede3-cbc": lambda: classify_symmetric("3des"),
+    "rc4": lambda: classify_symmetric("rc4"),
+    "arc4": lambda: classify_symmetric("rc4"),
+    "arcfour": lambda: classify_symmetric("rc4"),
+    "ed25519": lambda: classify_public_key("ed25519"),
+    "eddsa": eddsa_unknown,
+    "ed448": lambda: classify_public_key("ed448"),
+    "x25519": lambda: classify_group("x25519"),
+    "x448": lambda: classify_group("x448"),
+    **{f"ml-kem-{n}": (lambda n=n: classify_group(f"MLKEM{n}")) for n in (512, 768, 1024)},
+    **{f"mlkem{n}": (lambda n=n: classify_group(f"MLKEM{n}")) for n in (512, 768, 1024)},
+    "ml-kem": mlkem_unknown,
+    "ml-dsa": mldsa_unknown,
+    # SSH hybrid key-exchange names (draft-ietf-sshm-mlkem-hybrid-kex)
+    "mlkem768x25519-sha256": lambda: classify_group("X25519MLKEM768"),
+    "mlkem768nistp256-sha256": lambda: classify_group("SecP256r1MLKEM768"),
+    "mlkem1024nistp384-sha384": lambda: classify_group("SecP384r1MLKEM1024"),
+    **{f"ml-dsa-{n}": (lambda n=n: classify_public_key(f"ML-DSA-{n}")) for n in (44, 65, 87)},
+}
+_ASYMMETRIC_NAMES = {"ed25519", "eddsa", "ed448", "x25519", "x448"}
+_LIT_LANG = {
+    "java": {
+        "rsa": lambda: classify_public_key("rsa"),
+        "dsa": lambda: classify_public_key("dsa"),
+        "dh": dh_unknown,
+        "diffiehellman": dh_unknown,
+        "ecdh": ecdh_unknown,
+        "xdh": xdh_unknown,
+    },
+    "js": {
+        "rsassa-pkcs1-v1_5": lambda: classify_public_key("rsa"),
+        "rsa-pss": lambda: classify_public_key("rsa"),
+        "rsa-oaep": lambda: classify_public_key("rsa"),
+        "ecdsa": lambda: classify_public_key("ec", None, "unknown"),
+        "ecdh": ecdh_unknown,
+    },
+}
+
+
+def classify_literal(text: str, language: str) -> Algo | None:
+    """The algorithm an exact string literal names, or None."""
+    t = text.strip().lower()
+    m = _COMPOSITE.fullmatch(t)
+    if m:
+        if m.group(1) in ("sha1", "sha", "md5"):
+            return classify_symmetric("md5" if m.group(1) == "md5" else "sha1")
+        if m.group(2) == "rsa":
+            return classify_public_key("rsa")
+        if m.group(2) == "ecdsa":
+            return classify_public_key("ec", None, "unknown")
+        return classify_public_key("dsa")
+    if language == "python" and t in _ASYMMETRIC_NAMES:
+        return None  # in Python these are mostly JWK/COSE identifiers in parsing code, not algorithm choices
+    build = _LIT_ALL.get(t) or _LIT_LANG.get(language, {}).get(t)
+    return build() if build else None
+
+
+def literal_usages(literals: list[str], language: str, path: str, line: int) -> list[Usage]:
+    """Inferred usages for the algorithm-name literals on one line (one per algorithm)."""
+    out, seen = [], set()
+    for lit in literals:
+        algo = classify_literal(lit, language)
+        if algo and algo.name not in seen:
+            seen.add(algo.name)
+            out.append(Usage(path, line, language, f'"{lit}"', algo, "algorithm named in a string literal", "inferred"))
+    return out
 
 
 def iter_files(root: Path) -> Iterator[tuple[Path, str]]:
@@ -243,10 +419,17 @@ def scan_text(text: str, language: str, path: str = "<memory>") -> list[Usage]:
     for lineno, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith((marker, "*", "/*")):
             continue
-        hits = [(m.start(), m, build) for pattern, build in RULES[language] for m in pattern.finditer(line)]
+        target = (
+            _GO_STRING.sub(lambda m: m.group(0)[0] + " " * (len(m.group(0)) - 2) + m.group(0)[-1], line)
+            if language == "go"
+            else line
+        )
+        hits = [(m.start(), m, build) for pattern, build in RULES[language] for m in pattern.finditer(target)]
         note = "usedforsecurity=False" if language == "python" and NON_SECURITY.search(line) else ""
         for _, m, build in sorted(hits, key=lambda h: h[0]):
             found.append(Usage(path, lineno, language, m.group(0).strip()[:120], build(m), note))
+        if not hits and language in LITERAL_RE:
+            found.extend(literal_usages(LITERAL_RE[language].findall(line), language, path, lineno))
     return found
 
 

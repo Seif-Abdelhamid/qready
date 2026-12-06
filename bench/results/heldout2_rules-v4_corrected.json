@@ -1,0 +1,11 @@
+{
+ "note": "Correction (2026-12-06): the held-out-2 audit grep did not search for ML-DSA (Go crypto/mldsa, pyca mldsa) or EdDSA/XDH from_public_bytes loaders. Reviewing rules v6 output found 22 such call sites that v4 missed (go-jose 16, py_webauthn 4, asyncssh 2). They are added as misses here; precision is unchanged.",
+ "added_misses": 22,
+ "recall": 0.6936936936936937,
+ "recall_incl_indirect": 0.5620437956204379,
+ "precision": 0.9746835443037974,
+ "strict_precision": 0.9367088607594937,
+ "found": 77,
+ "miss": 34,
+ "indirect": 26
+}

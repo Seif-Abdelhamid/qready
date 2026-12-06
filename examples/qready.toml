@@ -1,0 +1,12 @@
+# qready policy example: qready scan --code src --policy examples/qready.toml --fail-on P1
+[policy]
+name = "example-org"
+disallowed = ["3DES", "RC4", "DES", "MD5"]   # always P0 here, whatever qready's default priority
+min_rsa_bits = 3072                           # RSA keys with a known smaller size become P0
+
+[[exception]]
+asset = "SHA-1"
+location = "legacy/git_ids.py:*"
+reason = "SHA-1 identifies git objects; not used for signatures or integrity against an attacker"
+owner = "platform-team"
+expires = 2027-06-30

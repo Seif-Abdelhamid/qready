@@ -1,6 +1,6 @@
 # qready crypto inventory
 
-Generated 2026-12-06 08:50 UTC. Scope: 5 TLS endpoints, 19 source call sites, 23 certificate files, 3 HSM keys. Transition dates from NIST IR 8547 (final, Oct 2026); categories from FIPS 203/204/205.
+Generated 2026-12-06 11:04 UTC. Scope: 5 TLS endpoints, 19 source call sites, 23 certificate files, 3 HSM keys, 7 dependency manifests. Transition dates from NIST IR 8547 (final, Oct 2026); categories from FIPS 203/204/205.
 
 Confidence: _confirmed_ = observed directly or resolved through an import; _pattern_ = name match without import resolution; _inferred_ = algorithm deduced from context.
 
@@ -9,7 +9,7 @@ Confidence: _confirmed_ = observed directly or resolved through an import; _patt
 | P0: fix now (broken or failing today) | 9 |
 | P1: key exchange (harvest-now-decrypt-later exposure) | 5 |
 | P2: signatures and long-lived keys | 22 |
-| P3: quantum-safe or tracked | 10 |
+| P3: quantum-safe or tracked | 23 |
 
 ## P0: fix now (broken or failing today)
 
@@ -69,6 +69,19 @@ Confidence: _confirmed_ = observed directly or resolved through an import; _patt
 | code | `Signer.java:9` | ML-DSA-65 | post-quantum signature (KeyPairGenerator.getInstance("ML-DSA-65") | pattern | FIPS 204 |
 | code | `tls.go:17` | ML-KEM-768 | post-quantum kem (mlkem.GenerateKey768() | pattern | FIPS 203 |
 | code | `tls.go:18` | X25519MLKEM768 | post-quantum kem (tls.X25519MLKEM768) | pattern | hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker |
+| deps | `go/go.mod` | github.com/cloudflare/circl | github.com/cloudflare/circl v1.6.1: post-quantum library (ML-KEM/ML-DSA or similar) | confirmed |  |
+| deps | `go/go.mod` | go | go 1.23: no post-quantum algorithms in this version; upgrade: Go >= 1.24 has crypto/mlkem (ML-KEM) | confirmed |  |
+| deps | `java/build.gradle` | org.bouncycastle:bcpkix-jdk18on | org.bouncycastle:bcpkix-jdk18on 1.80: Bouncy Castle >= 1.79 has ML-KEM, ML-DSA and SLH-DSA | confirmed |  |
+| deps | `java/pom.xml` | java | java 21: no post-quantum algorithms in this version; upgrade: Java >= 24 has ML-KEM and ML-DSA in the JDK (JEP 496/497) | confirmed |  |
+| deps | `java/pom.xml` | org.bouncycastle:bcprov-jdk18on | org.bouncycastle:bcprov-jdk18on 1.78.1: no post-quantum algorithms in this version; upgrade: Bouncy Castle >= 1.79 has ML-KEM, ML-DSA and SLH-DSA | confirmed |  |
+| deps | `node/package-lock.json` | @noble/post-quantum | @noble/post-quantum 0.4.1: post-quantum library (ML-KEM/ML-DSA or similar) | confirmed |  |
+| deps | `node/package-lock.json` | node-forge | node-forge 1.3.1: no post-quantum algorithms in this version; pure-JS RSA/ECC; no ML-KEM/ML-DSA | confirmed |  |
+| deps | `node/package.json` | @noble/post-quantum | @noble/post-quantum 0.4.1: post-quantum library (ML-KEM/ML-DSA or similar) | confirmed |  |
+| deps | `node/package.json` | node | node >=22: engines is a range; WebCrypto ML-KEM/ML-DSA needs Node.js >= 24.7.0 | pattern |  |
+| deps | `node/package.json` | node-forge | node-forge 1.3.1: no post-quantum algorithms in this version; pure-JS RSA/ECC; no ML-KEM/ML-DSA | confirmed |  |
+| deps | `py/pyproject.toml` | cryptography | cryptography: version not pinned; cryptography >= 49 has ML-KEM/ML-DSA with OpenSSL >= 3.5 (47-48 only in AWS-LC/BoringSSL builds) | pattern |  |
+| deps | `py/requirements.txt` | cryptography | cryptography 46.0.1: no post-quantum algorithms in this version; upgrade: cryptography >= 49 has ML-KEM/ML-DSA with OpenSSL >= 3.5 (47-48 only in AWS-LC/BoringSSL builds) | confirmed |  |
+| deps | `py/requirements.txt` | oqs | oqs 0.10.0: post-quantum library (ML-KEM/ML-DSA or similar) | confirmed |  |
 | file | `pqc-int.pem (+1 more: pqc.lab.chain.pem#1)` | cert CN=pqc-int,O=qready lab | ML-DSA-65 key (quantum-safe) | confirmed | FIPS 204 |
 | file | `pqc-root.pem` | cert CN=pqc-root,O=qready lab | ML-DSA-87 key (quantum-safe) | confirmed | FIPS 204 |
 | file | `pqc.lab.chain.pem (+1 more: pqc.lab.pem)` | cert CN=pqc.lab,O=qready lab | ML-DSA-65 key (quantum-safe) | confirmed | FIPS 204 |

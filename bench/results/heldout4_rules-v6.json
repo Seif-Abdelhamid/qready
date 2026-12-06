@@ -1,0 +1,149 @@
+{
+ "set": "held-out-4",
+ "total": {
+  "hits": 174,
+  "tp": 163,
+  "mislabeled": 7,
+  "fp": 4,
+  "miss": 28,
+  "indirect": 7,
+  "wrapper": 0,
+  "generic": 70,
+  "precision": 0.9770114942528736,
+  "strict_precision": 0.9367816091954023,
+  "recall": 0.8585858585858586,
+  "recall_incl_indirect": 0.8292682926829268
+ },
+ "by_language": {
+  "python": {
+   "hits": 40,
+   "tp": 39,
+   "mislabeled": 1,
+   "fp": 0,
+   "miss": 2,
+   "indirect": 1,
+   "wrapper": 0,
+   "generic": 37,
+   "precision": 1.0,
+   "strict_precision": 0.975,
+   "recall": 0.9523809523809523,
+   "recall_incl_indirect": 0.9302325581395349
+  },
+  "js": {
+   "hits": 61,
+   "tp": 61,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 4,
+   "wrapper": 0,
+   "generic": 16,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 1.0,
+   "recall_incl_indirect": 0.9384615384615385
+  },
+  "go": {
+   "hits": 67,
+   "tp": 57,
+   "mislabeled": 6,
+   "fp": 4,
+   "miss": 25,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 3,
+   "precision": 0.9402985074626866,
+   "strict_precision": 0.8507462686567164,
+   "recall": 0.7159090909090909,
+   "recall_incl_indirect": 0.7159090909090909
+  },
+  "java": {
+   "hits": 6,
+   "tp": 6,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 1,
+   "indirect": 2,
+   "wrapper": 0,
+   "generic": 14,
+   "precision": 1.0,
+   "strict_precision": 1.0,
+   "recall": 0.8571428571428571,
+   "recall_incl_indirect": 0.6666666666666666
+  }
+ },
+ "projects": [
+  {
+   "project": "joserfc",
+   "language": "python",
+   "hits": 13,
+   "tp": 13,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 1,
+   "wrapper": 0,
+   "generic": 24
+  },
+  {
+   "project": "oauth4webapi",
+   "language": "js",
+   "hits": 61,
+   "tp": 61,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 0,
+   "indirect": 4,
+   "wrapper": 0,
+   "generic": 16
+  },
+  {
+   "project": "sigstore-go",
+   "language": "go",
+   "hits": 8,
+   "tp": 5,
+   "mislabeled": 0,
+   "fp": 3,
+   "miss": 0,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 0
+  },
+  {
+   "project": "smbj",
+   "language": "java",
+   "hits": 6,
+   "tp": 6,
+   "mislabeled": 0,
+   "fp": 0,
+   "miss": 1,
+   "indirect": 2,
+   "wrapper": 0,
+   "generic": 14
+  },
+  {
+   "project": "tink-go",
+   "language": "go",
+   "hits": 59,
+   "tp": 52,
+   "mislabeled": 6,
+   "fp": 1,
+   "miss": 25,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 3
+  },
+  {
+   "project": "yubikey-manager",
+   "language": "python",
+   "hits": 27,
+   "tp": 26,
+   "mislabeled": 1,
+   "fp": 0,
+   "miss": 2,
+   "indirect": 0,
+   "wrapper": 0,
+   "generic": 13
+  }
+ ]
+}

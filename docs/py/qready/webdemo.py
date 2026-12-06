@@ -10,24 +10,14 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 
-from .algorithms import BROKEN, HYBRID, SAFE, VULNERABLE, Algo, classify_public_key, classify_signature
+from .algorithms import BROKEN, HYBRID, PQ_OIDS, SAFE, VULNERABLE, Algo, classify_public_key, classify_signature
 from .cbom import CbomBuilder
 from .certs import Certificate, split_pem
 from .codescan import scan_text
 from .findings import code_findings, file_findings, sort_findings
 
 # NIST CSOR OIDs (FIPS 204 / FIPS 205), as listed by OpenSSL 3.5 `openssl list -signature-algorithms`
-PQ_OIDS = {
-    "2.16.840.1.101.3.4.3.17": "ML-DSA-44",
-    "2.16.840.1.101.3.4.3.18": "ML-DSA-65",
-    "2.16.840.1.101.3.4.3.19": "ML-DSA-87",
-    "2.16.840.1.101.3.4.3.20": "SLH-DSA-SHA2-128s",
-    "2.16.840.1.101.3.4.3.21": "SLH-DSA-SHA2-128f",
-    "2.16.840.1.101.3.4.3.22": "SLH-DSA-SHA2-192s",
-    "2.16.840.1.101.3.4.3.23": "SLH-DSA-SHA2-192f",
-    "2.16.840.1.101.3.4.3.24": "SLH-DSA-SHA2-256s",
-    "2.16.840.1.101.3.4.3.25": "SLH-DSA-SHA2-256f",
-}
+# shared with the CLI catalogue (qready.algorithms)
 
 PLAIN = {
     VULNERABLE: "Uses cryptography a large quantum computer (or a new attack) could break. Plan to replace it.",
@@ -116,6 +106,17 @@ def _to_certificate(cert) -> Certificate:
         is_ca = False
     subject = cert.subject.rfc4514_string()
     issuer = cert.issuer.rfc4514_string()
+    extras = {}
+    for oid, key, attr in (
+        (ExtensionOID.SUBJECT_KEY_IDENTIFIER, "ski", "digest"),
+        (ExtensionOID.AUTHORITY_KEY_IDENTIFIER, "aki", "key_identifier"),
+    ):
+        try:
+            value = getattr(cert.extensions.get_extension_for_oid(oid).value, attr)
+        except Exception:
+            value = None
+        if value:
+            extras[key] = value.hex()
     return Certificate(
         subject=subject,
         issuer=issuer,
@@ -127,6 +128,7 @@ def _to_certificate(cert) -> Certificate:
         signature=_sig_algo(cert),
         self_signed=subject == issuer,
         is_ca=is_ca,
+        extras=extras,
     )
 
 

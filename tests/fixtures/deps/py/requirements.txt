@@ -1,0 +1,5 @@
+# app requirements
+cryptography==46.0.1
+pyjwt[crypto]>=2.8
+requests==2.32.3
+oqs==0.10.0

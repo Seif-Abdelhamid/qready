@@ -19,10 +19,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+PAGES = {
+    "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
+    "dashboard.html": ("assets/dashboard.js", "assets/dashboard.css", "assets/style.css"),
+}
+LAB = {"lab-findings.json": "reports/lab-findings.json", "lab-cbom.json": "reports/lab-cbom.json"}
 SAMPLES = {
     "cert-classic.pem": "tests/fixtures/classic.chain.pem",
     "cert-pqc.pem": "tests/fixtures/pqc.lab.pem",
     "cert-legacy.pem": "tests/fixtures/legacy-1024.pem",
+    "cert-p256-chain.pem": "tests/fixtures/p256-chain.pem",
     "code-python.py": "tests/fixtures/code/payments.py",
     "code-go.go": "tests/fixtures/code/tls.go",
     "code-java.java": "tests/fixtures/code/Signer.java",
@@ -31,13 +37,14 @@ SAMPLES = {
 
 
 def _stamp_assets() -> None:
-    """Point index.html at assets/<file>?v=<content hash> so a cached page never pairs with a newer script."""
-    index = DOCS / "index.html"
-    html = index.read_text()
-    for asset in ("assets/app.js", "assets/style.css", "assets/globe.js"):
-        digest = hashlib.sha256((DOCS / asset).read_bytes()).hexdigest()[:16]
-        html = re.sub(re.escape(asset) + r'(\?v=[0-9a-f]*)?"', f'{asset}?v={digest}"', html)
-    index.write_text(html)
+    """Point each page at assets/<file>?v=<content hash> so a cached page never pairs with a newer script."""
+    for page, assets in PAGES.items():
+        index = DOCS / page
+        html = index.read_text()
+        for asset in assets:
+            digest = hashlib.sha256((DOCS / asset).read_bytes()).hexdigest()[:16]
+            html = re.sub(re.escape(asset) + r'(\?v=[0-9a-f]*)?"', f'{asset}?v={digest}"', html)
+        index.write_text(html)
 
 
 def build(data: dict[str, Path | None]) -> None:
@@ -59,6 +66,9 @@ def build(data: dict[str, Path | None]) -> None:
     for dst, src in SAMPLES.items():
         shutil.copy2(ROOT / src, DOCS / "samples" / dst)
     (DOCS / "data").mkdir(exist_ok=True)
+    for dst, src in LAB.items():  # the dashboard's default dataset: the committed lab scan (lab/demo.sh)
+        if (ROOT / src).exists():
+            shutil.copy2(ROOT / src, DOCS / "data" / dst)
     for name, src in data.items():
         if src:
             shutil.copy2(src, DOCS / "data" / f"{name}.json")

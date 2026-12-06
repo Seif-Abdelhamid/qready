@@ -93,15 +93,16 @@ build.
 | B1  | Python AST scanner (stdlib `ast`): aliases, multi-line calls, constant key sizes, strings ignored                           | **done** | Same or better precision on bench; recovers key sizes lost to multi-line calls in paramiko/jwcrypto; 0 matches inside strings/docstrings in a new fixture |
 | B2  | `confidence` on usages, findings and CBOM (`confirmed` / `inferred`, with reason)                                           | **done** | Every finding carries it; regex-only algorithm guesses (e.g. `padding.PSS` → RSA) are `inferred`                                                          |
 | B3  | Larger benchmark: ≥15 pinned projects, Java and JS included, separate dev and held-out sets, labels committed as JSON       | **done** | `bench/labels/*.json` plus a script that computes precision and recall from them mechanically (no hand math)                                              |
-| B4  | Chain awareness: AKI/SKI linking; flag leaf certs whose issuer is a P-256 CA when the CA is only identified by AKI          | next  | Lab fixture with a P-256 intermediate; finding on the leaf                                                                                                |
-| B5  | Dependency manifests (requirements, pyproject, package-lock, go.mod, Maven/Gradle) → crypto libraries + PQ-capable versions | next  | Fixture manifests; CBOM `components` of type library with `dependencies`                                                                                  |
-| B6  | Policy file (`qready.toml`): approved/deprecated algorithms, dates, exceptions with expiry                                  | next  | Policy changes the plan deterministically; exception without expiry rejected                                                                              |
+| B4  | Chain awareness: AKI/SKI linking; flag leaf certs whose issuer is a P-256 CA when the CA is only identified by AKI          | **done** | Lab fixture with a P-256 intermediate; finding on the leaf                                                                                                |
+| B5  | Dependency manifests (requirements, pyproject, package-lock, go.mod, Maven/Gradle) → crypto libraries + PQ-capable versions | **done** | Fixture manifests; CBOM `components` of type library with `dependencies`                                                                                  |
+| B6  | Policy file (`qready.toml`): approved/deprecated algorithms, dates, exceptions with expiry                                  | **done** | Policy changes the plan deterministically; exception without expiry rejected                                                                              |
 | B7  | Hands-on comparison vs CBOMkit (sonar-cryptography) and sslscan on the B3 corpus                                            | next  | Table of measured differences, reproducible script                                                                                                        |
-| B8  | First migration recipe: TLS config (nginx/OpenSSL) to offer `X25519MLKEM768` first, validated in the lab before and after   | next  | Patch generated for a lab nginx config; lab test shows PQ negotiated after and classical clients still connect                                            |
-| B9  | GitHub Action (composite) running `qready scan --fail-on` and uploading the CBOM                                            | next  | Example workflow in README; used in qready's own CI                                                                                                       |
-| B10 | Static dashboard on GitHub Pages fed by scan JSON; scheduled scans in Actions; Claude-assisted patch proposals behind a provider interface | next | Dashboard renders only real scan output; AI patches always pass deterministic checks and lab validation before a PR; no secrets in prompts (tested) |
-| B11 | Algorithm-name string literals as evidence (`"SHA1withRSA"`, `"MD5"`, `ARC4`/`TripleDES` tables), with `inferred` confidence | now | Recovers the 26 "indirect" items in held-out-2 without new false positives on the dev set; measured on a fresh held-out-3 |
-| B12 | Go/JS API gaps from held-out-2: `rsa.EncryptPKCS1v15`, `DecryptPKCS1v15SessionKey`, `ed25519.NewKeyFromSeed`, `ecdsa.GenerateKey` with a variable curve, `hpke.MLKEM768X25519`/`MLKEM768P256` (PQ), Node `generateKeyPair('x25519')`, `createDiffieHellman(Group)` | now | All 12 held-out-2 misses found; held-out-2 then re-labelled as dev; held-out-3 pinned first |
+| B8  | First migration recipe: TLS config (nginx/OpenSSL) to offer `X25519MLKEM768` first, validated in the lab before and after   | **done** | Patch generated for a lab nginx config; lab test shows PQ negotiated after and classical clients still connect                                            |
+| B9  | GitHub Action (composite) running `qready scan --fail-on` and uploading the CBOM                                            | **done** | Example workflow in README; used in qready's own CI                                                                                                       |
+| B10 | Static dashboard on GitHub Pages fed by scan JSON; scheduled scans in Actions; Claude-assisted patch proposals behind a provider interface | **done (a-c)** | Dashboard renders only real scan output; AI patches always pass deterministic checks and lab validation before a PR; no secrets in prompts (tested) |
+| B11 | Algorithm-name string literals as evidence (`"SHA1withRSA"`, `"MD5"`, `ARC4`/`TripleDES` tables), with `inferred` confidence | **done** | Recovers the 26 "indirect" items in held-out-2 without new false positives on the dev set; measured on a fresh held-out-3 |
+| B12 | Go/JS API gaps from held-out-2: `rsa.EncryptPKCS1v15`, `DecryptPKCS1v15SessionKey`, `ed25519.NewKeyFromSeed`, `ecdsa.GenerateKey` with a variable curve, `hpke.MLKEM768X25519`/`MLKEM768P256` (PQ), Node `generateKeyPair('x25519')`, `createDiffieHellman(Group)` | **done** | All 12 held-out-2 misses found; held-out-2 then re-labelled as dev; held-out-3 pinned first |
+| B13 | Rules v7 from held-out-4: X-Wing, Tink's own `ecdsa`/`ed25519`/`mldsa` packages, MD4 in the catalogue, pyca `algorithms.TripleDES`/`ARC4`, skip string contents in Go/JS patterns, no duplicate ML-DSA report, `elliptic.GenerateKey` | **done (dev)** | Precision fixes verified on dev sets; recall claims only from a fresh held-out-5 |
 
 ## 7. Smallest meaningful end-to-end migration demo
 
@@ -146,3 +147,34 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
 - **2026-12-06, B3 done.** Held-out-2: 10 unseen projects, rules frozen first, every hit labelled, audit grep
   for misses, labels committed (`bench/labels/`), `bench/evaluate.py` recomputes them. Precision 97.5% (strict
   93.7%), recall 86.5%, recall including indirect 67.0%, 97 generic calls reported. Findings became B11 and B12.
+- **2026-12-06, B11 + B12 done (rules v5), then v6.** Held-out-3 (v5): precision 100%, recall 86.5%, incl.
+  indirect 79.9%. Held-out-4 (v6): precision 97.7%, recall 85.9%, incl. indirect 82.9%. Held-out-2's v4 recall
+  was corrected from 86.5% to 69.4% after a broader audit. B13 lists the next gaps.
+- **2026-12-06, B13 done as rules v7** (development numbers only, see `bench/RESULTS.md`). The next accuracy
+  claim needs a fresh held-out-5.
+- **2026-12-06, B9 done.** Composite GitHub Action (`action.yml`): inputs passed as environment variables (no
+  shell injection), CBOM and report artifacts, job summary, `fail-on` gate. qready's own CI runs it both ways
+  (inventory, and a gate that must trip on the planted P0 fixtures). The catalogue also maps NIST PQ OIDs, so an
+  OpenSSL older than 3.5 still classifies ML-DSA, SLH-DSA and ML-KEM keys.
+- **2026-12-06, B6 done.** `qready/policy.py`: `qready.toml` with disallowed algorithms, a minimum RSA size, and
+  exceptions that require reason, owner and expiry (expired exceptions raise a P0). `--json` output.
+- **2026-12-06, B4 done.** Subject/Authority Key Identifiers parsed (CLI and demo). A leaf whose issuing CA in
+  the same scan has a P-256 key gets its own P0 (an unknown issuer is never guessed). The CBOM records
+  certificate → issuer `dependencies`. The demo has a "Chain to a P-256 CA" sample.
+- **2026-12-06, B8 done (first end-to-end migration).** `qready migrate tls-groups --nginx`: a deterministic,
+  one-directive-per-line diff with rationale, prerequisites, validation and rollback; `--write` keeps a `.bak`;
+  `--plan` saves JSON evidence. Lab: before/after handshakes with OpenSSL (local) and a real nginx reload (CI
+  Debian 13 job). Not yet automated: opening a pull request on a target repository (needs the GitHub App, B10).
+- **2026-12-06, B5 done.** `qready/deps.py`: crypto libraries and runtimes from eight manifest types, PQ-capable
+  version thresholds checked against each project's release notes (Go `crypto/mldsa`'s first release was unclear,
+  so it is not encoded), CycloneDX `library` components with purls, `--deps` and an Action input.
+- **2026-12-06, B10a done: finding lifecycle and PR guard.** `qready diff` (new / resolved / priority changed /
+  unchanged, numbers ignored in identity) with `--fail-on-new` as a regression gate; README shows the PR workflow.
+- **2026-12-06, B10b done: dashboard** (`docs/dashboard.html`, GitHub Pages). Loads any `qready scan --json` +
+  CBOM in the browser (never uploaded); defaults to the committed lab scan. KPIs, filterable findings, algorithms,
+  certificate chains from CBOM `dependencies`, crypto libraries. All values escaped.
+- **2026-12-06, B10c done: AI-suggested fixes.** `qready/ai.py` + `qready suggest`: minimal redacted context,
+  code marked untrusted, single-file unified diff only, validated by applying to a temp copy and re-scanning
+  (finding gone, no new P0/P1). Anthropic Messages API (`claude-opus-5-5`) only with `ANTHROPIC_API_KEY`; tests use
+  a fake provider (no paid calls were made). Still open: a GitHub App that opens PRs, scheduled scanning in a
+  target repository's own workflow (documented in the README), held-out-5 for rules v7.

@@ -1,0 +1,242 @@
+{
+ "project": "python-fido2",
+ "repo": "Yubico/python-fido2",
+ "tag": "2.2.1",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "fido2/arkg.py:262",
+   "algo": "ECDSA",
+   "label": "tp-mislabeled",
+   "note": "EC key derivation for ARKG reported as ECDSA"
+  },
+  {
+   "loc": "fido2/arkg.py:296",
+   "algo": "ECDSA",
+   "label": "tp-mislabeled",
+   "note": "EC key derivation for ARKG reported as ECDSA"
+  },
+  {
+   "loc": "fido2/arkg.py:319",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:156",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:196",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:227",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:256",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:275",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:294",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:323",
+   "algo": "Ed448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:342",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:347",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:365",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:476",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:496",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/cose.py:516",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "fido2/ctap2/pin.py:113",
+   "algo": "ECDSA-P-256",
+   "label": "tp-mislabeled",
+   "note": "EC key generated for ECDH (PIN protocol) reported as ECDSA"
+  },
+  {
+   "loc": "fido2/ctap2/pin.py:126",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "examples/acr122usam.py:304",
+    "text": "reg.verify(appid, chal)",
+    "note": ""
+   },
+   {
+    "loc": "examples/acr122usam.py:309",
+    "text": "res = auth.verify(appid, chal, reg.public_key)",
+    "note": ""
+   },
+   {
+    "loc": "examples/sign_arkg.py:147",
+    "text": "pk2.verify(message, websafe_decode(signature))",
+    "note": ""
+   },
+   {
+    "loc": "examples/u2f_nfc.py:30",
+    "text": "reg.verify(appid, chal)",
+    "note": ""
+   },
+   {
+    "loc": "examples/u2f_nfc.py:37",
+    "text": "res = auth.verify(appid, chal, reg.public_key)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/cose.py:272",
+    "text": ").verify(",
+    "note": ""
+   },
+   {
+    "loc": "fido2/cose.py:477",
+    "text": "pk.verify(signature, message)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/cose.py:497",
+    "text": "pk.verify(signature, message)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/cose.py:517",
+    "text": "pk.verify(signature, message)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap1.py:171",
+    "text": "ES256.from_ctap1(public_key).verify(m, self.signature)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/mds3.py:522",
+    "text": "public_key.verify(message, signature)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/server.py:371",
+    "text": "cred.public_key.verify(auth_data + client_data.hash, signature)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/base.py:196",
+    "text": "public_key.verify(self.auth_data + client_param, self.signature)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/extensions.py:302",
+    "text": "salt_enc = pin_protocol.encrypt(shared_secret, salts[0] + salts[1])",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/extensions.py:320",
+    "text": "pin_protocol.decrypt(shared_secret, value)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/extensions.py:353",
+    "text": "salt_enc = pin_protocol.encrypt(shared_secret, salts[0] + salts[1])",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/extensions.py:369",
+    "text": "pin_protocol.decrypt(shared_secret, value) if value else None",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/pin.py:305",
+    "text": "pin_hash_enc = self.protocol.encrypt(shared_secret, pin_hash)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/pin.py:326",
+    "text": "self.protocol.decrypt(shared_secret, pin_token_enc)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/pin.py:365",
+    "text": "self.protocol.decrypt(shared_secret, pin_token_enc)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/pin.py:404",
+    "text": "pin_enc = self.protocol.encrypt(shared_secret, _pad_pin(pin))",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/pin.py:430",
+    "text": "pin_hash_enc = self.protocol.encrypt(shared_secret, pin_hash)",
+    "note": ""
+   },
+   {
+    "loc": "fido2/ctap2/pin.py:431",
+    "text": "new_pin_enc = self.protocol.encrypt(shared_secret, _pad_pin(new_pin))",
+    "note": ""
+   }
+  ],
+  "out": 12
+ }
+}

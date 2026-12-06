@@ -100,7 +100,7 @@ def _ec_key(pos: int, name: str) -> Callable[[Call], Algo]:
 
 def _hashlib_new(c: Call) -> Algo | None:
     v = c.value(0, "name")
-    key = {"md5": "md5", "sha1": "sha1", "sha-1": "sha1"}.get(str(v).lower()) if isinstance(v, str) else None
+    key = {"md5": "md5", "md4": "md4", "sha1": "sha1", "sha-1": "sha1"}.get(str(v).lower()) if isinstance(v, str) else None
     return classify_symmetric(key) if key else None
 
 
@@ -135,11 +135,32 @@ RULES: dict[str, Rule] = {
     "Crypto.PublicKey.RSA.generate": (lambda c: classify_public_key("rsa", c.int(0, "bits")), None),
     "Crypto.PublicKey.ECC.generate": (_ec_key(99, "curve"), None),
     "Crypto.Cipher.DES.new": (lambda c: classify_symmetric("des"), None),
+    "Crypto.Hash.MD4.new": (lambda c: classify_symmetric("md4"), None),
+    "cryptography.hazmat.primitives.ciphers.algorithms.TripleDES": (lambda c: classify_symmetric("3des"), None),
+    "cryptography.hazmat.primitives.ciphers.algorithms.ARC4": (lambda c: classify_symmetric("rc4"), None),
+    "cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES": (lambda c: classify_symmetric("3des"), None),
+    "cryptography.hazmat.decrepit.ciphers.algorithms.ARC4": (lambda c: classify_symmetric("rc4"), None),
     "Crypto.Cipher.DES3.new": (lambda c: classify_symmetric("3des"), None),
     "Crypto.Cipher.ARC4.new": (lambda c: classify_symmetric("rc4"), None),
     "oqs.KeyEncapsulation": (_oqs, None),
     "oqs.Signature": (_oqs, None),
 }
+for _n in (44, 65, 87):
+    for _kind in ("PublicKey", "PrivateKey"):
+        for _m in ("from_public_bytes", "from_private_bytes", "from_seed_bytes", "generate"):
+            RULES[f"{C}.mldsa.MLDSA{_n}{_kind}.{_m}"] = ((lambda c, n=_n: classify_public_key(f"ML-DSA-{n}")), None)
+for _n in (512, 768, 1024):
+    for _kind in ("PublicKey", "PrivateKey"):
+        for _m in ("from_public_bytes", "from_private_bytes", "from_seed_bytes", "generate"):
+            RULES[f"{C}.mlkem.MLKEM{_n}{_kind}.{_m}"] = ((lambda c, n=_n: classify_group(f"MLKEM{n}")), None)
+for _mod, _cls, _build in (
+    ("ed25519", "Ed25519", lambda c: classify_public_key("ed25519")),
+    ("ed448", "Ed448", lambda c: classify_public_key("ed448")),
+    ("x25519", "X25519", lambda c: classify_group("x25519")),
+    ("x448", "X448", lambda c: classify_group("x448")),
+):
+    RULES[f"{C}.{_mod}.{_cls}PublicKey.from_public_bytes"] = (_build, None)
+    RULES[f"{C}.{_mod}.{_cls}PrivateKey.from_private_bytes"] = (_build, None)
 # dotted tails that identify a rule when the module was not imported in the file ("pattern" confidence)
 SHORT: dict[str, str] = {".".join(q.split(".")[-2:]): q for q in RULES}
 
@@ -248,4 +269,42 @@ def scan_python(source: str, path: str = "<memory>") -> list[tuple[int, str, Alg
         line = node.lineno
         text = (lines[line - 1].strip() if 0 < line <= len(lines) else key)[:120]
         hits.setdefault((line, node.col_offset), (line, text, algo, conf, note))
+    _literal_hits(tree, lines, hits)
     return [hits[k] for k in sorted(hits)]
+
+
+def _docstring_ids(tree: ast.Module) -> set[int]:
+    ids: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                ids.add(id(first.value))
+    return ids
+
+
+def _literal_hits(tree: ast.Module, lines: list[str], hits: dict) -> None:
+    """B11: exact algorithm-name string literals (e.g. a cipher table entry 'TripleDES') as inferred usages.
+
+    Docstrings and f-string fragments are prose, not configuration, so they are skipped, as are lines that
+    already have a direct hit.
+    """
+    from .codescan import classify_literal  # local import: codescan imports this module
+
+    skip = _docstring_ids(tree)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.JoinedStr):
+            skip.update(id(v) for v in node.values)
+    hit_lines = {line for line, _ in hits}
+    seen: set[tuple[int, str]] = set()
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Constant) and isinstance(node.value, str)) or id(node) in skip:
+            continue
+        if node.lineno in hit_lines or len(node.value) > 48:
+            continue
+        algo = classify_literal(node.value, "python")
+        if algo is None or (node.lineno, algo.name) in seen:
+            continue
+        seen.add((node.lineno, algo.name))
+        text = repr(node.value)
+        hits[(node.lineno, node.col_offset)] = (node.lineno, text, algo, "inferred", "algorithm named in a string literal")

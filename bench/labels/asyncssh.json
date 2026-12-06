@@ -3,7 +3,7 @@
  "repo": "ronf/asyncssh",
  "tag": "v2.24.2",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
  "hits": [
@@ -14,10 +14,196 @@
    "note": ""
   },
   {
+   "loc": "asyncssh/dsa.py:231",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/dsa.py:248",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/encryption.py:359",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
    "loc": "asyncssh/kex.py:137",
    "algo": "MD5",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "asyncssh/pbe.py:314",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:484",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:536",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:541",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:541",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:542",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:542",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:544",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:545",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:546",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:547",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:547",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:556",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/pbe.py:565",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/public_key.py:119",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/public_key.py:119",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/public_key.py:534",
+   "algo": "MD5",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/rsa.py:35",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/rsa.py:42",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:58",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:157",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:158",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:159",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:160",
+   "algo": "RC4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:163",
+   "algo": "DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:163",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:164",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "asyncssh/crypto/cipher.py:165",
+   "algo": "3DES",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
   },
   {
    "loc": "asyncssh/crypto/dsa.py:105",
@@ -68,7 +254,19 @@
    "note": ""
   },
   {
+   "loc": "asyncssh/crypto/ed.py:150",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
    "loc": "asyncssh/crypto/ed.py:163",
+   "algo": "X448",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asyncssh/crypto/ed.py:173",
    "algo": "X448",
    "label": "tp",
    "note": ""
@@ -120,48 +318,8 @@
   "miss": [],
   "indirect": [
    {
-    "loc": "asyncssh/pbe.py:536",
-    "text": "('des-cbc',    b'DES-CBC',      'des-cbc'),",
-    "note": ""
-   },
-   {
     "loc": "asyncssh/pbe.py:537",
     "text": "('des3-cbc',   b'DES-EDE3-CBC', 'des3-cbc')",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:157",
-    "text": "('arcfour',      'ARC4',      None,    0, 16,  1,  1),",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:158",
-    "text": "('arcfour40',    'ARC4',      None,    0,  5,  1,  1),",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:159",
-    "text": "('arcfour128',   'ARC4',      None, 1536, 16,  1,  1),",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:160",
-    "text": "('arcfour256',   'ARC4',      None, 1536, 32,  1,  1),",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:163",
-    "text": "('des-cbc',      'TripleDES', CBC,     0,  8,  8,  8),",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:164",
-    "text": "('des2-cbc',     'TripleDES', CBC,     0, 16,  8,  8),",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/crypto/cipher.py:165",
-    "text": "('des3-cbc',     'TripleDES', CBC,     0, 24,  8,  8),",
     "note": ""
    }
   ],
@@ -236,16 +394,6 @@
    {
     "loc": "asyncssh/connection.py:6884",
     "text": "signatures.append(String(key.sign(prefix + String(key_data))))",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/dsa.py:231",
-    "text": "sig = der_decode(self._key.sign(data, 'sha1'))",
-    "note": ""
-   },
-   {
-    "loc": "asyncssh/dsa.py:248",
-    "text": "return self._key.verify(data, der_encode((r, s)), 'sha1')",
     "note": ""
    },
    {
@@ -410,5 +558,6 @@
    }
   ],
   "out": 30
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

@@ -85,3 +85,9 @@ def test_declared_non_security_hash_is_not_called_broken():
     r = analyze_code("from hashlib import sha1\nsha1(b'x', usedforsecurity=False)\nsha1(b'y')\n", "python")
     assert [u["status"] for u in r["usages"]] == ["non-security", "classically-broken"]
     assert "not urgent" in r["usages"][0]["plain"] and r["usages"][0]["confidence"] == "confirmed"
+
+
+def test_demo_links_leaf_to_p256_issuer_in_the_same_paste():
+    pem = (F / "p256-leaf.pem").read_text() + (F / "p256-issuer.pem").read_text()
+    r = analyze_certificates(pem, now=NOW)
+    assert any(f["priority"] == "P0" and "chains to" in f["message"] for f in r["findings"])

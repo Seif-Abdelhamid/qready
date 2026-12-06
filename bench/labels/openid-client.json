@@ -1,0 +1,198 @@
+{
+ "project": "openid-client",
+ "repo": "panva/openid-client",
+ "tag": "v6.9.1",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "conformance/config.ts:145",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "conformance/config.ts:212",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "conformance/runner.ts:382",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1481",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1485",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1603",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1607",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1635",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1791",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1792",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1796",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1796",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1800",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1805",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/index.ts:1807",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/helper.ts:39",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/helper.ts:39",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/helper.ts:40",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/helper.ts:43",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/helper.ts:44",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/helper.ts:52",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/server.mjs:17",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "tap/server.mjs:24",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "src/index.ts:1044",
+    "text": ".generateKeyPair(alg ?? 'ES256', {",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end-ciba.ts:37",
+    "text": "const kp = await jose.generateKeyPair('ES256', {",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end-client-credentials.ts:63",
+    "text": "const kp = await jose.generateKeyPair('ES256', {",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end-device-code.ts:37",
+    "text": "const kp = await jose.generateKeyPair('ES256', {",
+    "note": ""
+   },
+   {
+    "loc": "tap/end2end.ts:104",
+    "text": "const kp = await jose.generateKeyPair('ES256', {",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "conformance/config.ts:48",
+    "text": "const kp = await jose.generateKeyPair(alg, { extractable: true })",
+    "note": ""
+   },
+   {
+    "loc": "tap/helper.ts:47",
+    "text": "encKp = await jose.generateKeyPair(encAlg, {",
+    "note": ""
+   },
+   {
+    "loc": "tap/helper.ts:64",
+    "text": "encKp = await jose.generateKeyPair(encAlg, { crv: keyType })",
+    "note": ""
+   }
+  ],
+  "out": 1
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "project": "go-webauthn",
+ "repo": "go-webauthn/webauthn",
+ "tag": "v0.18.2",
+ "set": "held-out-3",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "protocol/metadata.go:265",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/mldsa.go:21",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/mldsa.go:25",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/mldsa.go:40",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/mldsa.go:74",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/mldsa.go:76",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/mldsa.go:78",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/webauthncose.go:86",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/webauthncose.go:136",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/webauthncose.go:178",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/webauthncose.go:182",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "protocol/webauthncose/webauthncose.go:250",
+   "algo": "P-256",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [],
+  "out": 21
+ }
+}

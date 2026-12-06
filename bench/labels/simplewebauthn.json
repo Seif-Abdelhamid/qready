@@ -3,10 +3,179 @@
  "repo": "MasterKale/SimpleWebAuthn",
  "tag": "v14.1.0",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
- "hits": [],
+ "hits": [
+  {
+   "loc": "packages/browser/src/types/dom.ts:234",
+   "algo": "Ed25519",
+   "label": "fp",
+   "note": "vendored DOM type declaration (browser API surface), not the project's own algorithm use"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoHashAlgName.ts:12",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:14",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:16",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:18",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:20",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:23",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:26",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/mapCoseAlgToWebCryptoKeyAlgName.ts:29",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:1",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:2",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:4",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:5",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:6",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:7",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:8",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:9",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/structs.ts:10",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyEC2.ts:70",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyEC2.ts:83",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyOKP.ts:41",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyOKP.ts:49",
+   "algo": "EdDSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyRSA.ts:63",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyRSA.ts:70",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/helpers/iso/isoCrypto/verifyRSA.ts:73",
+   "algo": "RSA",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/services/settingsService.ts:76",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "packages/server/src/types/dom.ts:234",
+   "algo": "Ed25519",
+   "label": "fp",
+   "note": "vendored DOM type declaration (browser API surface), not the project's own algorithm use"
+  },
+  {
+   "loc": "packages/types/src/dom.ts:226",
+   "algo": "Ed25519",
+   "label": "fp",
+   "note": "vendored DOM type declaration (browser API surface), not the project's own algorithm use"
+  }
+ ],
  "audit": {
   "miss": [],
   "indirect": [],
@@ -39,5 +208,6 @@
    }
   ],
   "out": 0
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

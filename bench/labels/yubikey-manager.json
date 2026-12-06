@@ -1,0 +1,259 @@
+{
+ "project": "yubikey-manager",
+ "repo": "Yubico/yubikey-manager",
+ "tag": "5.9.2",
+ "set": "held-out-4",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "ykman/piv.py:176",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:178",
+   "algo": "ECDSA-P-256",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:180",
+   "algo": "ECDSA-P-384",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:182",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:184",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:197",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:474",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:481",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:485",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:717",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "ykman/piv.py:768",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/oath.py:140",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/oath.py:227",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/oath.py:231",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/openpgp.py:945",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/openpgp.py:947",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/openpgp.py:954",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/openpgp.py:955",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/openpgp.py:1618",
+   "algo": "RSA-2048",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/piv.py:179",
+   "algo": "3DES",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/piv.py:181",
+   "algo": "3DES",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/piv.py:563",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/piv.py:572",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/piv.py:648",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/piv.py:650",
+   "algo": "X25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/yubiotp.py:307",
+   "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/core/smartcard/scp.py:320",
+   "algo": "ECDSA",
+   "label": "tp-mislabeled",
+   "note": "ephemeral EC key for ECDH (SCP11) reported as ECDSA"
+  },
+  {
+   "loc": "yubikit/core/smartcard/scp.py:358",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "yubikit/core/smartcard/scp.py:363",
+   "algo": "ECDH",
+   "label": "tp",
+   "note": ""
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "ykman/piv.py:469",
+    "text": "test_sig = session.sign(",
+    "note": ""
+   },
+   {
+    "loc": "ykman/piv.py:478",
+    "text": "public_key.verify(",
+    "note": ""
+   },
+   {
+    "loc": "ykman/piv.py:710",
+    "text": "cert = builder.sign(dummy_key, _hash(key_type, hash_algorithm), default_backend())",
+    "note": ""
+   },
+   {
+    "loc": "ykman/piv.py:712",
+    "text": "sig = session.sign(",
+    "note": ""
+   },
+   {
+    "loc": "ykman/piv.py:750",
+    "text": "csr = builder.sign(dummy_key, _hash(key_type, hash_algorithm), default_backend())",
+    "note": ""
+   },
+   {
+    "loc": "ykman/piv.py:763",
+    "text": "sig = session.sign(",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/oath.py:235",
+    "text": "h = hashlib.new(algo.name)",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/piv.py:564",
+    "text": "signature = dummy.sign(message, padding, hash_algorithm)",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/piv.py:576",
+    "text": "return dummy.decrypt(encrypted, padding)",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/core/smartcard/__init__.py:297",
+    "text": "data = self.state.encrypt(data)",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/core/smartcard/__init__.py:317",
+    "text": "resp = self.state.decrypt(resp)",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/core/smartcard/scp.py:357",
+    "text": "esk_oce_ecka.exchange(",
+    "note": ""
+   },
+   {
+    "loc": "yubikit/core/smartcard/scp.py:371",
+    "text": "c.verify(receipt)",
+    "note": ""
+   }
+  ],
+  "out": 14
+ },
+ "v6_heldout_result": "bench/results/heldout4_rules-v6.json"
+}

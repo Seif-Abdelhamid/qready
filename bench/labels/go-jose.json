@@ -3,10 +3,16 @@
  "repo": "go-jose/go-jose",
  "tag": "v4.1.9",
  "set": "held-out-2",
- "rules": "v4 (frozen at project-lab c6b1ff7)",
+ "rules": "v7 (development set from v7 on)",
  "reviewed": "2026-12-06",
  "scope": "files outside paths containing 'test'",
  "hits": [
+  {
+   "loc": "asymmetric.go:199",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
   {
    "loc": "asymmetric.go:201",
    "algo": "RSA",
@@ -21,6 +27,12 @@
   },
   {
    "loc": "asymmetric.go:203",
+   "algo": "RSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "asymmetric.go:249",
    "algo": "RSA",
    "label": "tp",
    "note": ""
@@ -68,6 +80,12 @@
    "note": ""
   },
   {
+   "loc": "asymmetric.go:395",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
    "loc": "asymmetric.go:502",
    "algo": "Ed25519",
    "label": "tp",
@@ -94,6 +112,84 @@
   {
    "loc": "jwk.go:381",
    "algo": "SHA-1",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jwk.go:714",
+   "algo": "Ed25519",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:35",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:37",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:39",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:50",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:52",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:54",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:223",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:235",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "mldsa.go:276",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "cryptosigner/cryptosigner_mldsa.go:38",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "cryptosigner/cryptosigner_mldsa.go:40",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "cryptosigner/cryptosigner_mldsa.go:42",
+   "algo": "ML-DSA-87",
    "label": "tp",
    "note": ""
   },
@@ -132,39 +228,44 @@
    "algo": "RSA",
    "label": "tp",
    "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate.go:116",
+   "algo": "ECDSA",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate_mldsa.go:37",
+   "algo": "ML-DSA-44",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate_mldsa.go:39",
+   "algo": "ML-DSA-65",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate_mldsa.go:41",
+   "algo": "ML-DSA-87",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "jose-util/generator/generate_mldsa.go:50",
+   "algo": "ML-DSA",
+   "label": "tp",
+   "note": ""
   }
  ],
  "audit": {
-  "miss": [
-   {
-    "loc": "asymmetric.go:199",
-    "text": "return rsa.EncryptPKCS1v15(randReader, ctx.publicKey, cek)",
-    "note": "rsa.EncryptPKCS1v15 not in Go rules"
-   },
-   {
-    "loc": "asymmetric.go:249",
-    "text": "_ = rsa.DecryptPKCS1v15SessionKey(rand.Reader, ctx.privateKey, jek, cek)",
-    "note": "rsa.DecryptPKCS1v15SessionKey not in Go rules"
-   },
-   {
-    "loc": "asymmetric.go:395",
-    "text": "priv, err := ecdsa.GenerateKey(ctx.publicKey.Curve, randReader)",
-    "note": "ecdsa.GenerateKey with a variable curve (rule needs elliptic.Pxxx())"
-   },
-   {
-    "loc": "jwk.go:714",
-    "text": "privateKey := ed25519.NewKeyFromSeed(seed)",
-    "note": "ed25519.NewKeyFromSeed not in Go rules"
-   },
-   {
-    "loc": "jose-util/generator/generate.go:116",
-    "text": "key, err := ecdsa.GenerateKey(crv, rand.Reader)",
-    "note": "ecdsa.GenerateKey with a variable curve"
-   }
-  ],
+  "miss": [],
   "indirect": [],
   "wrapper": [],
   "generic": [],
   "out": 20
- }
+ },
+ "v4_heldout_result": "bench/results/heldout2_rules-v4.json"
 }

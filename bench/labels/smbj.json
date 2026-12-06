@@ -1,0 +1,161 @@
+{
+ "project": "smbj",
+ "repo": "hierynomus/smbj",
+ "tag": "v0.15.0",
+ "set": "held-out-4",
+ "rules": "v7 (development set from v7 on)",
+ "reviewed": "2026-12-06",
+ "scope": "files outside paths containing 'test'",
+ "hits": [
+  {
+   "loc": "src/main/java/com/hierynomus/ntlm/functions/NtlmFunctions.java:73",
+   "algo": "MD4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/ntlm/functions/NtlmFunctions.java:104",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/ntlm/functions/NtlmFunctions.java:125",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/bc/BCCipherFactory.java:48",
+   "algo": "RC4",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/bc/BCMessageDigest.java:45",
+   "algo": "MD4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/bc/BCMessageDigest.java:51",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/bc/BCSecurityProvider.java:42",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/jce/JceMessageDigest.java:39",
+   "algo": "MD4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/jce/JceSecurityProvider.java:52",
+   "algo": "MD5",
+   "label": "tp",
+   "note": ""
+  },
+  {
+   "loc": "src/main/java/com/hierynomus/security/jce/messagedigest/MD4.java:66",
+   "algo": "MD4",
+   "label": "tp",
+   "note": "string literal naming an algorithm the code uses or supports"
+  }
+ ],
+ "audit": {
+  "miss": [],
+  "indirect": [
+   {
+    "loc": "src/main/java/com/hierynomus/ntlm/functions/NtlmFunctions.java:160",
+    "text": "Cipher cipher = securityProvider.getCipher(\"DES/ECB/NoPadding\");",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/bc/BCCipherFactory.java:37",
+    "text": "lookup.put(\"DES/ECB/NoPadding\", new Factory<Cipher>() {",
+    "note": ""
+   }
+  ],
+  "wrapper": [],
+  "generic": [
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceAEADCipher.java:40",
+    "text": "this.cipher = javax.crypto.Cipher.getInstance(name, jceProvider);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceAEADCipher.java:42",
+    "text": "this.cipher = javax.crypto.Cipher.getInstance(name, providerName);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceAEADCipher.java:44",
+    "text": "this.cipher = javax.crypto.Cipher.getInstance(name);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceCipher.java:37",
+    "text": "this.cipher = javax.crypto.Cipher.getInstance(name, jceProvider);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceCipher.java:39",
+    "text": "this.cipher = javax.crypto.Cipher.getInstance(name, providerName);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceCipher.java:41",
+    "text": "this.cipher = javax.crypto.Cipher.getInstance(name);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceMac.java:35",
+    "text": "mac = javax.crypto.Mac.getInstance(algorithm, jceProvider);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceMac.java:37",
+    "text": "mac = javax.crypto.Mac.getInstance(algorithm, providerName);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceMac.java:39",
+    "text": "mac = javax.crypto.Mac.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceMessageDigest.java:32",
+    "text": "this.md = java.security.MessageDigest.getInstance(algorithm, jceProvider);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceMessageDigest.java:34",
+    "text": "this.md = java.security.MessageDigest.getInstance(algorithm, providerName);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/security/jce/JceMessageDigest.java:36",
+    "text": "this.md = java.security.MessageDigest.getInstance(algorithm);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/smbj/connection/SMBProtocolNegotiator.java:174",
+    "text": "messageDigest = config.getSecurityProvider().getDigest(algorithmName);",
+    "note": ""
+   },
+   {
+    "loc": "src/main/java/com/hierynomus/smbj/connection/SMBSessionBuilder.java:275",
+    "text": "ctx.digest = config.getSecurityProvider().getDigest(algorithmName);",
+    "note": ""
+   }
+  ],
+  "out": 12
+ },
+ "v6_heldout_result": "bench/results/heldout4_rules-v6.json"
+}

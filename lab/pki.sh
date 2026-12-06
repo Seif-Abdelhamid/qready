@@ -9,8 +9,8 @@ OPENSSL="${OPENSSL:-openssl}"
 OUT="$(cd "$(dirname "$0")" && pwd)/out"
 rm -rf "$OUT/pki" && mkdir -p "$OUT/pki" && cd "$OUT/pki"
 
-ext_ca='basicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash'
-ext_leaf() { printf 'basicConstraints=CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:%s,IP:127.0.0.1\n' "$1"; }
+ext_ca='basicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid'
+ext_leaf() { printf 'basicConstraints=CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:%s,IP:127.0.0.1\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid\n' "$1"; }
 
 # root <name> <keyalg-args...>
 root() {

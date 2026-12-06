@@ -1,0 +1,40 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            47:a9:bf:93:54:d7:f1:c0:b8:8d:ca:af:fb:81:f6:90:bb:45:7c:e6
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=p256-issuing-ca,O=qready lab
+        Validity
+            Not Before: Dec  6 09:10:59 2026 GMT
+            Not After : Mar  6 09:10:59 2027 GMT
+        Subject: CN=shop.lab,O=qready lab
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit field, 192 bit security level)
+                pub:
+                    04:a2:2a:b0:12:76:09:3b:7e:01:3c:13:bc:5d:0e:ec:
+                    95:a8:8e:2f:0f:89:f8:7d:06:8f:2c:ae:af:01:dd:2d:
+                    38:84:3c:49:c2:dc:c7:09:74:1a:e4:6a:96:1f:23:0e:
+                    6b:f1:56:67:4b:84:9f:bd:ba:e7:81:9e:f2:ed:fe:86:
+                    88:30:8d:c1:c7:e6:90:66:17:b2:4e:02:82:df:be:b4:
+                    e2:9b:db:c6:88:ea:86:8d:a9:7b:44:14:d9:58:47:62:
+                    be
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                7F:3B:A9:52:FB:5F:26:2D:6E:7F:78:07:36:3F:4F:A3:E0:84:76:BA
+            X509v3 Authority Key Identifier: 
+                BA:B3:8A:D0:97:D3:ED:D7:6C:68:DF:D0:85:3E:4F:2A:38:BE:59:59
+            X509v3 Subject Alternative Name: 
+                DNS:shop.lab
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:20:47:b4:aa:5a:26:ae:da:97:3d:e3:be:47:46:b3:99:d5:bc:8d:ef:67:
+        85:47:9e:ee:df:a7:6f:fd:d7:86:38:0e:02:21:00:d0:91:eb:b9:8f:02:43:d3:d2:
+        99:89:96:7d:7a:f7:08:97:67:ca:d8:89:8b:29:e2:4e:86:89:88:d9:9e:94:3a
+subject=CN=shop.lab,O=qready lab
+issuer=CN=p256-issuing-ca,O=qready lab
