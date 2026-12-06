@@ -1148,3 +1148,34 @@ footer ul {
 /* legend as a compact column so it never runs under the HUD panels */
 .globe-legend { flex-direction: column; align-items: flex-start; gap: 5px; bottom: 26px; left: 50%; transform: none; }
 @media (max-width: 1100px) { .globe-legend { left: 50%; transform: translateX(-50%); align-items: center; bottom: -40px; } }
+
+/* =========== hero v3: headline, then copy | globe | data cards (no overlap) =========== */
+header.hero { min-height: 0; padding: 56px 0 64px; overflow: visible; }
+header.hero .hero-title { position: static; margin: 0 0 36px; pointer-events: auto; font-weight: 400; }
+header.hero .hero-title .l1,
+header.hero .hero-title .l2 { display: block; margin-left: 0; font-size: clamp(30px, 6.9vw, 92px); line-height: 1; white-space: nowrap; }
+header.hero .hero-title .l2 { margin-top: 10px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3.2fr); gap: 36px; align-items: start; }
+.hero-copy { padding-top: 12px; }
+.hero-copy .lede { max-width: none; font-size: 16px; margin: 0; }
+.hero-copy .buttons { margin-top: 26px; }
+header.hero .globe-wrap { position: relative; left: auto; top: auto; width: 100%; height: auto; transform: none; }
+header.hero #globe { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+header.hero .globe-legend { position: static; left: auto; bottom: auto; transform: none; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 6px; white-space: normal; }
+header.hero .hud { position: static; top: auto; right: auto; width: auto; margin: 0; }
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  header.hero .globe-wrap { max-width: 480px; margin: 0 auto; width: 100%; }
+  header.hero .hud { grid-template-columns: 1fr; max-width: 520px; width: 100%; margin: 0 auto; }
+  header.hero .globe-legend { bottom: auto; }
+}
+@media (min-width: 700px) and (max-width: 1100px) {
+  header.hero .hud { grid-template-columns: 1fr 1fr; max-width: none; }
+}
+/* "QUANTUM-READY?" is 13.98em wide in Michroma: size it from the wrap width so it never overflows */
+header.hero .hero-title .l1,
+header.hero .hero-title .l2 { font-size: min(86px, calc((100vw - 40px) / 14.3)); }
+.hero-copy .buttons { gap: 10px; flex-wrap: nowrap; }
+.hero-copy .btn { padding: 13px 14px; font-size: 10.5px; letter-spacing: 0.1em; }
+@media (max-width: 1100px) { .hero-copy .buttons { flex-wrap: wrap; } }
+header.hero .globe-legend { margin-top: -34px; }

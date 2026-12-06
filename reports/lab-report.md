@@ -1,6 +1,6 @@
 # qready crypto inventory
 
-Generated 2026-12-06 08:46 UTC. Scope: 5 TLS endpoints, 19 source call sites, 23 certificate files, 3 HSM keys. Transition dates from NIST IR 8547 (final, Oct 2026); categories from FIPS 203/204/205.
+Generated 2026-12-06 08:50 UTC. Scope: 5 TLS endpoints, 19 source call sites, 23 certificate files, 3 HSM keys. Transition dates from NIST IR 8547 (final, Oct 2026); categories from FIPS 203/204/205.
 
 Confidence: _confirmed_ = observed directly or resolved through an import; _pattern_ = name match without import resolution; _inferred_ = algorithm deduced from context.
 

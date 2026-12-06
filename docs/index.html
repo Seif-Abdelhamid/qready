@@ -19,7 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Martian+Mono:wght@400&family=Michroma&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/style.css?v=04ff7e9b71dbd738" />
+    <link rel="stylesheet" href="assets/style.css?v=81988139b8caccc2" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232ff6e1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
@@ -45,57 +45,13 @@
     </nav>
 
     <header class="hero">
-      <div class="hero-title wrap" aria-label="Quantum-ready? Most are not.">
-        <div class="l1">Quantum-ready?</div>
-        <div class="l2">Most <b>aren't.</b></div>
-      </div>
-      <div class="globe-wrap">
-        <canvas
-          id="globe"
-          role="img"
-          aria-label="Rotating globe with key exchanges between internet hubs: teal arcs are post-quantum, red arcs are classical and can be recorded now"
-        ></canvas>
-        <div id="globe-tip" class="globe-tip" hidden></div>
-        <div class="globe-legend" aria-hidden="true">
-          <span class="lg-pq">hybrid ML-KEM · 48 of 76 top sites</span>
-          <span class="lg-cl">classical · recordable now</span>
-          <span class="lg-note">drag to spin · hover an arc</span>
-        </div>
-      </div>
-
-      <aside class="hud" aria-live="polite">
-        <div class="hud-card">
-          <div class="ttl">Your browser <i>live</i></div>
-          <div id="bv-big">Checking…</div>
-          <div id="bv-kex">&nbsp;</div>
-          <div class="legend" id="bv-note" style="display: block">
-            Asks pq.cloudflareresearch.com which key exchange your browser just used. Nothing stored.
-          </div>
-        </div>
-        <div class="hud-card">
-          <div class="ttl">Top-100 sites <i>measured</i></div>
-          <div class="kpis">
-            <div class="kpi">
-              <small>Hybrid ML-KEM</small><b><span class="hybrid">48</span><em> / 76</em></b>
-            </div>
-            <div class="kpi">
-              <small>PQ certificates</small><b><span class="vuln">0</span><em> / 76</em></b>
-            </div>
-          </div>
-          <div class="minibars" id="hud-kex"></div>
-        </div>
-        <div class="hud-card">
-          <div class="ttl">4,000 newest certificates <i>CT log</i></div>
-          <div class="heat" id="heat" aria-label="100 cells, each 1% of the sample"></div>
-          <div class="legend">
-            <span class="r">RSA</span><span class="e">ECDSA</span><span class="p">post-quantum (0)</span>
-          </div>
-        </div>
-      </aside>
-
-      <div class="hero-bottom">
-        <div class="wrap">
-          <div>
+      <div class="wrap">
+        <h1 class="hero-title" aria-label="Quantum-ready? Most are not.">
+          <span class="l1">Quantum-ready?</span>
+          <span class="l2">Most <b>aren't.</b></span>
+        </h1>
+        <div class="hero-grid">
+          <div class="hero-copy">
             <p class="lede">
               On <strong>December 2, 2026</strong> the NSA, CISA and nine of the largest tech companies urged everyone to
               move to NIST's post-quantum standards <strong>as soon as possible</strong>, and Chrome will stop trusting
@@ -107,6 +63,48 @@
               <a class="btn" href="#results">See the data</a>
             </div>
           </div>
+    <div class="globe-wrap">
+      <canvas
+        id="globe"
+        role="img"
+        aria-label="Rotating globe with key exchanges between internet hubs: teal arcs are post-quantum, red arcs are classical and can be recorded now"
+      ></canvas>
+      <div id="globe-tip" class="globe-tip" hidden></div>
+      <div class="globe-legend" aria-hidden="true">
+        <span class="lg-pq">hybrid ML-KEM · 48 of 76 top sites</span>
+        <span class="lg-cl">classical · recordable now</span>
+        <span class="lg-note">drag to spin · hover an arc</span>
+      </div>
+    </div>
+    <aside class="hud" aria-live="polite">
+      <div class="hud-card">
+        <div class="ttl">Your browser <i>live</i></div>
+        <div id="bv-big">Checking…</div>
+        <div id="bv-kex">&nbsp;</div>
+        <div class="legend" id="bv-note" style="display: block">
+          Asks pq.cloudflareresearch.com which key exchange your browser just used. Nothing stored.
+        </div>
+      </div>
+      <div class="hud-card">
+        <div class="ttl">Top-100 sites <i>measured</i></div>
+        <div class="kpis">
+          <div class="kpi">
+            <small>Hybrid ML-KEM</small><b><span class="hybrid">48</span><em> / 76</em></b>
+          </div>
+          <div class="kpi">
+            <small>PQ certificates</small><b><span class="vuln">0</span><em> / 76</em></b>
+          </div>
+        </div>
+        <div class="minibars" id="hud-kex"></div>
+      </div>
+      <div class="hud-card">
+        <div class="ttl">4,000 newest certificates <i>CT log</i></div>
+        <div class="heat" id="heat" aria-label="100 cells, each 1% of the sample"></div>
+        <div class="legend">
+          <span class="r">RSA</span><span class="e">ECDSA</span><span class="p">post-quantum (0)</span>
+        </div>
+      </div>
+    </aside>
         </div>
       </div>
     </header>
@@ -425,7 +423,7 @@
     <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-    <script src="assets/globe.js?v=8aabe6e68469e45d"></script>
+    <script src="assets/globe.js?v=9b7ab4389c802fd7"></script>
     <script src="assets/app.js?v=d7c7701ddfeadcab"></script>
   </body>
 </html>

@@ -87,7 +87,7 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W, H) * 0.44;
+    R = Math.min(W, H) * 0.39;
     cx = W / 2;
     cy = H / 2;
   }
@@ -157,7 +157,7 @@
       pq,
       t: 0,
       speed: 0.0045 + Math.random() * 0.004,
-      h: 0.08 + span * 0.12,
+      h: Math.min(0.22, 0.07 + span * 0.1),
       done: false,
       fade: 1,
     };
