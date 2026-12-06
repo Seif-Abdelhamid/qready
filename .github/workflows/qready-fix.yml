@@ -24,6 +24,12 @@ on:
       code:
         description: "Code directory to scan"
         default: "."
+      test-cmd:
+        description: "Optional project test command, run on the original and the patched copy in a network-less container"
+        default: ""
+      setup-cmd:
+        description: "Optional dependency installation run before the tests (separate container, has network)"
+        default: ""
 
 permissions:
   contents: read
@@ -40,6 +46,8 @@ jobs:
     env:
       LOCATION: ${{ inputs.location }}
       CODE_DIR: ${{ inputs.code }}
+      TEST_CMD: ${{ inputs.test-cmd }}
+      SETUP_CMD: ${{ inputs.setup-cmd }}
     steps:
       - name: Validate inputs
         run: |
@@ -74,13 +82,20 @@ jobs:
             | python3 -c "import json,sys; print(json.load(sys.stdin)['value'])" > "$ANTHROPIC_IDENTITY_TOKEN_FILE"
           [ -n "$ANTHROPIC_WORKSPACE_ID" ] || unset ANTHROPIC_WORKSPACE_ID
           set +e
-          qready suggest --code "$CODE_DIR" --location "$LOCATION" --out "$RUNNER_TEMP/fix.patch" --json "$RUNNER_TEMP/suggest.json"
+          extra=()
+          # tests run inside Docker with --network none and no host environment, so they cannot reach the OIDC
+          # token endpoint or any credential of this job
+          [ -n "$TEST_CMD" ] && extra+=(--test-cmd "$TEST_CMD")
+          [ -n "$SETUP_CMD" ] && extra+=(--setup-cmd "$SETUP_CMD")
+          qready suggest --code "$CODE_DIR" --location "$LOCATION" --out "$RUNNER_TEMP/fix.patch" --json "$RUNNER_TEMP/suggest.json" "${extra[@]}"
           rc=$?
           set -e
           python3 - "$RUNNER_TEMP/suggest.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json, sys
           s = json.load(open(sys.argv[1]))
           print(f"### qready suggest: {s['status']}\n\n{s['reason']}\n")
+          for st in s.get("validation", {}).get("stages", []):
+              print(f"- **{st['name']}**: {st['result']} {st['detail']}")
           if s.get("patch"):
               print("```diff\n" + s["patch"] + "\n```")
           PY
@@ -117,13 +132,15 @@ jobs:
           git checkout -b "$branch"
           git commit -am "qready: fix crypto finding at $LOCATION"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
-          reason=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['reason'])" "$RUNNER_TEMP/suggest.json")
-          {
-            echo "Proposed by Claude via \`qready suggest\` for the finding at \`$LOCATION\`."
-            echo
-            echo "**qready validation:** $reason"
-            echo
-            echo "qready checked that the patch touches only this file, applies cleanly, removes the finding and adds no new P0/P1."
-            echo "It did not run this project's tests: review the change and let CI run before merging."
-          } > "$RUNNER_TEMP/body.md"
+          python3 - "$RUNNER_TEMP/suggest.json" "$LOCATION" > "$RUNNER_TEMP/body.md" <<'PY'
+          import json, sys
+          s, loc = json.load(open(sys.argv[1])), sys.argv[2]
+          print(f"Proposed by Claude via `qready suggest` for the finding at `{loc}`.\n")
+          print(f"**Validation status: `{s['status']}`**\n")
+          print("| Stage | Result | Detail |\n|---|---|---|")
+          for st in s["validation"]["stages"]:
+              print(f"| {st['name']} | {st['result']} | {st['detail']} |")
+          print("\nWhat this does not prove: interoperability with external peers, performance, and anything the")
+          print("project's tests do not cover. A person must review this change before merging; qready never merges.")
+          PY
           gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "qready: fix crypto finding at $LOCATION" --body-file "$RUNNER_TEMP/body.md"

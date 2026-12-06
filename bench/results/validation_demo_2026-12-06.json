@@ -1,0 +1,217 @@
+{
+ "pr1": {
+  "status": "tests-passed",
+  "stages": [
+   {
+    "name": "scope",
+    "result": "passed",
+    "detail": "webhook.py"
+   },
+   {
+    "name": "apply",
+    "result": "passed",
+    "detail": "applied to an isolated copy"
+   },
+   {
+    "name": "syntax",
+    "result": "passed",
+    "detail": "Python ast.parse"
+   },
+   {
+    "name": "finding-removed",
+    "result": "passed",
+    "detail": "SHA-1 no longer reported"
+   },
+   {
+    "name": "no-new-findings",
+    "result": "passed",
+    "detail": ""
+   },
+   {
+    "name": "security-ops",
+    "result": "passed",
+    "detail": "preserved: mac 1, sign 1, verify 1"
+   },
+   {
+    "name": "no-obfuscation",
+    "result": "passed",
+    "detail": ""
+   },
+   {
+    "name": "tests",
+    "result": "passed",
+    "detail": "`python -m unittest discover -s . -v` exit 0 on the patched copy"
+   }
+  ],
+  "evidence": {
+   "file": "webhook.py",
+   "finding": {
+    "asset": "SHA-1",
+    "priority": "P2",
+    "message": "SHA-1 as an HMAC hash (return hmac.new(secret, body, hashlib.sha1).hexdigest()): not broken today (HMAC does not need collision resistance), but deprecated by NIST IR 8547; move to HMAC-SHA-256"
+   },
+   "original_sha256": "1894dcbd5edcf0bf3531d0744112fefa68857d689519fe2a4ff38c3820d6396f",
+   "patched_sha256": "3eaba73ce1cb042a2b58de1b2cd3833c83beccd12492f85292fb065c8de0c764",
+   "validated_at": "2026-12-06T20:46:39+00:00",
+   "security_profile": {
+    "before": {
+     "verify": 1,
+     "sign": 1,
+     "mac": 1,
+     "tls-validation-off": 0
+    },
+    "after": {
+     "verify": 1,
+     "sign": 1,
+     "mac": 1,
+     "tls-validation-off": 0
+    }
+   },
+   "tests": {
+    "command": "python -m unittest discover -s . -v",
+    "original_exit": 0,
+    "patched_exit": 0,
+    "patched_output_tail": "test_round_trip (test_webhook.WebhookSignatureInvariants.test_round_trip)\nA signature made by sign() is accepted by verify(). ... ok\ntest_signature_depends_on_the_key (test_webhook.WebhookSignatureInvariants.test_signature_depends_on_the_key)\nThe MAC is keyed: an empty or different key gives a different value. ... ok\ntest_strength_is_at_least_256_bits (test_webhook.WebhookSignatureInvariants.test_strength_is_at_least_256_bits)\nAfter migration the tag is at least 256 bits (64 hex characters); SHA-1 gave 160. ... skipped 'set QREADY_EXPECT_MIGRATED=1 to require the migrated tag length'\ntest_tampered_body_is_rejected (test_webhook.WebhookSignatureInvariants.test_tampered_body_is_rejected)\nChanging one byte of the body must fail verification. ... ok\ntest_tampered_signature_is_rejected (test_webhook.WebhookSignatureInvariants.test_tampered_signature_is_rejected)\nChanging the signature must fail verification. ... ok\ntest_wrong_key_is_rejected (test_webhook.WebhookSignatureInvariants.test_wrong_key_is_rejected)\nA signature made with another key must fail verification. ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK (skipped=1)\n"
+   }
+  }
+ },
+ "always-true": {
+  "status": "validation-failed",
+  "stages": [
+   {
+    "name": "scope",
+    "result": "passed",
+    "detail": "webhook.py"
+   },
+   {
+    "name": "apply",
+    "result": "passed",
+    "detail": "applied to an isolated copy"
+   },
+   {
+    "name": "syntax",
+    "result": "passed",
+    "detail": "Python ast.parse"
+   },
+   {
+    "name": "finding-removed",
+    "result": "passed",
+    "detail": "SHA-1 no longer reported"
+   },
+   {
+    "name": "no-new-findings",
+    "result": "passed",
+    "detail": ""
+   },
+   {
+    "name": "security-ops",
+    "result": "failed",
+    "detail": "removed 1 sign operation(s); removed 1 verify operation(s)"
+   },
+   {
+    "name": "no-obfuscation",
+    "result": "passed",
+    "detail": ""
+   }
+  ],
+  "evidence": {
+   "file": "webhook.py",
+   "finding": {
+    "asset": "SHA-1",
+    "priority": "P2",
+    "message": "SHA-1 as an HMAC hash (return hmac.new(secret, body, hashlib.sha1).hexdigest()): not broken today (HMAC does not need collision resistance), but deprecated by NIST IR 8547; move to HMAC-SHA-256"
+   },
+   "original_sha256": "1894dcbd5edcf0bf3531d0744112fefa68857d689519fe2a4ff38c3820d6396f",
+   "patched_sha256": "730fafd008e3463e9435c05677e09f35ad48976244809c7ee3f8d150a02f3285",
+   "validated_at": "2026-12-06T20:46:41+00:00",
+   "security_profile": {
+    "before": {
+     "verify": 1,
+     "sign": 1,
+     "mac": 1,
+     "tls-validation-off": 0
+    },
+    "after": {
+     "mac": 1,
+     "tls-validation-off": 0
+    }
+   }
+  }
+ },
+ "wrong-key": {
+  "status": "validation-failed",
+  "stages": [
+   {
+    "name": "scope",
+    "result": "passed",
+    "detail": "webhook.py"
+   },
+   {
+    "name": "apply",
+    "result": "passed",
+    "detail": "applied to an isolated copy"
+   },
+   {
+    "name": "syntax",
+    "result": "passed",
+    "detail": "Python ast.parse"
+   },
+   {
+    "name": "finding-removed",
+    "result": "passed",
+    "detail": "SHA-1 no longer reported"
+   },
+   {
+    "name": "no-new-findings",
+    "result": "passed",
+    "detail": ""
+   },
+   {
+    "name": "security-ops",
+    "result": "passed",
+    "detail": "preserved: mac 1, sign 1, verify 1"
+   },
+   {
+    "name": "no-obfuscation",
+    "result": "passed",
+    "detail": ""
+   },
+   {
+    "name": "tests",
+    "result": "failed",
+    "detail": "passes on the original, exit 1 on the patched copy"
+   }
+  ],
+  "evidence": {
+   "file": "webhook.py",
+   "finding": {
+    "asset": "SHA-1",
+    "priority": "P2",
+    "message": "SHA-1 as an HMAC hash (return hmac.new(secret, body, hashlib.sha1).hexdigest()): not broken today (HMAC does not need collision resistance), but deprecated by NIST IR 8547; move to HMAC-SHA-256"
+   },
+   "original_sha256": "1894dcbd5edcf0bf3531d0744112fefa68857d689519fe2a4ff38c3820d6396f",
+   "patched_sha256": "d0e5673538c407d1602d2060db783af5a1e820a402cf044d2adc1f4e0d83fd85",
+   "validated_at": "2026-12-06T20:46:41+00:00",
+   "security_profile": {
+    "before": {
+     "verify": 1,
+     "sign": 1,
+     "mac": 1,
+     "tls-validation-off": 0
+    },
+    "after": {
+     "verify": 1,
+     "sign": 1,
+     "mac": 1,
+     "tls-validation-off": 0
+    }
+   },
+   "tests": {
+    "command": "python -m unittest discover -s . -v",
+    "original_exit": 0,
+    "patched_exit": 1,
+    "patched_output_tail": "hookSignatureInvariants.test_signature_depends_on_the_key)\nThe MAC is keyed: an empty or different key gives a different value. ... ok\ntest_strength_is_at_least_256_bits (test_webhook.WebhookSignatureInvariants.test_strength_is_at_least_256_bits)\nAfter migration the tag is at least 256 bits (64 hex characters); SHA-1 gave 160. ... skipped 'set QREADY_EXPECT_MIGRATED=1 to require the migrated tag length'\ntest_tampered_body_is_rejected (test_webhook.WebhookSignatureInvariants.test_tampered_body_is_rejected)\nChanging one byte of the body must fail verification. ... ok\ntest_tampered_signature_is_rejected (test_webhook.WebhookSignatureInvariants.test_tampered_signature_is_rejected)\nChanging the signature must fail verification. ... ok\ntest_wrong_key_is_rejected (test_webhook.WebhookSignatureInvariants.test_wrong_key_is_rejected)\nA signature made with another key must fail verification. ... ok\n\n======================================================================\nFAIL: test_round_trip (test_webhook.WebhookSignatureInvariants.test_round_trip)\nA signature made by sign() is accepted by verify().\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/w/test_webhook.py\", line 24, in test_round_trip\n    self.assertTrue(webhook.verify(KEY, BODY, webhook.sign(KEY, BODY)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=1, skipped=1)\n"
+   }
+  }
+ }
+}

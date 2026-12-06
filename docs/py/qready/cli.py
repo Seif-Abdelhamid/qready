@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .ai import provider_from_env, suggest
+from .ai import ACCEPTED, provider_from_env, suggest
 from .cbom import CbomBuilder
 from .certs import scan_dir
 from .codescan import scan
@@ -30,6 +30,7 @@ from .migrate import render as render_plan
 from .policy import PolicyError, apply_policy, load_policy
 from .report import render
 from .tlsprobe import ClientError, TargetError, check_openssl, parse_target, probe
+from .validate import DockerRunner
 
 MAX_TARGETS = 256
 
@@ -49,8 +50,9 @@ def _targets(args: argparse.Namespace) -> list[str]:
 
 
 def _suggest(args: argparse.Namespace) -> int:
+    runner = DockerRunner(image=args.image, setup=args.setup_cmd or "") if args.test_cmd else None
     try:
-        result = suggest(args.code, args.location, provider_from_env())
+        result = suggest(args.code, args.location, provider_from_env(), args.test_cmd or "", runner)
     except (LookupError, ValueError, OSError) as exc:
         print(f"qready: suggest: {exc}", file=sys.stderr)
         return 2
@@ -59,13 +61,17 @@ def _suggest(args: argparse.Namespace) -> int:
         print(result.system, "\n\n", result.prompt, sep="")
     else:
         print(f"{result.status}: {result.reason}\n")
+        for st in result.validation.get("stages", []):
+            print(f"  {st['name']:<16} {st['result']:<12} {st['detail']}")
         if result.patch:
-            print(result.patch)
-    if args.out and result.status == "validated":
+            print("\n" + result.patch)
+        if result.status in ACCEPTED:
+            print("\nA human must still review this change; qready never merges or deploys it.")
+    if args.out and result.status in ACCEPTED:
         Path(args.out).write_text(result.patch + "\n")
     if args.json:
         Path(args.json).write_text(json.dumps(result.to_dict(), indent=2))
-    return 0 if result.status in ("validated", "prompt-only") else 1
+    return 0 if result.status in (*ACCEPTED, "prompt-only") else 1
 
 
 def _diff(args: argparse.Namespace) -> int:
@@ -135,6 +141,13 @@ def main(argv: list[str] | None = None) -> int:
     sg.add_argument("--code", metavar="DIR", required=True, help="source tree")
     sg.add_argument("--location", metavar="PATH:LINE", required=True, help="finding location relative to --code")
     sg.add_argument("--out", metavar="FILE", help="write the validated patch here (your files are never modified)")
+    sg.add_argument(
+        "--test-cmd",
+        metavar="CMD",
+        help="project test command, run on the original and patched copy in a network-less Docker container",
+    )
+    sg.add_argument("--setup-cmd", metavar="CMD", help="dependency installation run before the tests (has network)")
+    sg.add_argument("--image", default="python:3.12-slim", help="container image for --test-cmd (default %(default)s)")
     sg.add_argument("--json", metavar="FILE", help="write the outcome (status, reason, patch, prompt) as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "suggest":

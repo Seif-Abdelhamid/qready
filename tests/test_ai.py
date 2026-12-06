@@ -67,19 +67,21 @@ def test_apply_unified_diff_checks_context():
 def test_suggest_accepts_a_patch_that_removes_the_finding(tmp_path):
     (tmp_path / "app.py").write_text(CODE)
     result = suggest(tmp_path, "app.py:7", provider=Fake(GOOD))
-    assert result.status == "validated" and "MD5" in result.reason
+    assert result.status == "static-checks-passed" and "MD5" in result.reason
+    stages = {st["name"]: st["result"] for st in result.validation["stages"]}
+    assert stages["security-ops"] == "passed" and stages["tests"] == "not-run"
     assert (tmp_path / "app.py").read_text() == CODE  # the user's file is never modified
 
 
 def test_suggest_rejects_other_files_and_ineffective_or_worse_patches(tmp_path):
     (tmp_path / "app.py").write_text(CODE)
     other = GOOD.replace("a/app.py", "a/other.py").replace("b/app.py", "b/other.py")
-    assert suggest(tmp_path, "app.py:7", provider=Fake(other)).status == "rejected"
+    assert suggest(tmp_path, "app.py:7", provider=Fake(other)).status == "validation-failed"
     noop = GOOD.replace("sha256", "md5")
     r = suggest(tmp_path, "app.py:7", provider=Fake(noop))
-    assert r.status == "rejected" and "still" in r.reason
+    assert r.status == "validation-failed" and "still" in r.reason
     worse = GOOD.replace("hashlib.sha256(blob)", "hashlib.sha1(blob)")
-    assert suggest(tmp_path, "app.py:7", provider=Fake(worse)).status == "rejected"
+    assert suggest(tmp_path, "app.py:7", provider=Fake(worse)).status == "validation-failed"
     assert suggest(tmp_path, "app.py:7", provider=Fake("I cannot help with that.")).status == "rejected"
 
 

@@ -1,10 +1,10 @@
 {
  "__init__.py": "25346c54529b3d47",
- "ai.py": "a1a4d7b8ae3842fc",
+ "ai.py": "c87cf6d5dfbe8803",
  "algorithms.py": "8ed4312c91b0a978",
  "cbom.py": "5a13a409174ec132",
  "certs.py": "8f1e2988328ed7db",
- "cli.py": "fa33adbb6016bea2",
+ "cli.py": "102b3944c056e710",
  "codescan.py": "4ebeb00362b2c95d",
  "deps.py": "b512a915bc162b1c",
  "diff.py": "569815690c12a748",
@@ -15,5 +15,6 @@
  "pyscan.py": "b04baef6a7eef2f0",
  "report.py": "ee07bc5749cb6486",
  "tlsprobe.py": "5c8faf9a1bf7bd0b",
+ "validate.py": "650dff066fd15cc5",
  "webdemo.py": "4530c6bf8aeb9980"
 }

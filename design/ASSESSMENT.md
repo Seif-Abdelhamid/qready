@@ -134,6 +134,44 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   The API key lives in GitHub Actions secrets and is never committed.
 - **Public claims** stay with what primary sources say (no "RSA is broken").
 
+## 8b. Second expansion brief (2026-12-06): status and plan
+
+Verified first: public `main` = 90a275a (same as project-lab), CI green on all five jobs, 173 unit tests + 5 lab
+tests passing, no changes from elsewhere. Status of each priority in the brief, judged by code and tests, not docs:
+
+| Brief priority | Status | What exists / what is missing |
+|---|---|---|
+| 1 Dependency graph | partial | CBOM `dependencies` hold cert -> issuer (SKI/AKI) links and library components; no typed graph, no code -> library -> service edges, no impact query, no stable asset IDs beyond bom-refs |
+| 2 Migration validation | **in progress (this pass)** | was: finding gone + no new P0/P1. Now: 8-stage validator with security-operation invariants, obfuscation check and sandboxed tests (`qready/validate.py`); interoperability and performance stages not built |
+| 3 Static analysis | partial | Python AST (imports, aliases, constants, per-call dedup); Go/Java/JS are line patterns; no type resolution, no cross-file, no wrappers; confidence = confirmed/pattern/inferred (no AST- vs type-resolved split) |
+| 4 Dependency intelligence | partial | 8 manifest types, direct deps, sourced PQ-capability thresholds; no lockfile/transitive resolution, no runtime/OS provider detection, no available-vs-configured-vs-used distinction |
+| 5 Cloud/IaC discovery | missing | nginx config only (migration recipe); no Terraform/Kubernetes/Helm/HAProxy/Envoy analysis, no cloud APIs |
+| 6 Persistent platform | missing | local-first CLI + static dashboard; no server, storage, auth |
+| 7 Continuous monitoring | partial | `qready diff` (new/resolved/changed with line-independent fingerprints), PR gate Action; no scheduler, no lifecycle states beyond exceptions |
+| 8 Migration recipes | partial | nginx hybrid ML-KEM recipe with rollback, lab-validated; nothing else |
+| 9 AI remediation | partial | redaction, untrusted-code framing, single-file scope, OIDC federation, no stored keys; now staged validation; no structured output schema, no token/cost limits, no local-model provider |
+| 10 Benchmarking | partial | 4 held-out rounds with committed labels; labels start from qready's own output and audit greps (bias stated); no independent labels, no performance/memory numbers |
+| 11-13 Research, website, dashboard | partial | web/CT/OSS studies, site, standalone dashboard; no graph view, no migration center |
+| 15 Self security audit | partial | earlier fixes (PIN via env, no shell, path checks, OpenSSL preflight); no written threat model until this pass |
+| 16 Standards monitoring | manual | sourced facts in code with citations; no scheduled check |
+
+Order chosen: (A) correctness of what already ships (the validator, then a threat model), (B) the dependency
+graph foundation, then deeper Go/Java analysis, then IaC discovery. A persistent server (priority 6) waits until
+the graph and lifecycle model exist, because without them it would only store what the CLI already prints.
+
+New backlog with acceptance criteria (B16-B23):
+
+| ID | Item | Acceptance criteria |
+|---|---|---|
+| B16 | Staged patch validator | **done (this pass)**: the 7 adversarial fixtures in `tests/test_validate.py` are rejected (deleted hash, `getattr` hiding, `==` instead of `compare_digest`, moved to another module, other file, syntax error, disabled cert validation); a real Docker run shows tests with no network, uid 65534, no host credentials; statuses never exceed the stages that ran |
+| B17 | Threat model for qready | **done (this pass)**: `design/THREAT_MODEL.md` lists assets, trust boundaries, each entry point with its control and test, and residual risks |
+| B18 | Crypto dependency graph v1 | typed nodes (file, function, operation, algorithm, library, certificate, CA, endpoint, key, config) and edges with `evidence`, `confidence`, `method`; stable IDs from content, not line numbers; `qready graph --impact <id>` lists dependants and dependencies; built only from facts the scanners already prove; golden test on the lab scan |
+| B19 | Graph view in the dashboard | renders the B18 JSON, filters by confidence, shows evidence per edge; no invented edges |
+| B20 | Go and Java syntax-tree analysis | replace line patterns with a parser (Go: `go/ast` via a helper binary or tree-sitter; Java: tree-sitter) for imports, aliases and multi-line calls; no regression on held-out-2/3/4 dev labels; recall claim only on held-out-5 |
+| B21 | IaC discovery (offline) | Terraform (`aws_lb_listener` ssl_policy, `aws_kms_key` spec, `azurerm_key_vault_key` type/size), Kubernetes/Helm TLS secrets and ingress annotations, HAProxy/Envoy TLS config; each rule cites the provider doc; fixtures + tests |
+| B22 | Validator: interoperability stage | for TLS recipes and signature changes, a lab test that an old client/peer still works (the nginx recipe already does this; generalize) |
+| B23 | Independent labels | a held-out-5 labelled by a reviewer who has not seen qready output, from a grep-free protocol; report agreement |
+
 ## 9. Progress log
 
 - **2026-12-06, B1 done.** `qready/pyscan.py`: Python call sites from the syntax tree. Compared with regex v3
@@ -222,3 +260,10 @@ Signature, JWT and CA migrations stay advisory until compatibility analysis exis
   removed in TLS 1.3, RFC 8446); DHE below 2048 bits is P0, otherwise P3 (tracked with the key-exchange finding).
   Verified in the Debian lab: only the TLS 1.2 server (44305) gains the two findings; the TLS 1.3 servers refuse
   both handshakes. A refused legacy handshake never makes a host count as reachable.
+- **2026-12-06, B16 done: staged patch validator.** `qready/validate.py` replaces "finding gone + no new P0/P1"
+  with 8 stages and evidence (file hashes, security-operation profile before/after, test exits). Found and fixed
+  while testing: the old "no new P0/P1" check counted findings the file already had on other lines as new.
+  Real-sandbox demo (`examples/ai-fix-demo/validate_demo.py`, `bench/results/validation_demo_2026-12-06.json`): the
+  PR #1 patch reaches `tests-passed`; "verify returns True" fails at `security-ops`; "verify with the wrong key"
+  passes every static stage and fails at `tests`. Known limit: a patch that keeps the calls but weakens them (e.g.
+  comparing truncated tags) passes unless a test checks it.

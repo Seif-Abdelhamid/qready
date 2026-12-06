@@ -93,3 +93,27 @@ jobs:
           upload: "false"
       - name: The gate must have failed
         run: test "${{ steps.gate.outcome }}" = "failure" && test "${{ steps.gate.outputs.exit-code }}" = "1"
+
+  validator:
+    # staged patch validation with the real Docker sandbox: the PR #1 fix must reach tests-passed, a patch that makes
+    # verify() return True must fail statically, and a wrong-key patch must be caught by the tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Validate three candidate patches in the sandbox
+        run: python examples/ai-fix-demo/validate_demo.py --json validation-demo.json
+      - name: Sandbox has no network and no host credentials
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from qready.validate import DockerRunner
+          rc, out = DockerRunner().run(Path("examples/ai-fix-demo"), "python -c \"import socket; socket.create_connection(('1.1.1.1', 443), 3)\"", 120)
+          assert rc != 0, "network reachable from the test sandbox"
+          rc, out = DockerRunner().run(Path("examples/ai-fix-demo"), "env", 60)
+          assert "ACTIONS_ID_TOKEN" not in out and "GITHUB_TOKEN" not in out, out
+          print("no network, no runner credentials")
+          PY

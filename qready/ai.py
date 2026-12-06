@@ -6,9 +6,11 @@ The model proposes; deterministic checks decide. For one finding (``path:line``)
    blocks, private-key material, cloud keys, ``password=``/``token=``-style values and long base64 strings.
 2. **Code is untrusted data.** It is wrapped in markers and the system prompt says instructions inside it must be
    ignored; the only accepted output is a unified diff for that file.
-3. **Validation.** The diff must touch only that file, apply cleanly (context lines must match), and, applied to
-   a temporary copy, make the original finding disappear without adding any P0/P1 finding. Anything else is
-   rejected with the reason.
+3. **Validation** (:mod:`qready.validate`): scope, clean apply to an isolated copy, syntax, finding removed, no new
+   P0/P1, security operations preserved (no deleted hashing, MAC, signature verification, constant-time compare,
+   encryption or secure randomness; no disabled certificate validation), no added dynamic lookups, and the project's
+   own tests in a network-less container when a test command is given. A finding that merely disappears is not
+   accepted.
 4. **Nothing is written to the user's files.** The caller gets the validated patch to review and apply.
 
 The provider is pluggable (``complete(system, prompt) -> str``). The default is Anthropic's Messages API. It
@@ -22,15 +24,14 @@ from __future__ import annotations
 import json
 import os
 import re
-import tempfile
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
 from .codescan import EXTENSIONS, scan
-from .diff import fingerprint
 from .findings import code_findings
+from .validate import Runner, validate_patch
 
 DEFAULT_MODEL = "claude-opus-5-5"
 API_URL = "https://api.anthropic.com/v1/messages"
@@ -204,23 +205,37 @@ def apply_unified_diff(text: str, diff: str) -> str:
     return "".join(out)
 
 
+ACCEPTED = ("static-checks-passed", "tests-passed")
+
+
 @dataclass
 class Suggestion:
-    """Outcome of one suggestion."""
+    """Outcome of one suggestion.
 
-    status: str  # validated | rejected | prompt-only
+    ``status`` is ``prompt-only`` (no provider), ``rejected`` (no usable patch) or a :mod:`qready.validate` status;
+    only ``static-checks-passed`` and ``tests-passed`` produce a patch for review, and both still need a human.
+    """
+
+    status: str
     reason: str
     patch: str = ""
     system: str = ""
     prompt: str = ""
+    validation: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         """JSON-ready."""
         return dict(self.__dict__)
 
 
-def suggest(root: str | Path, location: str, provider: Provider | None) -> Suggestion:
-    """Ask the provider for a patch for one finding and validate it with qready (never touches the user's files)."""
+def suggest(
+    root: str | Path,
+    location: str,
+    provider: Provider | None,
+    test_command: str = "",
+    runner: Runner | None = None,
+) -> Suggestion:
+    """Ask the provider for a patch for one finding and validate it in stages (never touches the user's files)."""
     root = Path(root)
     path, findings = _finding_at(root, location)
     if not findings:
@@ -234,24 +249,18 @@ def suggest(root: str | Path, location: str, provider: Provider | None) -> Sugge
     if reply.startswith("NO_SAFE_CHANGE") or "@@" not in reply:
         return Suggestion("rejected", f"model gave no patch: {reply[:200]}", system=system, prompt=prompt)
     files = _diff_files(reply)
-    if files and files != {path}:
-        return Suggestion("rejected", f"patch touches {sorted(files)}, only {path} is allowed", reply, system, prompt)
     original = (root / path).read_text(errors="replace")
-    try:
-        patched = apply_unified_diff(original, reply)
-    except ValueError as exc:
-        return Suggestion("rejected", f"patch does not apply: {exc}", reply, system, prompt)
-    with tempfile.TemporaryDirectory() as tmp:
-        copy = Path(tmp) / Path(path).name
-        copy.write_text(patched)
-        after = code_findings(scan(copy))
-    before_key = fingerprint({**target.__dict__, "location": Path(path).name + ":#"})
-    if any(fingerprint({**f.__dict__, "location": Path(path).name + ":#"}) == before_key for f in after):
-        return Suggestion("rejected", f"{target.asset} is still reported after the patch", reply, system, prompt)
-    worse = [f for f in after if f.priority in ("P0", "P1")]
-    if worse:
-        return Suggestion("rejected", f"patch introduces {worse[0].asset} ({worse[0].priority})", reply, system, prompt)
-    return Suggestion("validated", f"{target.asset} no longer reported; no new P0/P1 in {path}", reply, system, prompt)
+    if not files or files == {path}:
+        try:
+            patched = apply_unified_diff(original, reply)
+        except ValueError as exc:
+            return Suggestion("rejected", f"patch does not apply: {exc}", reply, system, prompt)
+    else:
+        patched = original
+    v = validate_patch(root, path, original, patched, target, files, test_command, runner)
+    failed = next((st for st in v.stages if st.result == "failed"), None)
+    reason = f"{failed.name}: {failed.detail}" if failed else f"{target.asset} no longer reported; stages passed"
+    return Suggestion(v.status, reason, reply, system, prompt, v.to_dict())
 
 
 def provider_from_env() -> Provider | None:

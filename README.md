@@ -114,16 +114,31 @@ an XML parser, so a hostile repository cannot use XML tricks against the scanner
 
 ```bash
 export ANTHROPIC_API_KEY=...        # optional; without it qready prints the redacted request instead
-qready suggest --code src --location app/hash.py:42 --out fix.diff
+qready suggest --code src --location app/hash.py:42 --out fix.diff \
+  --test-cmd "python -m pytest -q" --setup-cmd "pip install -r requirements.txt"   # optional sandboxed tests
 ```
 
 The model proposes, and deterministic checks decide. Only about 12 lines around the one finding are sent, after
 PEM blocks, private keys, cloud keys, `password=`/`token=` values and long base64 strings are redacted. The code is
-marked as untrusted data, so instructions inside it are ignored. The reply must be a unified diff for that one
-file. qready applies it to a temporary copy, re-scans it, and accepts it only if the finding is gone and no new
-P0/P1 appears; otherwise it says why it rejected it. Your files are never modified: `--out` writes the validated
-patch for you to review. Default model `claude-opus-5-5` (set `QREADY_AI_MODEL` to change it); the provider is a
-small interface, so any model can be plugged in.
+marked as untrusted data, so instructions inside it are ignored. The reply must be a unified diff for that one file.
+
+**A finding that disappears is not a fix.** Every patch goes through staged validation (`qready/validate.py`) on an
+isolated copy, and the status never claims more than the stages that ran:
+
+| Stage | Fails when |
+|---|---|
+| scope, apply, syntax | the diff touches another file, does not apply, or does not parse |
+| finding-removed, no-new-findings | the finding is still there, or a new P0/P1 appears |
+| security-ops | a hash, MAC, signature verification, constant-time comparison, encryption, key generation or secure-randomness call is removed, or certificate validation is turned off |
+| no-obfuscation | the patch adds `getattr`/`eval`/reflection that could hide an operation (needs manual review) |
+| tests | with `--test-cmd`, the project's tests pass on the original but fail on the patch; they run in Docker with no network, as `nobody`, with resource limits and no host credentials |
+
+Statuses: `validation-failed`, `manual-review-required`, `static-checks-passed`, `tests-inconclusive`,
+`tests-passed`. Even `tests-passed` needs a human review: interoperability with external peers and performance are
+not tested. `examples/ai-fix-demo/validate_demo.py` runs three patches through the real sandbox: the PR #1 fix
+passes, "verify always returns True" fails the static stage, and "verify with the wrong key" passes every static
+stage and is caught by the tests. Default model `claude-opus-5-5` (`QREADY_AI_MODEL` to change it); the provider is
+a small interface. Threat model: [design/THREAT_MODEL.md](design/THREAT_MODEL.md).
 
 **As a pull request.** The workflow `.github/workflows/qready-fix.yml` runs the same check in GitHub Actions and,
 when the patch is validated, opens a pull request as a GitHub App (Actions tab, *qready fix*, *Run workflow*, give
