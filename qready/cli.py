@@ -24,6 +24,22 @@ from .deps import scan_deps
 from .diff import diff_findings, regressions
 from .diff import render as render_diff
 from .findings import ORDER, code_findings, dep_findings, endpoint_findings, file_findings, hsm_findings, sort_findings
+from .graph import (
+    Graph,
+    add_certificate,
+    add_code,
+    add_deps,
+    add_endpoint,
+    add_findings,
+    add_hsm_keys,
+    impact,
+    link_issuers,
+    link_libraries,
+    load,
+    migration_order,
+    resolve,
+)
+from .graph import save as save_graph
 from .hsm import list_token
 from .migrate import plan_nginx
 from .migrate import render as render_plan
@@ -72,6 +88,51 @@ def _suggest(args: argparse.Namespace) -> int:
     if args.json:
         Path(args.json).write_text(json.dumps(result.to_dict(), indent=2))
     return 0 if result.status in (*ACCEPTED, "prompt-only") else 1
+
+
+def _impact(args: argparse.Namespace) -> int:
+    try:
+        g = load(args.graph)
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"qready: impact: cannot read graph ({exc})", file=sys.stderr)
+        return 2
+    if not args.query:
+        order = migration_order(g)
+        print("Migration order (dependencies first):")
+        for i, row in enumerate(order, 1):
+            blocked = f"  blocked by {', '.join(row['blocked_by'])}" if row["blocked_by"] else ""
+            print(f"{i:>3}. {row['label']} -> {row['target']}{blocked}")
+        if args.json:
+            Path(args.json).write_text(json.dumps(order, indent=2))
+        return 0
+    ids = resolve(g, args.query)
+    if not ids:
+        print(f"qready: impact: no node matches {args.query!r}", file=sys.stderr)
+        return 2
+    if len(ids) > 1 and args.query not in g.nodes:
+        print(f"{len(ids)} nodes match {args.query!r}; use an id:")
+        for i in ids[:40]:
+            print(f"  {i}  {g.nodes[i].type}: {g.nodes[i].label}")
+        return 2
+    res = impact(g, ids[0])
+    n = g.nodes[ids[0]]
+    print(f"{n.type}: {n.label}  [{n.id}]")
+    for title, key in (("Depends on", "depends_on"), ("Affected by a change (dependants)", "affected")):
+        print(f"\n{title}: {len(res[key])}")
+        for nid, info in sorted(res[key].items(), key=lambda kv: kv[1]["depth"]):
+            node, pad = g.nodes[nid], "  " * (info["depth"] - 1)
+            print(f"  {pad}{node.type}: {node.label}  ({info['via']}, {info['confidence']}; {info['evidence']})")
+    if res["blockers"]:
+        print("\nMigration blockers:")
+        for b in res["blockers"]:
+            print(f"  {b['label']}: {b['why']}")
+    if res["unresolved"]:
+        print("\nUnresolved (not guessed):")
+        for u in res["unresolved"]:
+            print(f"  {u['relation']} of {u['node']}: {u['reason']}")
+    if args.json:
+        Path(args.json).write_text(json.dumps(res, indent=2))
+    return 0
 
 
 def _diff(args: argparse.Namespace) -> int:
@@ -126,6 +187,11 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--fail-on", choices=["P0", "P1", "P2"], help="exit 1 if any finding at or above this priority")
     s.add_argument("--policy", metavar="FILE", help="qready.toml: disallowed algorithms, minimum RSA size, expiring exceptions")
     s.add_argument("--json", metavar="FILE", help="also write the findings as JSON (for other tools)")
+    s.add_argument("--graph", metavar="FILE", help="also write the cryptographic dependency graph as JSON")
+    im = sub.add_parser("impact", help="query a --graph file: what an asset depends on and what changing it affects")
+    im.add_argument("graph", help="graph JSON written by qready scan --graph")
+    im.add_argument("query", nargs="?", help="node id, or text in an id or label (omit to list the migration order)")
+    im.add_argument("--json", metavar="FILE", help="write the answer as JSON")
     m = sub.add_parser("migrate", help="propose a reviewable migration (diff + validation + rollback)")
     msub = m.add_subparsers(dest="recipe", required=True)
     tg = msub.add_parser("tls-groups", help="nginx: offer hybrid X25519MLKEM768 first and enable TLS 1.3")
@@ -152,6 +218,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "suggest":
         return _suggest(args)
+    if args.cmd == "impact":
+        return _impact(args)
     if args.cmd == "diff":
         return _diff(args)
     if args.cmd == "migrate":
@@ -180,35 +248,47 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     cbom = CbomBuilder()
+    graph = Graph()
     findings = []
-    scope = {"TLS endpoints": 0, "source call sites": 0, "certificate files": 0, "HSM keys": 0, "dependency manifests": 0}
+    scope = {
+        "TLS endpoints": 0,
+        "source call sites": 0,
+        "certificate files": 0,
+        "HSM keys": 0,
+        "dependency manifests": 0,
+    }
     for t in targets:
         ep = probe(t, openssl=args.openssl)
         cbom.endpoint(ep)
+        add_endpoint(graph, ep)
         findings += endpoint_findings(ep)
         scope["TLS endpoints"] += 1
     for d in args.code or []:
         usages = scan(d)
         for u in usages:
             cbom.usage(u)
+        add_code(graph, d, usages)
         findings += code_findings(usages)
         scope["source call sites"] += len(usages)
     for d in args.certs or []:
         certs = scan_dir(d, openssl=args.openssl)
         for where, c in certs:
             cbom.certificate(c, where)
+            add_certificate(graph, c, where)
         findings += file_findings(certs)
         scope["certificate files"] += len(certs)
     for d in args.deps or []:
         deps = scan_deps(d)
         for dep in deps:
             cbom.library(dep)
+        add_deps(graph, deps)
         findings += dep_findings(deps)
         scope["dependency manifests"] += len({dep.path for dep in deps})
     if args.pkcs11_module:
         keys = list_token(args.pkcs11_module, args.token)
         for k in keys:
             cbom.token_key(k, args.token)
+        add_hsm_keys(graph, args.token, keys)
         findings += hsm_findings(keys, args.token)
         scope["HSM keys"] += len(keys)
 
@@ -216,6 +296,11 @@ def main(argv: list[str] | None = None) -> int:
         findings = apply_policy(findings, policy)
     findings = sort_findings(findings)
     report = render(findings, scope)
+    if args.graph:
+        link_libraries(graph)
+        link_issuers(graph)
+        add_findings(graph, findings)
+        save_graph(graph, args.graph)
     if args.cbom:
         Path(args.cbom).write_text(json.dumps(cbom.document(), indent=2))
     if args.report:

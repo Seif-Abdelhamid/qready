@@ -1,0 +1,3309 @@
+{
+ "format": "qready-graph",
+ "version": 1,
+ "counts": {
+  "nodes": 170,
+  "edges": 188,
+  "by_type": {
+   "endpoint": 5,
+   "certificate": 11,
+   "algorithm": 19,
+   "repository": 1,
+   "file": 21,
+   "function": 7,
+   "operation": 19,
+   "manifest": 7,
+   "library": 16,
+   "hsm-key": 3,
+   "task": 61
+  }
+ },
+ "nodes": [
+  {
+   "id": "tls:127.0.0.1:44301",
+   "type": "endpoint",
+   "label": "127.0.0.1:44301",
+   "props": {}
+  },
+  {
+   "id": "cert:24316c62cb7f7d04",
+   "type": "certificate",
+   "label": "CN=classic.lab,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-int,O=qready lab",
+    "is_ca": false,
+    "not_after": "2027-03-06T21:04:17+00:00",
+    "ski": "f2939d490538fd2158395263ffa75364fad8f715",
+    "aki": "f8a06432219f79485cbd9ab31db2dac6849fe99f"
+   }
+  },
+  {
+   "id": "alg:ECDSA-P-256",
+   "type": "algorithm",
+   "label": "ECDSA-P-256",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "alg:X25519",
+   "type": "algorithm",
+   "label": "X25519",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "key-agree"
+   }
+  },
+  {
+   "id": "tls:127.0.0.1:44302",
+   "type": "endpoint",
+   "label": "127.0.0.1:44302",
+   "props": {}
+  },
+  {
+   "id": "cert:d3650446c5e46bda",
+   "type": "certificate",
+   "label": "CN=pqc.lab,O=qready lab",
+   "props": {
+    "issuer": "CN=pqc-int,O=qready lab",
+    "is_ca": false,
+    "not_after": "2027-03-06T21:04:18+00:00",
+    "ski": "610063f7dd1e389be57e418670be1460b777935c",
+    "aki": "2b5a61c068d45c07aeacad49598d3df82f53ca53"
+   }
+  },
+  {
+   "id": "alg:ML-DSA-65",
+   "type": "algorithm",
+   "label": "ML-DSA-65",
+   "props": {
+    "status": "quantum-safe",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "alg:X25519MLKEM768",
+   "type": "algorithm",
+   "label": "X25519MLKEM768",
+   "props": {
+    "status": "hybrid",
+    "primitive": "kem"
+   }
+  },
+  {
+   "id": "tls:127.0.0.1:44303",
+   "type": "endpoint",
+   "label": "127.0.0.1:44303",
+   "props": {}
+  },
+  {
+   "id": "cert:e6b3f34a439f9bde",
+   "type": "certificate",
+   "label": "CN=hybridkex.lab,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-int,O=qready lab",
+    "is_ca": false,
+    "not_after": "2027-03-06T21:04:17+00:00",
+    "ski": "70bda36310897667e617b27d1af46775d6d39a03",
+    "aki": "f8a06432219f79485cbd9ab31db2dac6849fe99f"
+   }
+  },
+  {
+   "id": "tls:127.0.0.1:44304",
+   "type": "endpoint",
+   "label": "127.0.0.1:44304",
+   "props": {}
+  },
+  {
+   "id": "cert:07fefbcf2829f219",
+   "type": "certificate",
+   "label": "CN=expiring.lab,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-int,O=qready lab",
+    "is_ca": false,
+    "not_after": "2026-12-11T21:04:17+00:00",
+    "ski": "c716ebf3da407981b44f5f61861ce291db915a4d",
+    "aki": "f8a06432219f79485cbd9ab31db2dac6849fe99f"
+   }
+  },
+  {
+   "id": "tls:127.0.0.1:44305",
+   "type": "endpoint",
+   "label": "127.0.0.1:44305",
+   "props": {}
+  },
+  {
+   "id": "cert:c2a0737e1ae5ede4",
+   "type": "certificate",
+   "label": "CN=tls12.lab,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-int,O=qready lab",
+    "is_ca": false,
+    "not_after": "2027-03-06T21:04:17+00:00",
+    "ski": "2de1f186cb06f23f4762995d0407a816bea326f9",
+    "aki": "f8a06432219f79485cbd9ab31db2dac6849fe99f"
+   }
+  },
+  {
+   "id": "alg:RSA-2048",
+   "type": "algorithm",
+   "label": "RSA-2048",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "alg:DH-2048",
+   "type": "algorithm",
+   "label": "DH-2048",
+   "props": {}
+  },
+  {
+   "id": "alg:prime256v1",
+   "type": "algorithm",
+   "label": "prime256v1",
+   "props": {}
+  },
+  {
+   "id": "repo:code",
+   "type": "repository",
+   "label": "code",
+   "props": {
+    "path": "tests/fixtures/code"
+   }
+  },
+  {
+   "id": "file:Signer.java",
+   "type": "file",
+   "label": "Signer.java",
+   "props": {
+    "language": "java",
+    "imports": []
+   }
+  },
+  {
+   "id": "fn:Signer.java::main",
+   "type": "function",
+   "label": "main (Signer.java)",
+   "props": {
+    "file": "Signer.java",
+    "line": 4
+   }
+  },
+  {
+   "id": "op:5b54a7055ffa52d5",
+   "type": "operation",
+   "label": "RSA in main",
+   "props": {
+    "file": "Signer.java",
+    "line": 5,
+    "api": "KeyPairGenerator.getInstance(\"RSA\"",
+    "confidence": "pattern",
+    "language": "java"
+   }
+  },
+  {
+   "id": "alg:RSA",
+   "type": "algorithm",
+   "label": "RSA",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "op:174550b7f34ec2c3",
+   "type": "operation",
+   "label": "ECDSA in main",
+   "props": {
+    "file": "Signer.java",
+    "line": 7,
+    "api": "Signature.getInstance(\"SHA256withECDSA\"",
+    "confidence": "pattern",
+    "language": "java"
+   }
+  },
+  {
+   "id": "alg:ECDSA",
+   "type": "algorithm",
+   "label": "ECDSA",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "op:e59c2060f586bd6a",
+   "type": "operation",
+   "label": "SHA-1 in main",
+   "props": {
+    "file": "Signer.java",
+    "line": 8,
+    "api": "MessageDigest.getInstance(\"SHA-1\"",
+    "confidence": "pattern",
+    "language": "java"
+   }
+  },
+  {
+   "id": "alg:SHA-1",
+   "type": "algorithm",
+   "label": "SHA-1",
+   "props": {
+    "status": "classically-broken",
+    "primitive": "hash"
+   }
+  },
+  {
+   "id": "op:78697f19199f917c",
+   "type": "operation",
+   "label": "ML-DSA-65 in main",
+   "props": {
+    "file": "Signer.java",
+    "line": 9,
+    "api": "KeyPairGenerator.getInstance(\"ML-DSA-65\"",
+    "confidence": "pattern",
+    "language": "java"
+   }
+  },
+  {
+   "id": "op:2c14e0125a09095f",
+   "type": "operation",
+   "label": "X25519 in main",
+   "props": {
+    "file": "Signer.java",
+    "line": 10,
+    "api": "KeyAgreement.getInstance(\"X25519\"",
+    "confidence": "pattern",
+    "language": "java"
+   }
+  },
+  {
+   "id": "file:payments.py",
+   "type": "file",
+   "label": "payments.py",
+   "props": {
+    "language": "python",
+    "imports": [
+     "cryptography.hazmat.primitives.asymmetric.ec",
+     "cryptography.hazmat.primitives.asymmetric.ed25519",
+     "cryptography.hazmat.primitives.asymmetric.rsa",
+     "cryptography.hazmat.primitives.asymmetric.x25519",
+     "hashlib"
+    ]
+   }
+  },
+  {
+   "id": "fn:payments.py::legacy_checksum",
+   "type": "function",
+   "label": "legacy_checksum (payments.py)",
+   "props": {
+    "file": "payments.py",
+    "line": 6
+   }
+  },
+  {
+   "id": "fn:payments.py::signing_key",
+   "type": "function",
+   "label": "signing_key (payments.py)",
+   "props": {
+    "file": "payments.py",
+    "line": 10
+   }
+  },
+  {
+   "id": "fn:payments.py::session_key",
+   "type": "function",
+   "label": "session_key (payments.py)",
+   "props": {
+    "file": "payments.py",
+    "line": 14
+   }
+  },
+  {
+   "id": "fn:payments.py::device_key",
+   "type": "function",
+   "label": "device_key (payments.py)",
+   "props": {
+    "file": "payments.py",
+    "line": 18
+   }
+  },
+  {
+   "id": "fn:payments.py::audit_key",
+   "type": "function",
+   "label": "audit_key (payments.py)",
+   "props": {
+    "file": "payments.py",
+    "line": 22
+   }
+  },
+  {
+   "id": "op:0aa31805dfc83562",
+   "type": "operation",
+   "label": "MD5 in legacy_checksum",
+   "props": {
+    "file": "payments.py",
+    "line": 7,
+    "api": "return hashlib.md5(blob).hexdigest()  # planted: MD5",
+    "confidence": "confirmed",
+    "language": "python"
+   }
+  },
+  {
+   "id": "alg:MD5",
+   "type": "algorithm",
+   "label": "MD5",
+   "props": {
+    "status": "classically-broken",
+    "primitive": "hash"
+   }
+  },
+  {
+   "id": "op:c2ec8a304809ea7d",
+   "type": "operation",
+   "label": "RSA-2048 in signing_key",
+   "props": {
+    "file": "payments.py",
+    "line": 11,
+    "api": "return rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+    "confidence": "confirmed",
+    "language": "python"
+   }
+  },
+  {
+   "id": "op:7eb6f717ba4fc674",
+   "type": "operation",
+   "label": "X25519 in session_key",
+   "props": {
+    "file": "payments.py",
+    "line": 15,
+    "api": "return x25519.X25519PrivateKey.generate()",
+    "confidence": "confirmed",
+    "language": "python"
+   }
+  },
+  {
+   "id": "op:b0af349e5081ecf0",
+   "type": "operation",
+   "label": "ECDSA-P-384 in device_key",
+   "props": {
+    "file": "payments.py",
+    "line": 19,
+    "api": "return ec.generate_private_key(ec.SECP384R1())",
+    "confidence": "confirmed",
+    "language": "python"
+   }
+  },
+  {
+   "id": "alg:ECDSA-P-384",
+   "type": "algorithm",
+   "label": "ECDSA-P-384",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "op:d91d6fec38f5cf31",
+   "type": "operation",
+   "label": "Ed25519 in audit_key",
+   "props": {
+    "file": "payments.py",
+    "line": 23,
+    "api": "return ed25519.Ed25519PrivateKey.generate()",
+    "confidence": "confirmed",
+    "language": "python"
+   }
+  },
+  {
+   "id": "alg:Ed25519",
+   "type": "algorithm",
+   "label": "Ed25519",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "file:tls.go",
+   "type": "file",
+   "label": "tls.go",
+   "props": {
+    "language": "go",
+    "imports": []
+   }
+  },
+  {
+   "id": "fn:tls.go::main",
+   "type": "function",
+   "label": "main (tls.go)",
+   "props": {
+    "file": "tls.go",
+    "line": 13
+   }
+  },
+  {
+   "id": "op:c732f2b6f099dd0c",
+   "type": "operation",
+   "label": "RSA-1024 in main",
+   "props": {
+    "file": "tls.go",
+    "line": 14,
+    "api": "rsa.GenerateKey(rand.Reader, 1024",
+    "confidence": "pattern",
+    "language": "go"
+   }
+  },
+  {
+   "id": "alg:RSA-1024",
+   "type": "algorithm",
+   "label": "RSA-1024",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "op:33af13a7e5d7fe76",
+   "type": "operation",
+   "label": "ECDSA-P-256 in main",
+   "props": {
+    "file": "tls.go",
+    "line": 15,
+    "api": "ecdsa.GenerateKey(elliptic.P256()",
+    "confidence": "pattern",
+    "language": "go"
+   }
+  },
+  {
+   "id": "op:dc270b1526d72f64",
+   "type": "operation",
+   "label": "SHA-1 in main",
+   "props": {
+    "file": "tls.go",
+    "line": 16,
+    "api": "sha1.Sum(",
+    "confidence": "pattern",
+    "language": "go"
+   }
+  },
+  {
+   "id": "op:e2c64edbe3ef5009",
+   "type": "operation",
+   "label": "ML-KEM-768 in main",
+   "props": {
+    "file": "tls.go",
+    "line": 17,
+    "api": "mlkem.GenerateKey768(",
+    "confidence": "pattern",
+    "language": "go"
+   }
+  },
+  {
+   "id": "alg:ML-KEM-768",
+   "type": "algorithm",
+   "label": "ML-KEM-768",
+   "props": {
+    "status": "quantum-safe",
+    "primitive": "kem"
+   }
+  },
+  {
+   "id": "op:32c7760a74c914a1",
+   "type": "operation",
+   "label": "X25519MLKEM768 in main",
+   "props": {
+    "file": "tls.go",
+    "line": 18,
+    "api": "tls.X25519MLKEM768",
+    "confidence": "pattern",
+    "language": "go"
+   }
+  },
+  {
+   "id": "file:webcrypto.ts",
+   "type": "file",
+   "label": "webcrypto.ts",
+   "props": {
+    "language": "js",
+    "imports": []
+   }
+  },
+  {
+   "id": "op:89b4a83bb75c7bef",
+   "type": "operation",
+   "label": "RSA-4096 in webcrypto.ts",
+   "props": {
+    "file": "webcrypto.ts",
+    "line": 3,
+    "api": "generateKeyPairSync(\"rsa\", { modulusLength: 4096",
+    "confidence": "pattern",
+    "language": "js"
+   }
+  },
+  {
+   "id": "alg:RSA-4096",
+   "type": "algorithm",
+   "label": "RSA-4096",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "op:3d9cc92d1308fe49",
+   "type": "operation",
+   "label": "ECDSA-P-256 in webcrypto.ts",
+   "props": {
+    "file": "webcrypto.ts",
+    "line": 4,
+    "api": "generateKeyPairSync(\"ec\", { namedCurve: \"P-256",
+    "confidence": "pattern",
+    "language": "js"
+   }
+  },
+  {
+   "id": "op:281eba0503c7ab8f",
+   "type": "operation",
+   "label": "SHA-1 in webcrypto.ts",
+   "props": {
+    "file": "webcrypto.ts",
+    "line": 5,
+    "api": "createHash(\"sha1\"",
+    "confidence": "pattern",
+    "language": "js"
+   }
+  },
+  {
+   "id": "op:be54b259f37d01f8",
+   "type": "operation",
+   "label": "P-384 in webcrypto.ts",
+   "props": {
+    "file": "webcrypto.ts",
+    "line": 6,
+    "api": "subtle.generateKey({ name: \"ECDH\", namedCurve: \"P-384",
+    "confidence": "pattern",
+    "language": "js"
+   }
+  },
+  {
+   "id": "alg:P-384",
+   "type": "algorithm",
+   "label": "P-384",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "key-agree"
+   }
+  },
+  {
+   "id": "file:classic.lab.chain.pem",
+   "type": "file",
+   "label": "classic.lab.chain.pem",
+   "props": {}
+  },
+  {
+   "id": "cert:198625e5c06c9a93",
+   "type": "certificate",
+   "label": "CN=classical-int,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-root,O=qready lab",
+    "is_ca": true,
+    "not_after": "2031-12-05T21:04:17+00:00",
+    "ski": "f8a06432219f79485cbd9ab31db2dac6849fe99f",
+    "aki": "62c692741eb97b01493f2a20847302f98d9534d2"
+   }
+  },
+  {
+   "id": "file:classic.lab.pem",
+   "type": "file",
+   "label": "classic.lab.pem",
+   "props": {}
+  },
+  {
+   "id": "cert:039598c6e604232d",
+   "type": "certificate",
+   "label": "CN=classical-root,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-root,O=qready lab",
+    "is_ca": true,
+    "not_after": "2036-12-03T21:04:17+00:00",
+    "ski": "62c692741eb97b01493f2a20847302f98d9534d2",
+    "aki": "62c692741eb97b01493f2a20847302f98d9534d2"
+   }
+  },
+  {
+   "id": "file:classical-bundle.pem",
+   "type": "file",
+   "label": "classical-bundle.pem",
+   "props": {}
+  },
+  {
+   "id": "alg:RSA-3072",
+   "type": "algorithm",
+   "label": "RSA-3072",
+   "props": {
+    "status": "quantum-vulnerable",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "file:classical-int.pem",
+   "type": "file",
+   "label": "classical-int.pem",
+   "props": {}
+  },
+  {
+   "id": "file:classical-root.pem",
+   "type": "file",
+   "label": "classical-root.pem",
+   "props": {}
+  },
+  {
+   "id": "file:expiring.lab.chain.pem",
+   "type": "file",
+   "label": "expiring.lab.chain.pem",
+   "props": {}
+  },
+  {
+   "id": "file:expiring.lab.pem",
+   "type": "file",
+   "label": "expiring.lab.pem",
+   "props": {}
+  },
+  {
+   "id": "file:hybridkex.lab.chain.pem",
+   "type": "file",
+   "label": "hybridkex.lab.chain.pem",
+   "props": {}
+  },
+  {
+   "id": "file:hybridkex.lab.pem",
+   "type": "file",
+   "label": "hybridkex.lab.pem",
+   "props": {}
+  },
+  {
+   "id": "cert:4ce8603c9529aa56",
+   "type": "certificate",
+   "label": "CN=legacy-1024,O=qready lab",
+   "props": {
+    "issuer": "CN=legacy-1024,O=qready lab",
+    "is_ca": true,
+    "not_after": "2027-12-06T21:04:18+00:00",
+    "ski": "a633841f1e3b6fa7dd4379bb5b2fbbb51e98a295",
+    "aki": "a633841f1e3b6fa7dd4379bb5b2fbbb51e98a295"
+   }
+  },
+  {
+   "id": "file:legacy-1024.pem",
+   "type": "file",
+   "label": "legacy-1024.pem",
+   "props": {}
+  },
+  {
+   "id": "cert:b6c97936d6cd36ba",
+   "type": "certificate",
+   "label": "CN=pqc-int,O=qready lab",
+   "props": {
+    "issuer": "CN=pqc-root,O=qready lab",
+    "is_ca": true,
+    "not_after": "2031-12-05T21:04:18+00:00",
+    "ski": "2b5a61c068d45c07aeacad49598d3df82f53ca53",
+    "aki": "ed0d3771bda5bbfbb09d4a4fb0f8902623c1974e"
+   }
+  },
+  {
+   "id": "file:pqc-int.pem",
+   "type": "file",
+   "label": "pqc-int.pem",
+   "props": {}
+  },
+  {
+   "id": "cert:be166fb1425d0d98",
+   "type": "certificate",
+   "label": "CN=pqc-root,O=qready lab",
+   "props": {
+    "issuer": "CN=pqc-root,O=qready lab",
+    "is_ca": true,
+    "not_after": "2036-12-03T21:04:18+00:00",
+    "ski": "ed0d3771bda5bbfbb09d4a4fb0f8902623c1974e",
+    "aki": "ed0d3771bda5bbfbb09d4a4fb0f8902623c1974e"
+   }
+  },
+  {
+   "id": "file:pqc-root.pem",
+   "type": "file",
+   "label": "pqc-root.pem",
+   "props": {}
+  },
+  {
+   "id": "alg:ML-DSA-87",
+   "type": "algorithm",
+   "label": "ML-DSA-87",
+   "props": {
+    "status": "quantum-safe",
+    "primitive": "signature"
+   }
+  },
+  {
+   "id": "file:pqc.lab.chain.pem",
+   "type": "file",
+   "label": "pqc.lab.chain.pem",
+   "props": {}
+  },
+  {
+   "id": "file:pqc.lab.pem",
+   "type": "file",
+   "label": "pqc.lab.pem",
+   "props": {}
+  },
+  {
+   "id": "cert:adfb63e5802b8580",
+   "type": "certificate",
+   "label": "CN=revoked.lab,O=qready lab",
+   "props": {
+    "issuer": "CN=classical-int,O=qready lab",
+    "is_ca": false,
+    "not_after": "2027-03-06T21:04:18+00:00",
+    "ski": "edfb5087a20126898a85967c31fb9e5f545ecfa2",
+    "aki": "f8a06432219f79485cbd9ab31db2dac6849fe99f"
+   }
+  },
+  {
+   "id": "file:revoked.lab.pem",
+   "type": "file",
+   "label": "revoked.lab.pem",
+   "props": {}
+  },
+  {
+   "id": "file:tls12.lab.chain.pem",
+   "type": "file",
+   "label": "tls12.lab.chain.pem",
+   "props": {}
+  },
+  {
+   "id": "file:tls12.lab.pem",
+   "type": "file",
+   "label": "tls12.lab.pem",
+   "props": {}
+  },
+  {
+   "id": "manifest:go/go.mod",
+   "type": "manifest",
+   "label": "go/go.mod",
+   "props": {}
+  },
+  {
+   "id": "lib:runtime:go",
+   "type": "library",
+   "label": "go",
+   "props": {
+    "ecosystem": "runtime",
+    "version": "1.23",
+    "pq": "no",
+    "role": "runtime"
+   }
+  },
+  {
+   "id": "lib:golang:github.com/cloudflare/circl",
+   "type": "library",
+   "label": "github.com/cloudflare/circl",
+   "props": {
+    "ecosystem": "golang",
+    "version": "v1.6.1",
+    "pq": "pq-library",
+    "role": "pq"
+   }
+  },
+  {
+   "id": "lib:golang:github.com/golang-jwt/jwt/v5",
+   "type": "library",
+   "label": "github.com/golang-jwt/jwt/v5",
+   "props": {
+    "ecosystem": "golang",
+    "version": "v5.2.1",
+    "pq": "n/a",
+    "role": "jose"
+   }
+  },
+  {
+   "id": "lib:golang:golang.org/x/crypto",
+   "type": "library",
+   "label": "golang.org/x/crypto",
+   "props": {
+    "ecosystem": "golang",
+    "version": "v0.36.0",
+    "pq": "n/a",
+    "role": "crypto"
+   }
+  },
+  {
+   "id": "manifest:java/build.gradle",
+   "type": "manifest",
+   "label": "java/build.gradle",
+   "props": {}
+  },
+  {
+   "id": "lib:maven:org.bouncycastle:bcpkix-jdk18on",
+   "type": "library",
+   "label": "org.bouncycastle:bcpkix-jdk18on",
+   "props": {
+    "ecosystem": "maven",
+    "version": "1.80",
+    "pq": "yes",
+    "role": "crypto"
+   }
+  },
+  {
+   "id": "manifest:java/pom.xml",
+   "type": "manifest",
+   "label": "java/pom.xml",
+   "props": {}
+  },
+  {
+   "id": "lib:maven:org.bouncycastle:bcprov-jdk18on",
+   "type": "library",
+   "label": "org.bouncycastle:bcprov-jdk18on",
+   "props": {
+    "ecosystem": "maven",
+    "version": "1.78.1",
+    "pq": "no",
+    "role": "crypto"
+   }
+  },
+  {
+   "id": "lib:maven:com.nimbusds:nimbus-jose-jwt",
+   "type": "library",
+   "label": "com.nimbusds:nimbus-jose-jwt",
+   "props": {
+    "ecosystem": "maven",
+    "version": "9.40",
+    "pq": "n/a",
+    "role": "jose"
+   }
+  },
+  {
+   "id": "lib:runtime:java",
+   "type": "library",
+   "label": "java",
+   "props": {
+    "ecosystem": "runtime",
+    "version": "21",
+    "pq": "no",
+    "role": "runtime"
+   }
+  },
+  {
+   "id": "manifest:node/package-lock.json",
+   "type": "manifest",
+   "label": "node/package-lock.json",
+   "props": {}
+  },
+  {
+   "id": "lib:npm:jose",
+   "type": "library",
+   "label": "jose",
+   "props": {
+    "ecosystem": "npm",
+    "version": "5.9.6",
+    "pq": "n/a",
+    "role": "jose"
+   }
+  },
+  {
+   "id": "lib:npm:node-forge",
+   "type": "library",
+   "label": "node-forge",
+   "props": {
+    "ecosystem": "npm",
+    "version": "1.3.1",
+    "pq": "no",
+    "role": "crypto"
+   }
+  },
+  {
+   "id": "lib:npm:@noble/post-quantum",
+   "type": "library",
+   "label": "@noble/post-quantum",
+   "props": {
+    "ecosystem": "npm",
+    "version": "0.4.1",
+    "pq": "pq-library",
+    "role": "pq"
+   }
+  },
+  {
+   "id": "manifest:node/package.json",
+   "type": "manifest",
+   "label": "node/package.json",
+   "props": {}
+  },
+  {
+   "id": "lib:runtime:node",
+   "type": "library",
+   "label": "node",
+   "props": {
+    "ecosystem": "runtime",
+    "version": ">=22",
+    "pq": "unknown",
+    "role": "runtime"
+   }
+  },
+  {
+   "id": "manifest:py/pyproject.toml",
+   "type": "manifest",
+   "label": "py/pyproject.toml",
+   "props": {}
+  },
+  {
+   "id": "lib:pypi:cryptography",
+   "type": "library",
+   "label": "cryptography",
+   "props": {
+    "ecosystem": "pypi",
+    "pq": "no",
+    "role": "crypto",
+    "version": "46.0.1"
+   }
+  },
+  {
+   "id": "lib:pypi:paramiko",
+   "type": "library",
+   "label": "paramiko",
+   "props": {
+    "ecosystem": "pypi",
+    "version": "3.5.1",
+    "pq": "n/a",
+    "role": "ssh"
+   }
+  },
+  {
+   "id": "manifest:py/requirements.txt",
+   "type": "manifest",
+   "label": "py/requirements.txt",
+   "props": {}
+  },
+  {
+   "id": "lib:pypi:pyjwt",
+   "type": "library",
+   "label": "pyjwt",
+   "props": {
+    "ecosystem": "pypi",
+    "pq": "n/a",
+    "role": "jose"
+   }
+  },
+  {
+   "id": "lib:pypi:oqs",
+   "type": "library",
+   "label": "oqs",
+   "props": {
+    "ecosystem": "pypi",
+    "version": "0.10.0",
+    "pq": "pq-library",
+    "role": "pq"
+   }
+  },
+  {
+   "id": "hsm:qready-lab/lab-signing-v2",
+   "type": "hsm-key",
+   "label": "lab-signing-v2",
+   "props": {
+    "token": "qready-lab",
+    "sensitive": true,
+    "extractable": false
+   }
+  },
+  {
+   "id": "hsm:qready-lab/lab-signing-v1",
+   "type": "hsm-key",
+   "label": "lab-signing-v1",
+   "props": {
+    "token": "qready-lab",
+    "sensitive": true,
+    "extractable": false
+   }
+  },
+  {
+   "id": "hsm:qready-lab/lab-rsa-3072",
+   "type": "hsm-key",
+   "label": "lab-rsa-3072",
+   "props": {
+    "token": "qready-lab",
+    "sensitive": true,
+    "extractable": false
+   }
+  },
+  {
+   "id": "task:9ecaf72d173e602e",
+   "type": "task",
+   "label": "P0 SHA-1",
+   "props": {
+    "priority": "P0",
+    "message": "SHA-1 in use (MessageDigest.getInstance(\"SHA-1\")",
+    "location": "Signer.java:8",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:e5ac121adf850c96",
+   "type": "task",
+   "label": "P0 MD5",
+   "props": {
+    "priority": "P0",
+    "message": "MD5 in use (return hashlib.md5(blob).hexdigest()  # planted: MD5)",
+    "location": "payments.py:7",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:18c07f52eb49c8d8",
+   "type": "task",
+   "label": "P0 RSA-1024",
+   "props": {
+    "priority": "P0",
+    "message": "RSA-1024 below 112-bit strength (rsa.GenerateKey(rand.Reader, 1024)",
+    "location": "tls.go:14",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:23051eb8ce885efa",
+   "type": "task",
+   "label": "P0 SHA-1",
+   "props": {
+    "priority": "P0",
+    "message": "SHA-1 in use (sha1.Sum()",
+    "location": "tls.go:16",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:ab4e8f16699fbb29",
+   "type": "task",
+   "label": "P0 SHA-1",
+   "props": {
+    "priority": "P0",
+    "message": "SHA-1 in use (createHash(\"sha1\")",
+    "location": "webcrypto.ts:5",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:70c196eb54913acb",
+   "type": "task",
+   "label": "P0 cert CN=expiring.lab,O=qready lab",
+   "props": {
+    "priority": "P0",
+    "message": "expires in 4 days (2026-12-11); renew",
+    "location": "expiring.lab.chain.pem (+1 more: expiring.lab.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:f16d1392fae0e4d5",
+   "type": "task",
+   "label": "P0 cert CN=legacy-1024,O=qready lab",
+   "props": {
+    "priority": "P0",
+    "message": "RSA-1024 key below 112-bit strength",
+    "location": "legacy-1024.pem",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:bebb6da9186de046",
+   "type": "task",
+   "label": "P0 cert CN=legacy-1024,O=qready lab",
+   "props": {
+    "priority": "P0",
+    "message": "signed with sha1WithRSAEncryption",
+    "location": "legacy-1024.pem",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:f73518fa0ce876c5",
+   "type": "task",
+   "label": "P0 cert CN=expiring.lab,O=qready lab",
+   "props": {
+    "priority": "P0",
+    "message": "expires in 4 days (2026-12-11); renew",
+    "location": "127.0.0.1:44304",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:eec50d7fbbd08c03",
+   "type": "task",
+   "label": "P1 X25519",
+   "props": {
+    "priority": "P1",
+    "message": "quantum-vulnerable key agreement (KeyAgreement.getInstance(\"X25519\")",
+    "location": "Signer.java:10",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:7e16d31370a8d1fb",
+   "type": "task",
+   "label": "P1 X25519",
+   "props": {
+    "priority": "P1",
+    "message": "quantum-vulnerable key agreement (return x25519.X25519PrivateKey.generate())",
+    "location": "payments.py:15",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:dcfcde36b78af670",
+   "type": "task",
+   "label": "P1 P-384",
+   "props": {
+    "priority": "P1",
+    "message": "quantum-vulnerable key agreement (subtle.generateKey({ name: \"ECDH\", namedCurve: \"P-384)",
+    "location": "webcrypto.ts:6",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:b96f97f1d211e92a",
+   "type": "task",
+   "label": "P1 key exchange",
+   "props": {
+    "priority": "P1",
+    "message": "no ML-KEM hybrid key exchange (negotiates X25519; protocol TLSv1.3); recorded traffic is exposed to harvest-now-decrypt-later",
+    "location": "127.0.0.1:44301",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:1b135219622d4788",
+   "type": "task",
+   "label": "P1 key exchange",
+   "props": {
+    "priority": "P1",
+    "message": "accepts static-RSA key transport (AES256-GCM-SHA384): no forward secrecy, so anyone who later obtains the server key, by theft or a quantum computer, decrypts every recorded session; disable TLS_RSA_* suites",
+    "location": "127.0.0.1:44305",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:912f77a83d91ee8d",
+   "type": "task",
+   "label": "P1 key exchange",
+   "props": {
+    "priority": "P1",
+    "message": "no ML-KEM hybrid key exchange (negotiates prime256v1; protocol TLSv1.2; a client offering only ML-KEM groups fell back to DH-2048); recorded traffic is exposed to harvest-now-decrypt-later; hybrid ML-KEM groups need TLS 1.3",
+    "location": "127.0.0.1:44305",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:bda26609ac2eb2a7",
+   "type": "task",
+   "label": "P2 RSA",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (KeyPairGenerator.getInstance(\"RSA\")",
+    "location": "Signer.java:5",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:eacfee6db2ad2bbd",
+   "type": "task",
+   "label": "P2 ECDSA",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (Signature.getInstance(\"SHA256withECDSA\")",
+    "location": "Signer.java:7",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:78b9a4be014e721e",
+   "type": "task",
+   "label": "P2 RSA-2048",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (return rsa.generate_private_key(public_exponent=65537, key_size=2048))",
+    "location": "payments.py:11",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:48fc9ab1ab01a09c",
+   "type": "task",
+   "label": "P2 ECDSA-P-384",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (return ec.generate_private_key(ec.SECP384R1()))",
+    "location": "payments.py:19",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:831c4f1ead8af5af",
+   "type": "task",
+   "label": "P2 Ed25519",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (return ed25519.Ed25519PrivateKey.generate())",
+    "location": "payments.py:23",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:8965fe16ee2fa4e9",
+   "type": "task",
+   "label": "P2 ECDSA-P-256",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (ecdsa.GenerateKey(elliptic.P256())",
+    "location": "tls.go:15",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:0fd379c9e5feeb48",
+   "type": "task",
+   "label": "P2 RSA-4096",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (generateKeyPairSync(\"rsa\", { modulusLength: 4096)",
+    "location": "webcrypto.ts:3",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:7bcc94bb66e0f8b4",
+   "type": "task",
+   "label": "P2 ECDSA-P-256",
+   "props": {
+    "priority": "P2",
+    "message": "quantum-vulnerable signature (generateKeyPairSync(\"ec\", { namedCurve: \"P-256)",
+    "location": "webcrypto.ts:4",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:8d004cc2b9b19808",
+   "type": "task",
+   "label": "P2 cert CN=classic.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "classic.lab.chain.pem (+1 more: classic.lab.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:9ce50f2ca13ac0af",
+   "type": "task",
+   "label": "P2 cert CN=classical-int,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "CA key RSA-2048 is quantum-vulnerable",
+    "location": "classic.lab.chain.pem#1 (+5 more: classical-bundle.pem#1, classical-int.pem, expiring.lab.chain.pem#1, hybridkex.lab.chain.pem#1, tls12.lab.chain.pem#1)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:b8fe1b637579d8d8",
+   "type": "task",
+   "label": "P2 cert CN=classical-root,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "CA key RSA-3072 is quantum-vulnerable; valid until 2036-12-03, past the 2035 disallow date",
+    "location": "classical-bundle.pem (+1 more: classical-root.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:5e76146e2017488f",
+   "type": "task",
+   "label": "P2 cert CN=expiring.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "expiring.lab.chain.pem (+1 more: expiring.lab.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:6baff82aca70d3cc",
+   "type": "task",
+   "label": "P2 cert CN=hybridkex.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "hybridkex.lab.chain.pem (+1 more: hybridkex.lab.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:017f8d4b45ae4919",
+   "type": "task",
+   "label": "P2 cert CN=revoked.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "revoked.lab.pem",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:08564ad85146b986",
+   "type": "task",
+   "label": "P2 cert CN=tls12.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key RSA-2048 is quantum-vulnerable",
+    "location": "tls12.lab.chain.pem (+1 more: tls12.lab.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:eaa0a91064dd528b",
+   "type": "task",
+   "label": "P2 RSA-3072",
+   "props": {
+    "priority": "P2",
+    "message": "HSM key RSA-3072 is quantum-vulnerable; plan ML-DSA keys (check HSM firmware support)",
+    "location": "qready-lab/lab-rsa-3072",
+    "source": "hsm"
+   }
+  },
+  {
+   "id": "task:e170b41eb6e52c97",
+   "type": "task",
+   "label": "P2 ECDSA-P-256",
+   "props": {
+    "priority": "P2",
+    "message": "HSM key ECDSA-P-256 is quantum-vulnerable; plan ML-DSA keys (check HSM firmware support)",
+    "location": "qready-lab/lab-signing-v1",
+    "source": "hsm"
+   }
+  },
+  {
+   "id": "task:aa3a69da94da2efc",
+   "type": "task",
+   "label": "P2 ECDSA-P-256",
+   "props": {
+    "priority": "P2",
+    "message": "HSM key ECDSA-P-256 is quantum-vulnerable; plan ML-DSA keys (check HSM firmware support)",
+    "location": "qready-lab/lab-signing-v2",
+    "source": "hsm"
+   }
+  },
+  {
+   "id": "task:3ae4209bf93add67",
+   "type": "task",
+   "label": "P2 cert CN=classic.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "127.0.0.1:44301",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:29ed250794645662",
+   "type": "task",
+   "label": "P2 cert CN=hybridkex.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "127.0.0.1:44303",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:63fa66eab21cf39f",
+   "type": "task",
+   "label": "P2 cert CN=expiring.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key ECDSA-P-256 is quantum-vulnerable; Chrome recommends moving server keys off ECDSA P-256",
+    "location": "127.0.0.1:44304",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:b6bed4f389be9fe7",
+   "type": "task",
+   "label": "P2 cert CN=tls12.lab,O=qready lab",
+   "props": {
+    "priority": "P2",
+    "message": "leaf key RSA-2048 is quantum-vulnerable",
+    "location": "127.0.0.1:44305",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:7f5eff40d860ae6e",
+   "type": "task",
+   "label": "P3 ML-DSA-65",
+   "props": {
+    "priority": "P3",
+    "message": "post-quantum signature (KeyPairGenerator.getInstance(\"ML-DSA-65\")",
+    "location": "Signer.java:9",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:485c40ace57754d1",
+   "type": "task",
+   "label": "P3 ML-KEM-768",
+   "props": {
+    "priority": "P3",
+    "message": "post-quantum kem (mlkem.GenerateKey768()",
+    "location": "tls.go:17",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:8d6de91b32ca5306",
+   "type": "task",
+   "label": "P3 X25519MLKEM768",
+   "props": {
+    "priority": "P3",
+    "message": "post-quantum kem (tls.X25519MLKEM768)",
+    "location": "tls.go:18",
+    "source": "code"
+   }
+  },
+  {
+   "id": "task:0ea2d61c7cf6dec2",
+   "type": "task",
+   "label": "P3 github.com/cloudflare/circl",
+   "props": {
+    "priority": "P3",
+    "message": "github.com/cloudflare/circl v1.6.1: post-quantum library (ML-KEM/ML-DSA or similar)",
+    "location": "go/go.mod",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:9cd0dbdcf8bf6e88",
+   "type": "task",
+   "label": "P3 go",
+   "props": {
+    "priority": "P3",
+    "message": "go 1.23: no post-quantum algorithms in this version; upgrade: Go >= 1.24 has crypto/mlkem (ML-KEM)",
+    "location": "go/go.mod",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:99b4b971df9bda09",
+   "type": "task",
+   "label": "P3 org.bouncycastle:bcpkix-jdk18on",
+   "props": {
+    "priority": "P3",
+    "message": "org.bouncycastle:bcpkix-jdk18on 1.80: Bouncy Castle >= 1.79 has ML-KEM, ML-DSA and SLH-DSA",
+    "location": "java/build.gradle",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:431210460dfec374",
+   "type": "task",
+   "label": "P3 java",
+   "props": {
+    "priority": "P3",
+    "message": "java 21: no post-quantum algorithms in this version; upgrade: Java >= 24 has ML-KEM and ML-DSA in the JDK (JEP 496/497)",
+    "location": "java/pom.xml",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:bfc6fb0ca6413bff",
+   "type": "task",
+   "label": "P3 org.bouncycastle:bcprov-jdk18on",
+   "props": {
+    "priority": "P3",
+    "message": "org.bouncycastle:bcprov-jdk18on 1.78.1: no post-quantum algorithms in this version; upgrade: Bouncy Castle >= 1.79 has ML-KEM, ML-DSA and SLH-DSA",
+    "location": "java/pom.xml",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:ba706cd86e79d64f",
+   "type": "task",
+   "label": "P3 @noble/post-quantum",
+   "props": {
+    "priority": "P3",
+    "message": "@noble/post-quantum 0.4.1: post-quantum library (ML-KEM/ML-DSA or similar)",
+    "location": "node/package-lock.json",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:aa0db4e5cde10a6b",
+   "type": "task",
+   "label": "P3 node-forge",
+   "props": {
+    "priority": "P3",
+    "message": "node-forge 1.3.1: no post-quantum algorithms in this version; pure-JS RSA/ECC; no ML-KEM/ML-DSA",
+    "location": "node/package-lock.json",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:0e26775d99b904ff",
+   "type": "task",
+   "label": "P3 @noble/post-quantum",
+   "props": {
+    "priority": "P3",
+    "message": "@noble/post-quantum 0.4.1: post-quantum library (ML-KEM/ML-DSA or similar)",
+    "location": "node/package.json",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:d4f9f8309d10a572",
+   "type": "task",
+   "label": "P3 node",
+   "props": {
+    "priority": "P3",
+    "message": "node >=22: engines is a range; WebCrypto ML-KEM/ML-DSA needs Node.js >= 24.7.0",
+    "location": "node/package.json",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:b2a69161dfcb9252",
+   "type": "task",
+   "label": "P3 node-forge",
+   "props": {
+    "priority": "P3",
+    "message": "node-forge 1.3.1: no post-quantum algorithms in this version; pure-JS RSA/ECC; no ML-KEM/ML-DSA",
+    "location": "node/package.json",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:6f57d81e05c4ea2a",
+   "type": "task",
+   "label": "P3 cryptography",
+   "props": {
+    "priority": "P3",
+    "message": "cryptography: version not pinned; cryptography >= 49 has ML-KEM/ML-DSA with OpenSSL >= 3.5 (47-48 only in AWS-LC/BoringSSL builds)",
+    "location": "py/pyproject.toml",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:c9526194bbaee15c",
+   "type": "task",
+   "label": "P3 cryptography",
+   "props": {
+    "priority": "P3",
+    "message": "cryptography 46.0.1: no post-quantum algorithms in this version; upgrade: cryptography >= 49 has ML-KEM/ML-DSA with OpenSSL >= 3.5 (47-48 only in AWS-LC/BoringSSL builds)",
+    "location": "py/requirements.txt",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:0efb351579d9b899",
+   "type": "task",
+   "label": "P3 oqs",
+   "props": {
+    "priority": "P3",
+    "message": "oqs 0.10.0: post-quantum library (ML-KEM/ML-DSA or similar)",
+    "location": "py/requirements.txt",
+    "source": "deps"
+   }
+  },
+  {
+   "id": "task:a54efa4a4f1323fd",
+   "type": "task",
+   "label": "P3 cert CN=pqc-int,O=qready lab",
+   "props": {
+    "priority": "P3",
+    "message": "ML-DSA-65 key (quantum-safe)",
+    "location": "pqc-int.pem (+1 more: pqc.lab.chain.pem#1)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:6e9c54d43773d719",
+   "type": "task",
+   "label": "P3 cert CN=pqc-root,O=qready lab",
+   "props": {
+    "priority": "P3",
+    "message": "ML-DSA-87 key (quantum-safe)",
+    "location": "pqc-root.pem",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:10646daf21a1a0c4",
+   "type": "task",
+   "label": "P3 cert CN=pqc.lab,O=qready lab",
+   "props": {
+    "priority": "P3",
+    "message": "ML-DSA-65 key (quantum-safe)",
+    "location": "pqc.lab.chain.pem (+1 more: pqc.lab.pem)",
+    "source": "file"
+   }
+  },
+  {
+   "id": "task:eb2919002397c4c1",
+   "type": "task",
+   "label": "P3 cert CN=pqc.lab,O=qready lab",
+   "props": {
+    "priority": "P3",
+    "message": "ML-DSA-65 key (quantum-safe)",
+    "location": "127.0.0.1:44302",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:cb77007db1beffd3",
+   "type": "task",
+   "label": "P3 key exchange",
+   "props": {
+    "priority": "P3",
+    "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+    "location": "127.0.0.1:44302",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:c73e7e690e0c072f",
+   "type": "task",
+   "label": "P3 key exchange",
+   "props": {
+    "priority": "P3",
+    "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+    "location": "127.0.0.1:44303",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:8532b3b6e89b8f45",
+   "type": "task",
+   "label": "P3 key exchange",
+   "props": {
+    "priority": "P3",
+    "message": "supports X25519MLKEM768 (hybrid: ML-KEM (FIPS 203) protects the key exchange against a quantum attacker)",
+    "location": "127.0.0.1:44304",
+    "source": "tls"
+   }
+  },
+  {
+   "id": "task:593efd64ccf70c2e",
+   "type": "task",
+   "label": "P3 key exchange",
+   "props": {
+    "priority": "P3",
+    "message": "accepts finite-field DHE (2048-bit, DHE-RSA-AES256-GCM-SHA384): quantum-vulnerable like ECDH and has no ML-KEM hybrid; tracked with the key-exchange finding",
+    "location": "127.0.0.1:44305",
+    "source": "tls"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "source": "cert:24316c62cb7f7d04",
+   "target": "alg:ECDSA-P-256",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=classic.lab,O=qready lab: subject public key"
+  },
+  {
+   "source": "tls:127.0.0.1:44301",
+   "target": "cert:24316c62cb7f7d04",
+   "type": "presents",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44301 chain position 0"
+  },
+  {
+   "source": "tls:127.0.0.1:44301",
+   "target": "alg:X25519",
+   "type": "negotiates",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44301 default handshake: TLSv1.3 X25519"
+  },
+  {
+   "source": "cert:d3650446c5e46bda",
+   "target": "alg:ML-DSA-65",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=pqc.lab,O=qready lab: subject public key"
+  },
+  {
+   "source": "tls:127.0.0.1:44302",
+   "target": "cert:d3650446c5e46bda",
+   "type": "presents",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44302 chain position 0"
+  },
+  {
+   "source": "tls:127.0.0.1:44302",
+   "target": "alg:X25519MLKEM768",
+   "type": "negotiates",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44302 pqc handshake: TLSv1.3 X25519MLKEM768"
+  },
+  {
+   "source": "cert:e6b3f34a439f9bde",
+   "target": "alg:ECDSA-P-256",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=hybridkex.lab,O=qready lab: subject public key"
+  },
+  {
+   "source": "tls:127.0.0.1:44303",
+   "target": "cert:e6b3f34a439f9bde",
+   "type": "presents",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44303 chain position 0"
+  },
+  {
+   "source": "tls:127.0.0.1:44303",
+   "target": "alg:X25519MLKEM768",
+   "type": "negotiates",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44303 pqc handshake: TLSv1.3 X25519MLKEM768"
+  },
+  {
+   "source": "cert:07fefbcf2829f219",
+   "target": "alg:ECDSA-P-256",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=expiring.lab,O=qready lab: subject public key"
+  },
+  {
+   "source": "tls:127.0.0.1:44304",
+   "target": "cert:07fefbcf2829f219",
+   "type": "presents",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44304 chain position 0"
+  },
+  {
+   "source": "tls:127.0.0.1:44304",
+   "target": "alg:X25519MLKEM768",
+   "type": "negotiates",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44304 pqc handshake: TLSv1.3 X25519MLKEM768"
+  },
+  {
+   "source": "cert:c2a0737e1ae5ede4",
+   "target": "alg:RSA-2048",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=tls12.lab,O=qready lab: subject public key"
+  },
+  {
+   "source": "tls:127.0.0.1:44305",
+   "target": "cert:c2a0737e1ae5ede4",
+   "type": "presents",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305 chain position 0"
+  },
+  {
+   "source": "tls:127.0.0.1:44305",
+   "target": "alg:DH-2048",
+   "type": "negotiates",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305 pqc handshake: TLSv1.2 DH-2048"
+  },
+  {
+   "source": "tls:127.0.0.1:44305",
+   "target": "alg:prime256v1",
+   "type": "negotiates",
+   "method": "tls-handshake",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305 default handshake: TLSv1.2 prime256v1"
+  },
+  {
+   "source": "repo:code",
+   "target": "file:Signer.java",
+   "type": "contains",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "tests/fixtures/code/Signer.java"
+  },
+  {
+   "source": "file:Signer.java",
+   "target": "fn:Signer.java::main",
+   "type": "contains",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:4"
+  },
+  {
+   "source": "fn:Signer.java::main",
+   "target": "op:5b54a7055ffa52d5",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:5"
+  },
+  {
+   "source": "op:5b54a7055ffa52d5",
+   "target": "alg:RSA",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:5 KeyPairGenerator.getInstance(\"RSA\""
+  },
+  {
+   "source": "fn:Signer.java::main",
+   "target": "op:174550b7f34ec2c3",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:7"
+  },
+  {
+   "source": "op:174550b7f34ec2c3",
+   "target": "alg:ECDSA",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:7 Signature.getInstance(\"SHA256withECDSA\""
+  },
+  {
+   "source": "fn:Signer.java::main",
+   "target": "op:e59c2060f586bd6a",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:8"
+  },
+  {
+   "source": "op:e59c2060f586bd6a",
+   "target": "alg:SHA-1",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:8 MessageDigest.getInstance(\"SHA-1\""
+  },
+  {
+   "source": "fn:Signer.java::main",
+   "target": "op:78697f19199f917c",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:9"
+  },
+  {
+   "source": "op:78697f19199f917c",
+   "target": "alg:ML-DSA-65",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:9 KeyPairGenerator.getInstance(\"ML-DSA-65\""
+  },
+  {
+   "source": "fn:Signer.java::main",
+   "target": "op:2c14e0125a09095f",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:10"
+  },
+  {
+   "source": "op:2c14e0125a09095f",
+   "target": "alg:X25519",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "Signer.java:10 KeyAgreement.getInstance(\"X25519\""
+  },
+  {
+   "source": "repo:code",
+   "target": "file:payments.py",
+   "type": "contains",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "tests/fixtures/code/payments.py"
+  },
+  {
+   "source": "file:payments.py",
+   "target": "fn:payments.py::legacy_checksum",
+   "type": "contains",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:6"
+  },
+  {
+   "source": "file:payments.py",
+   "target": "fn:payments.py::signing_key",
+   "type": "contains",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:10"
+  },
+  {
+   "source": "file:payments.py",
+   "target": "fn:payments.py::session_key",
+   "type": "contains",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:14"
+  },
+  {
+   "source": "file:payments.py",
+   "target": "fn:payments.py::device_key",
+   "type": "contains",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:18"
+  },
+  {
+   "source": "file:payments.py",
+   "target": "fn:payments.py::audit_key",
+   "type": "contains",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:22"
+  },
+  {
+   "source": "fn:payments.py::legacy_checksum",
+   "target": "op:0aa31805dfc83562",
+   "type": "performs",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:7"
+  },
+  {
+   "source": "op:0aa31805dfc83562",
+   "target": "alg:MD5",
+   "type": "uses",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:7 return hashlib.md5(blob).hexdigest()  # planted: MD5"
+  },
+  {
+   "source": "fn:payments.py::signing_key",
+   "target": "op:c2ec8a304809ea7d",
+   "type": "performs",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:11"
+  },
+  {
+   "source": "op:c2ec8a304809ea7d",
+   "target": "alg:RSA-2048",
+   "type": "uses",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:11 return rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+  },
+  {
+   "source": "fn:payments.py::session_key",
+   "target": "op:7eb6f717ba4fc674",
+   "type": "performs",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:15"
+  },
+  {
+   "source": "op:7eb6f717ba4fc674",
+   "target": "alg:X25519",
+   "type": "uses",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:15 return x25519.X25519PrivateKey.generate()"
+  },
+  {
+   "source": "fn:payments.py::device_key",
+   "target": "op:b0af349e5081ecf0",
+   "type": "performs",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:19"
+  },
+  {
+   "source": "op:b0af349e5081ecf0",
+   "target": "alg:ECDSA-P-384",
+   "type": "uses",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:19 return ec.generate_private_key(ec.SECP384R1())"
+  },
+  {
+   "source": "fn:payments.py::audit_key",
+   "target": "op:d91d6fec38f5cf31",
+   "type": "performs",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:23"
+  },
+  {
+   "source": "op:d91d6fec38f5cf31",
+   "target": "alg:Ed25519",
+   "type": "uses",
+   "method": "ast",
+   "confidence": "confirmed",
+   "evidence": "payments.py:23 return ed25519.Ed25519PrivateKey.generate()"
+  },
+  {
+   "source": "repo:code",
+   "target": "file:tls.go",
+   "type": "contains",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "tests/fixtures/code/tls.go"
+  },
+  {
+   "source": "file:tls.go",
+   "target": "fn:tls.go::main",
+   "type": "contains",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:13"
+  },
+  {
+   "source": "fn:tls.go::main",
+   "target": "op:c732f2b6f099dd0c",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:14"
+  },
+  {
+   "source": "op:c732f2b6f099dd0c",
+   "target": "alg:RSA-1024",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:14 rsa.GenerateKey(rand.Reader, 1024"
+  },
+  {
+   "source": "fn:tls.go::main",
+   "target": "op:33af13a7e5d7fe76",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:15"
+  },
+  {
+   "source": "op:33af13a7e5d7fe76",
+   "target": "alg:ECDSA-P-256",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:15 ecdsa.GenerateKey(elliptic.P256()"
+  },
+  {
+   "source": "fn:tls.go::main",
+   "target": "op:dc270b1526d72f64",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:16"
+  },
+  {
+   "source": "op:dc270b1526d72f64",
+   "target": "alg:SHA-1",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:16 sha1.Sum("
+  },
+  {
+   "source": "fn:tls.go::main",
+   "target": "op:e2c64edbe3ef5009",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:17"
+  },
+  {
+   "source": "op:e2c64edbe3ef5009",
+   "target": "alg:ML-KEM-768",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:17 mlkem.GenerateKey768("
+  },
+  {
+   "source": "fn:tls.go::main",
+   "target": "op:32c7760a74c914a1",
+   "type": "performs",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:18"
+  },
+  {
+   "source": "op:32c7760a74c914a1",
+   "target": "alg:X25519MLKEM768",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "tls.go:18 tls.X25519MLKEM768"
+  },
+  {
+   "source": "repo:code",
+   "target": "file:webcrypto.ts",
+   "type": "contains",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "tests/fixtures/code/webcrypto.ts"
+  },
+  {
+   "source": "file:webcrypto.ts",
+   "target": "op:89b4a83bb75c7bef",
+   "type": "performs",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:3"
+  },
+  {
+   "source": "op:89b4a83bb75c7bef",
+   "target": "alg:RSA-4096",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "webcrypto.ts:3 generateKeyPairSync(\"rsa\", { modulusLength: 4096"
+  },
+  {
+   "source": "file:webcrypto.ts",
+   "target": "op:3d9cc92d1308fe49",
+   "type": "performs",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:4"
+  },
+  {
+   "source": "op:3d9cc92d1308fe49",
+   "target": "alg:ECDSA-P-256",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "webcrypto.ts:4 generateKeyPairSync(\"ec\", { namedCurve: \"P-256"
+  },
+  {
+   "source": "file:webcrypto.ts",
+   "target": "op:281eba0503c7ab8f",
+   "type": "performs",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:5"
+  },
+  {
+   "source": "op:281eba0503c7ab8f",
+   "target": "alg:SHA-1",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "webcrypto.ts:5 createHash(\"sha1\""
+  },
+  {
+   "source": "file:webcrypto.ts",
+   "target": "op:be54b259f37d01f8",
+   "type": "performs",
+   "method": "filesystem",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:6"
+  },
+  {
+   "source": "op:be54b259f37d01f8",
+   "target": "alg:P-384",
+   "type": "uses",
+   "method": "pattern",
+   "confidence": "inferred",
+   "evidence": "webcrypto.ts:6 subtle.generateKey({ name: \"ECDH\", namedCurve: \"P-384"
+  },
+  {
+   "source": "file:classic.lab.chain.pem",
+   "target": "cert:24316c62cb7f7d04",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classic.lab.chain.pem"
+  },
+  {
+   "source": "file:classic.lab.chain.pem",
+   "target": "cert:198625e5c06c9a93",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classic.lab.chain.pem#1"
+  },
+  {
+   "source": "cert:198625e5c06c9a93",
+   "target": "alg:RSA-2048",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=classical-int,O=qready lab: subject public key"
+  },
+  {
+   "source": "file:classic.lab.pem",
+   "target": "cert:24316c62cb7f7d04",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classic.lab.pem"
+  },
+  {
+   "source": "file:classical-bundle.pem",
+   "target": "cert:039598c6e604232d",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classical-bundle.pem"
+  },
+  {
+   "source": "cert:039598c6e604232d",
+   "target": "alg:RSA-3072",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=classical-root,O=qready lab: subject public key"
+  },
+  {
+   "source": "file:classical-bundle.pem",
+   "target": "cert:198625e5c06c9a93",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classical-bundle.pem#1"
+  },
+  {
+   "source": "file:classical-int.pem",
+   "target": "cert:198625e5c06c9a93",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classical-int.pem"
+  },
+  {
+   "source": "file:classical-root.pem",
+   "target": "cert:039598c6e604232d",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "classical-root.pem"
+  },
+  {
+   "source": "file:expiring.lab.chain.pem",
+   "target": "cert:07fefbcf2829f219",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "expiring.lab.chain.pem"
+  },
+  {
+   "source": "file:expiring.lab.chain.pem",
+   "target": "cert:198625e5c06c9a93",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "expiring.lab.chain.pem#1"
+  },
+  {
+   "source": "file:expiring.lab.pem",
+   "target": "cert:07fefbcf2829f219",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "expiring.lab.pem"
+  },
+  {
+   "source": "file:hybridkex.lab.chain.pem",
+   "target": "cert:e6b3f34a439f9bde",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "hybridkex.lab.chain.pem"
+  },
+  {
+   "source": "file:hybridkex.lab.chain.pem",
+   "target": "cert:198625e5c06c9a93",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "hybridkex.lab.chain.pem#1"
+  },
+  {
+   "source": "file:hybridkex.lab.pem",
+   "target": "cert:e6b3f34a439f9bde",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "hybridkex.lab.pem"
+  },
+  {
+   "source": "file:legacy-1024.pem",
+   "target": "cert:4ce8603c9529aa56",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "legacy-1024.pem"
+  },
+  {
+   "source": "cert:4ce8603c9529aa56",
+   "target": "alg:RSA-1024",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=legacy-1024,O=qready lab: subject public key"
+  },
+  {
+   "source": "file:pqc-int.pem",
+   "target": "cert:b6c97936d6cd36ba",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "pqc-int.pem"
+  },
+  {
+   "source": "cert:b6c97936d6cd36ba",
+   "target": "alg:ML-DSA-65",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=pqc-int,O=qready lab: subject public key"
+  },
+  {
+   "source": "file:pqc-root.pem",
+   "target": "cert:be166fb1425d0d98",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "pqc-root.pem"
+  },
+  {
+   "source": "cert:be166fb1425d0d98",
+   "target": "alg:ML-DSA-87",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=pqc-root,O=qready lab: subject public key"
+  },
+  {
+   "source": "file:pqc.lab.chain.pem",
+   "target": "cert:d3650446c5e46bda",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "pqc.lab.chain.pem"
+  },
+  {
+   "source": "file:pqc.lab.chain.pem",
+   "target": "cert:b6c97936d6cd36ba",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "pqc.lab.chain.pem#1"
+  },
+  {
+   "source": "file:pqc.lab.pem",
+   "target": "cert:d3650446c5e46bda",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "pqc.lab.pem"
+  },
+  {
+   "source": "file:revoked.lab.pem",
+   "target": "cert:adfb63e5802b8580",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "revoked.lab.pem"
+  },
+  {
+   "source": "cert:adfb63e5802b8580",
+   "target": "alg:ECDSA-P-256",
+   "type": "has-key",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "CN=revoked.lab,O=qready lab: subject public key"
+  },
+  {
+   "source": "file:tls12.lab.chain.pem",
+   "target": "cert:c2a0737e1ae5ede4",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "tls12.lab.chain.pem"
+  },
+  {
+   "source": "file:tls12.lab.chain.pem",
+   "target": "cert:198625e5c06c9a93",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "tls12.lab.chain.pem#1"
+  },
+  {
+   "source": "file:tls12.lab.pem",
+   "target": "cert:c2a0737e1ae5ede4",
+   "type": "contains",
+   "method": "x509",
+   "confidence": "confirmed",
+   "evidence": "tls12.lab.pem"
+  },
+  {
+   "source": "manifest:go/go.mod",
+   "target": "lib:runtime:go",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "go/go.mod: go 1.23"
+  },
+  {
+   "source": "manifest:go/go.mod",
+   "target": "lib:golang:github.com/cloudflare/circl",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "go/go.mod: github.com/cloudflare/circl v1.6.1"
+  },
+  {
+   "source": "manifest:go/go.mod",
+   "target": "lib:golang:github.com/golang-jwt/jwt/v5",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "go/go.mod: github.com/golang-jwt/jwt/v5 v5.2.1"
+  },
+  {
+   "source": "manifest:go/go.mod",
+   "target": "lib:golang:golang.org/x/crypto",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "go/go.mod: golang.org/x/crypto v0.36.0"
+  },
+  {
+   "source": "manifest:java/build.gradle",
+   "target": "lib:maven:org.bouncycastle:bcpkix-jdk18on",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "java/build.gradle: org.bouncycastle:bcpkix-jdk18on 1.80"
+  },
+  {
+   "source": "manifest:java/pom.xml",
+   "target": "lib:maven:org.bouncycastle:bcprov-jdk18on",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "java/pom.xml: org.bouncycastle:bcprov-jdk18on 1.78.1"
+  },
+  {
+   "source": "manifest:java/pom.xml",
+   "target": "lib:maven:com.nimbusds:nimbus-jose-jwt",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "java/pom.xml: com.nimbusds:nimbus-jose-jwt 9.40"
+  },
+  {
+   "source": "manifest:java/pom.xml",
+   "target": "lib:runtime:java",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "java/pom.xml: java 21"
+  },
+  {
+   "source": "manifest:node/package-lock.json",
+   "target": "lib:npm:jose",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package-lock.json: jose 5.9.6"
+  },
+  {
+   "source": "manifest:node/package-lock.json",
+   "target": "lib:npm:node-forge",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package-lock.json: node-forge 1.3.1"
+  },
+  {
+   "source": "manifest:node/package-lock.json",
+   "target": "lib:npm:@noble/post-quantum",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package-lock.json: @noble/post-quantum 0.4.1"
+  },
+  {
+   "source": "manifest:node/package.json",
+   "target": "lib:npm:jose",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package.json: jose (not pinned)"
+  },
+  {
+   "source": "manifest:node/package.json",
+   "target": "lib:npm:node-forge",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package.json: node-forge 1.3.1"
+  },
+  {
+   "source": "manifest:node/package.json",
+   "target": "lib:npm:@noble/post-quantum",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package.json: @noble/post-quantum 0.4.1"
+  },
+  {
+   "source": "manifest:node/package.json",
+   "target": "lib:runtime:node",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "node/package.json: node >=22"
+  },
+  {
+   "source": "manifest:py/pyproject.toml",
+   "target": "lib:pypi:cryptography",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "py/pyproject.toml: cryptography (not pinned)"
+  },
+  {
+   "source": "manifest:py/pyproject.toml",
+   "target": "lib:pypi:paramiko",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "py/pyproject.toml: paramiko 3.5.1"
+  },
+  {
+   "source": "manifest:py/requirements.txt",
+   "target": "lib:pypi:cryptography",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "py/requirements.txt: cryptography 46.0.1"
+  },
+  {
+   "source": "manifest:py/requirements.txt",
+   "target": "lib:pypi:pyjwt",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "py/requirements.txt: pyjwt (not pinned)"
+  },
+  {
+   "source": "manifest:py/requirements.txt",
+   "target": "lib:pypi:oqs",
+   "type": "declares",
+   "method": "manifest",
+   "confidence": "confirmed",
+   "evidence": "py/requirements.txt: oqs 0.10.0"
+  },
+  {
+   "source": "hsm:qready-lab/lab-signing-v2",
+   "target": "alg:ECDSA-P-256",
+   "type": "is",
+   "method": "pkcs11",
+   "confidence": "confirmed",
+   "evidence": "token qready-lab: lab-signing-v2"
+  },
+  {
+   "source": "hsm:qready-lab/lab-signing-v1",
+   "target": "alg:ECDSA-P-256",
+   "type": "is",
+   "method": "pkcs11",
+   "confidence": "confirmed",
+   "evidence": "token qready-lab: lab-signing-v1"
+  },
+  {
+   "source": "hsm:qready-lab/lab-rsa-3072",
+   "target": "alg:RSA-3072",
+   "type": "is",
+   "method": "pkcs11",
+   "confidence": "confirmed",
+   "evidence": "token qready-lab: lab-rsa-3072"
+  },
+  {
+   "source": "op:c2ec8a304809ea7d",
+   "target": "lib:pypi:cryptography",
+   "type": "provided-by",
+   "method": "import-alias",
+   "confidence": "inferred",
+   "evidence": "payments.py: import cryptography.hazmat.primitives.asymmetric.rsa as rsa"
+  },
+  {
+   "source": "file:payments.py",
+   "target": "lib:pypi:cryptography",
+   "type": "imports",
+   "method": "import-alias",
+   "confidence": "inferred",
+   "evidence": "payments.py: import cryptography.hazmat.primitives.asymmetric.rsa as rsa"
+  },
+  {
+   "source": "op:7eb6f717ba4fc674",
+   "target": "lib:pypi:cryptography",
+   "type": "provided-by",
+   "method": "import-alias",
+   "confidence": "inferred",
+   "evidence": "payments.py: import cryptography.hazmat.primitives.asymmetric.x25519 as x25519"
+  },
+  {
+   "source": "op:b0af349e5081ecf0",
+   "target": "lib:pypi:cryptography",
+   "type": "provided-by",
+   "method": "import-alias",
+   "confidence": "inferred",
+   "evidence": "payments.py: import cryptography.hazmat.primitives.asymmetric.ec as ec"
+  },
+  {
+   "source": "op:d91d6fec38f5cf31",
+   "target": "lib:pypi:cryptography",
+   "type": "provided-by",
+   "method": "import-alias",
+   "confidence": "inferred",
+   "evidence": "payments.py: import cryptography.hazmat.primitives.asymmetric.ed25519 as ed25519"
+  },
+  {
+   "source": "cert:24316c62cb7f7d04",
+   "target": "cert:198625e5c06c9a93",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI f8a06432219f79485cbd9ab31db2dac6849fe99f = SKI of CN=classical-int,O=qready lab"
+  },
+  {
+   "source": "cert:d3650446c5e46bda",
+   "target": "cert:b6c97936d6cd36ba",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI 2b5a61c068d45c07aeacad49598d3df82f53ca53 = SKI of CN=pqc-int,O=qready lab"
+  },
+  {
+   "source": "cert:e6b3f34a439f9bde",
+   "target": "cert:198625e5c06c9a93",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI f8a06432219f79485cbd9ab31db2dac6849fe99f = SKI of CN=classical-int,O=qready lab"
+  },
+  {
+   "source": "cert:07fefbcf2829f219",
+   "target": "cert:198625e5c06c9a93",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI f8a06432219f79485cbd9ab31db2dac6849fe99f = SKI of CN=classical-int,O=qready lab"
+  },
+  {
+   "source": "cert:c2a0737e1ae5ede4",
+   "target": "cert:198625e5c06c9a93",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI f8a06432219f79485cbd9ab31db2dac6849fe99f = SKI of CN=classical-int,O=qready lab"
+  },
+  {
+   "source": "cert:198625e5c06c9a93",
+   "target": "cert:039598c6e604232d",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI 62c692741eb97b01493f2a20847302f98d9534d2 = SKI of CN=classical-root,O=qready lab"
+  },
+  {
+   "source": "cert:b6c97936d6cd36ba",
+   "target": "cert:be166fb1425d0d98",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI ed0d3771bda5bbfbb09d4a4fb0f8902623c1974e = SKI of CN=pqc-root,O=qready lab"
+  },
+  {
+   "source": "cert:adfb63e5802b8580",
+   "target": "cert:198625e5c06c9a93",
+   "type": "issued-by",
+   "method": "ski-aki",
+   "confidence": "confirmed",
+   "evidence": "AKI f8a06432219f79485cbd9ab31db2dac6849fe99f = SKI of CN=classical-int,O=qready lab"
+  },
+  {
+   "source": "task:9ecaf72d173e602e",
+   "target": "op:e59c2060f586bd6a",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "Signer.java:8"
+  },
+  {
+   "source": "task:e5ac121adf850c96",
+   "target": "op:0aa31805dfc83562",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "payments.py:7"
+  },
+  {
+   "source": "task:18c07f52eb49c8d8",
+   "target": "op:c732f2b6f099dd0c",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "tls.go:14"
+  },
+  {
+   "source": "task:23051eb8ce885efa",
+   "target": "op:dc270b1526d72f64",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "tls.go:16"
+  },
+  {
+   "source": "task:ab4e8f16699fbb29",
+   "target": "op:281eba0503c7ab8f",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:5"
+  },
+  {
+   "source": "task:70c196eb54913acb",
+   "target": "cert:07fefbcf2829f219",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "expiring.lab.chain.pem (+1 more: expiring.lab.pem)"
+  },
+  {
+   "source": "task:f16d1392fae0e4d5",
+   "target": "cert:4ce8603c9529aa56",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "legacy-1024.pem"
+  },
+  {
+   "source": "task:bebb6da9186de046",
+   "target": "cert:4ce8603c9529aa56",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "legacy-1024.pem"
+  },
+  {
+   "source": "task:f73518fa0ce876c5",
+   "target": "cert:07fefbcf2829f219",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44304"
+  },
+  {
+   "source": "task:eec50d7fbbd08c03",
+   "target": "op:2c14e0125a09095f",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "Signer.java:10"
+  },
+  {
+   "source": "task:7e16d31370a8d1fb",
+   "target": "op:7eb6f717ba4fc674",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "payments.py:15"
+  },
+  {
+   "source": "task:dcfcde36b78af670",
+   "target": "op:be54b259f37d01f8",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:6"
+  },
+  {
+   "source": "task:b96f97f1d211e92a",
+   "target": "tls:127.0.0.1:44301",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44301"
+  },
+  {
+   "source": "task:1b135219622d4788",
+   "target": "tls:127.0.0.1:44305",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305"
+  },
+  {
+   "source": "task:912f77a83d91ee8d",
+   "target": "tls:127.0.0.1:44305",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305"
+  },
+  {
+   "source": "task:bda26609ac2eb2a7",
+   "target": "op:5b54a7055ffa52d5",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "Signer.java:5"
+  },
+  {
+   "source": "task:eacfee6db2ad2bbd",
+   "target": "op:174550b7f34ec2c3",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "Signer.java:7"
+  },
+  {
+   "source": "task:78b9a4be014e721e",
+   "target": "op:c2ec8a304809ea7d",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "payments.py:11"
+  },
+  {
+   "source": "task:48fc9ab1ab01a09c",
+   "target": "op:b0af349e5081ecf0",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "payments.py:19"
+  },
+  {
+   "source": "task:831c4f1ead8af5af",
+   "target": "op:d91d6fec38f5cf31",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "payments.py:23"
+  },
+  {
+   "source": "task:8965fe16ee2fa4e9",
+   "target": "op:33af13a7e5d7fe76",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "tls.go:15"
+  },
+  {
+   "source": "task:0fd379c9e5feeb48",
+   "target": "op:89b4a83bb75c7bef",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:3"
+  },
+  {
+   "source": "task:7bcc94bb66e0f8b4",
+   "target": "op:3d9cc92d1308fe49",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "webcrypto.ts:4"
+  },
+  {
+   "source": "task:8d004cc2b9b19808",
+   "target": "cert:24316c62cb7f7d04",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "classic.lab.chain.pem (+1 more: classic.lab.pem)"
+  },
+  {
+   "source": "task:9ce50f2ca13ac0af",
+   "target": "cert:198625e5c06c9a93",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "classic.lab.chain.pem#1 (+5 more: classical-bundle.pem#1, classical-int.pem, expiring.lab.chain.pem#1, hybridkex.lab.chain.pem#1, tls12.lab.chain.pem#1)"
+  },
+  {
+   "source": "task:b8fe1b637579d8d8",
+   "target": "cert:039598c6e604232d",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "classical-bundle.pem (+1 more: classical-root.pem)"
+  },
+  {
+   "source": "task:5e76146e2017488f",
+   "target": "cert:07fefbcf2829f219",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "expiring.lab.chain.pem (+1 more: expiring.lab.pem)"
+  },
+  {
+   "source": "task:6baff82aca70d3cc",
+   "target": "cert:e6b3f34a439f9bde",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "hybridkex.lab.chain.pem (+1 more: hybridkex.lab.pem)"
+  },
+  {
+   "source": "task:017f8d4b45ae4919",
+   "target": "cert:adfb63e5802b8580",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "revoked.lab.pem"
+  },
+  {
+   "source": "task:08564ad85146b986",
+   "target": "cert:c2a0737e1ae5ede4",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "tls12.lab.chain.pem (+1 more: tls12.lab.pem)"
+  },
+  {
+   "source": "task:3ae4209bf93add67",
+   "target": "cert:24316c62cb7f7d04",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44301"
+  },
+  {
+   "source": "task:29ed250794645662",
+   "target": "cert:e6b3f34a439f9bde",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44303"
+  },
+  {
+   "source": "task:63fa66eab21cf39f",
+   "target": "cert:07fefbcf2829f219",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44304"
+  },
+  {
+   "source": "task:b6bed4f389be9fe7",
+   "target": "cert:c2a0737e1ae5ede4",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305"
+  },
+  {
+   "source": "task:7f5eff40d860ae6e",
+   "target": "op:78697f19199f917c",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "Signer.java:9"
+  },
+  {
+   "source": "task:485c40ace57754d1",
+   "target": "op:e2c64edbe3ef5009",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "tls.go:17"
+  },
+  {
+   "source": "task:8d6de91b32ca5306",
+   "target": "op:32c7760a74c914a1",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "tls.go:18"
+  },
+  {
+   "source": "task:0ea2d61c7cf6dec2",
+   "target": "lib:golang:github.com/cloudflare/circl",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "go/go.mod"
+  },
+  {
+   "source": "task:9cd0dbdcf8bf6e88",
+   "target": "lib:runtime:go",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "go/go.mod"
+  },
+  {
+   "source": "task:99b4b971df9bda09",
+   "target": "lib:maven:org.bouncycastle:bcpkix-jdk18on",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "java/build.gradle"
+  },
+  {
+   "source": "task:431210460dfec374",
+   "target": "lib:runtime:java",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "java/pom.xml"
+  },
+  {
+   "source": "task:bfc6fb0ca6413bff",
+   "target": "lib:maven:org.bouncycastle:bcprov-jdk18on",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "java/pom.xml"
+  },
+  {
+   "source": "task:ba706cd86e79d64f",
+   "target": "lib:npm:@noble/post-quantum",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "node/package-lock.json"
+  },
+  {
+   "source": "task:aa0db4e5cde10a6b",
+   "target": "lib:npm:node-forge",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "node/package-lock.json"
+  },
+  {
+   "source": "task:0e26775d99b904ff",
+   "target": "lib:npm:@noble/post-quantum",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "node/package.json"
+  },
+  {
+   "source": "task:d4f9f8309d10a572",
+   "target": "lib:runtime:node",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "node/package.json"
+  },
+  {
+   "source": "task:b2a69161dfcb9252",
+   "target": "lib:npm:node-forge",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "node/package.json"
+  },
+  {
+   "source": "task:6f57d81e05c4ea2a",
+   "target": "lib:pypi:cryptography",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "py/pyproject.toml"
+  },
+  {
+   "source": "task:c9526194bbaee15c",
+   "target": "lib:pypi:cryptography",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "py/requirements.txt"
+  },
+  {
+   "source": "task:0efb351579d9b899",
+   "target": "lib:pypi:oqs",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "py/requirements.txt"
+  },
+  {
+   "source": "task:a54efa4a4f1323fd",
+   "target": "cert:b6c97936d6cd36ba",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "pqc-int.pem (+1 more: pqc.lab.chain.pem#1)"
+  },
+  {
+   "source": "task:6e9c54d43773d719",
+   "target": "cert:be166fb1425d0d98",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "pqc-root.pem"
+  },
+  {
+   "source": "task:10646daf21a1a0c4",
+   "target": "cert:d3650446c5e46bda",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "pqc.lab.chain.pem (+1 more: pqc.lab.pem)"
+  },
+  {
+   "source": "task:eb2919002397c4c1",
+   "target": "cert:d3650446c5e46bda",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44302"
+  },
+  {
+   "source": "task:cb77007db1beffd3",
+   "target": "tls:127.0.0.1:44302",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44302"
+  },
+  {
+   "source": "task:c73e7e690e0c072f",
+   "target": "tls:127.0.0.1:44303",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44303"
+  },
+  {
+   "source": "task:8532b3b6e89b8f45",
+   "target": "tls:127.0.0.1:44304",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44304"
+  },
+  {
+   "source": "task:593efd64ccf70c2e",
+   "target": "tls:127.0.0.1:44305",
+   "type": "affects",
+   "method": "finding",
+   "confidence": "confirmed",
+   "evidence": "127.0.0.1:44305"
+  }
+ ],
+ "unresolved": [
+  {
+   "node": "op:5b54a7055ffa52d5",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:174550b7f34ec2c3",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:e59c2060f586bd6a",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:78697f19199f917c",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:2c14e0125a09095f",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:0aa31805dfc83562",
+   "relation": "provided-by",
+   "reason": "standard library of the python runtime; no scanned manifest pins its version"
+  },
+  {
+   "node": "op:c732f2b6f099dd0c",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:33af13a7e5d7fe76",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:dc270b1526d72f64",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:e2c64edbe3ef5009",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:32c7760a74c914a1",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:89b4a83bb75c7bef",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:3d9cc92d1308fe49",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:281eba0503c7ab8f",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "op:be54b259f37d01f8",
+   "relation": "provided-by",
+   "reason": "no import of a known cryptographic library matched this call"
+  },
+  {
+   "node": "task:eaa0a91064dd528b",
+   "relation": "affects",
+   "reason": "no graph node for qready-lab/lab-rsa-3072"
+  },
+  {
+   "node": "task:e170b41eb6e52c97",
+   "relation": "affects",
+   "reason": "no graph node for qready-lab/lab-signing-v1"
+  },
+  {
+   "node": "task:aa3a69da94da2efc",
+   "relation": "affects",
+   "reason": "no graph node for qready-lab/lab-signing-v2"
+  }
+ ]
+}

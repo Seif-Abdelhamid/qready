@@ -41,7 +41,7 @@ def test_nojekyll_so_pages_serves_init_py():
 def test_pages_reference_current_asset_versions():
     pages = {
         "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
-        "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css"),
+        "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css", "dashboard/graph.js"),
     }
     for page, assets in pages.items():
         html = (ROOT / "docs" / page).read_text()
@@ -70,3 +70,13 @@ def test_dashboard_dataset_is_the_committed_lab_scan():
     cbom = json.loads((ROOT / "docs/data/lab-cbom.json").read_text())
     assert cbom["bomFormat"] == "CycloneDX" and cbom["specVersion"] == "1.6"
     assert cbom["dependencies"] and any(c["type"] == "library" for c in cbom["components"])
+
+
+def test_dashboard_graph_dataset_and_view():
+    """The dashboard ships the lab graph and loads it through graph.js, which escapes file values."""
+    g = json.loads((ROOT / "docs/data/lab-graph.json").read_text())
+    assert g["format"] == "qready-graph" and g["counts"]["nodes"] == len(g["nodes"])
+    assert {e["confidence"] for e in g["edges"]} <= {"confirmed", "inferred"}
+    js = (ROOT / "docs/dashboard/graph.js").read_text()
+    assert "esc(" in js and "innerHTML" in js and "fetch(" not in js  # renders only what app.js hands it
+    assert "../data/lab-graph.json" in (ROOT / "docs/dashboard/app.js").read_text()

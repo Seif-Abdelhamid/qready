@@ -30,7 +30,7 @@
     unknown: "var(--p2)",
   };
   const LAB_LABEL = "qready lab scan: 5 local TLS servers, 2 PKIs, source fixtures, a SoftHSM2 token, 7 manifests";
-  const state = { findings: [], cbom: null, label: "", lab: null, prio: new Set(PRIOS), source: "", q: "" };
+  const state = { findings: [], cbom: null, graph: null, label: "", lab: null, prio: new Set(PRIOS), source: "", q: "" };
 
   const prop = (c, name) => ((c.properties || []).find((x) => x.name === name) || {}).value || "";
   const comps = () => (state.cbom && state.cbom.components) || [];
@@ -213,9 +213,14 @@
     algorithms();
     chains();
     libraries();
+    if (window.qreadyGraph) window.qreadyGraph.render(state.graph, $("#graph"));
   }
 
   function accept(obj) {
+    if (window.qreadyGraph && window.qreadyGraph.accepts(obj)) {
+      state.graph = obj;
+      return "graph";
+    }
     if (obj && obj.bomFormat === "CycloneDX") {
       state.cbom = obj;
       return "CBOM";
@@ -224,7 +229,7 @@
       state.findings = obj.findings;
       return "findings";
     }
-    throw new Error("not a qready findings file or a CycloneDX CBOM");
+    throw new Error("not a qready findings file, CycloneDX CBOM or qready graph");
   }
 
   async function loadFiles(files) {
@@ -268,10 +273,12 @@
     if (!state.lab) return;
     state.findings = state.lab.findings;
     state.cbom = state.lab.cbom;
+    state.graph = state.lab.graph;
     state.label = LAB_LABEL;
     render();
   });
 
+  if (window.qreadyGraph) window.qreadyGraph.bind($("#graph"));
   const veil = $("#dropveil");
   let depth = 0;
   window.addEventListener("dragenter", (e) => {
@@ -310,14 +317,15 @@
   }
 
   Promise.all(
-    ["../data/lab-findings.json", "../data/lab-cbom.json"].map((u) =>
+    ["../data/lab-findings.json", "../data/lab-cbom.json", "../data/lab-graph.json"].map((u) =>
       fetch(u, { cache: "no-store" }).then((r) => r.json()),
     ),
   )
-    .then(([f, c]) => {
-      state.lab = { findings: f.findings, cbom: c };
+    .then(([f, c, gr]) => {
+      state.lab = { findings: f.findings, cbom: c, graph: gr };
       accept(f);
       accept(c);
+      accept(gr);
       state.label = LAB_LABEL;
       render();
     })

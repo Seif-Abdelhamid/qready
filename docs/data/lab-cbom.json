@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:12af458f-6f90-460a-9ee5-b577540a311b",
+  "serialNumber": "urn:uuid:9822c46a-3162-4e7e-8a0d-39d2bf79b89b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-06T20:08:27+00:00",
+    "timestamp": "2026-12-06T21:04:20+00:00",
     "tools": {
       "components": [
         {
@@ -632,110 +632,17 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cert:28a6f9888ef25238a1921018b3ccaac3f0ab928e9946dd999b242ec96eee0ed5",
-      "name": "CN=expiring.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=expiring.lab,O=qready lab",
-          "issuerName": "CN=classical-int,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:20+00:00",
-          "notValidAfter": "2026-12-11T20:08:20+00:00",
-          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:28a6f9888ef25238a1921018b3ccaac3f0ab928e9946dd999b242ec96eee0ed5-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "127.0.0.1:44304"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "28a6f9888ef25238a1921018b3ccaac3f0ab928e9946dd999b242ec96eee0ed5"
-        },
-        {
-          "name": "qready:ca",
-          "value": "false"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:29682b16622bbf737c783f1c10cea77f2331e3238f6868e2ca307ff563595b7b",
-      "name": "CN=tls12.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=tls12.lab,O=qready lab",
-          "issuerName": "CN=classical-int,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:21+00:00",
-          "notValidAfter": "2027-03-06T20:08:21+00:00",
-          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:29682b16622bbf737c783f1c10cea77f2331e3238f6868e2ca307ff563595b7b-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "127.0.0.1:44305"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "29682b16622bbf737c783f1c10cea77f2331e3238f6868e2ca307ff563595b7b"
-        },
-        {
-          "name": "qready:ca",
-          "value": "false"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:57110d8b8dbe6c9831fd93aa2ec9160b062064990b9fd1468ebea28ca91858ea",
-      "name": "CN=pqc-int,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=pqc-int,O=qready lab",
-          "issuerName": "CN=pqc-root,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:21+00:00",
-          "notValidAfter": "2031-12-05T20:08:21+00:00",
-          "signatureAlgorithmRef": "algo:ml-dsa-87",
-          "subjectPublicKeyRef": "key:57110d8b8dbe6c9831fd93aa2ec9160b062064990b9fd1468ebea28ca91858ea-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "pqc-int.pem"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "57110d8b8dbe6c9831fd93aa2ec9160b062064990b9fd1468ebea28ca91858ea"
-        },
-        {
-          "name": "qready:ca",
-          "value": "true"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:8895f59a0a0728be68f87e5b154ff130d80e5ff2e1544e4b490249a5ed9af3e4",
+      "bom-ref": "cert:039598c6e604232d977599ceb063f43ecd7bb044dd7021bcc354e78c3d628450",
       "name": "CN=classical-root,O=qready lab",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "subjectName": "CN=classical-root,O=qready lab",
           "issuerName": "CN=classical-root,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:20+00:00",
-          "notValidAfter": "2036-12-03T20:08:20+00:00",
+          "notValidBefore": "2026-12-06T21:04:17+00:00",
+          "notValidAfter": "2036-12-03T21:04:17+00:00",
           "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:8895f59a0a0728be68f87e5b154ff130d80e5ff2e1544e4b490249a5ed9af3e4-pub",
+          "subjectPublicKeyRef": "key:039598c6e604232d977599ceb063f43ecd7bb044dd7021bcc354e78c3d628450-pub",
           "certificateFormat": "X.509"
         }
       },
@@ -746,7 +653,7 @@
         },
         {
           "name": "qready:sha256",
-          "value": "8895f59a0a0728be68f87e5b154ff130d80e5ff2e1544e4b490249a5ed9af3e4"
+          "value": "039598c6e604232d977599ceb063f43ecd7bb044dd7021bcc354e78c3d628450"
         },
         {
           "name": "qready:ca",
@@ -756,17 +663,48 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0",
+      "bom-ref": "cert:07fefbcf2829f219ff3284165ea49bc9e752c3dff983300930b27bfc5bf1456c",
+      "name": "CN=expiring.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=expiring.lab,O=qready lab",
+          "issuerName": "CN=classical-int,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:17+00:00",
+          "notValidAfter": "2026-12-11T21:04:17+00:00",
+          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
+          "subjectPublicKeyRef": "key:07fefbcf2829f219ff3284165ea49bc9e752c3dff983300930b27bfc5bf1456c-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "127.0.0.1:44304"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "07fefbcf2829f219ff3284165ea49bc9e752c3dff983300930b27bfc5bf1456c"
+        },
+        {
+          "name": "qready:ca",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb",
       "name": "CN=classical-int,O=qready lab",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "subjectName": "CN=classical-int,O=qready lab",
           "issuerName": "CN=classical-root,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:20+00:00",
-          "notValidAfter": "2031-12-05T20:08:20+00:00",
+          "notValidBefore": "2026-12-06T21:04:17+00:00",
+          "notValidAfter": "2031-12-05T21:04:17+00:00",
           "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0-pub",
+          "subjectPublicKeyRef": "key:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb-pub",
           "certificateFormat": "X.509"
         }
       },
@@ -777,7 +715,7 @@
         },
         {
           "name": "qready:sha256",
-          "value": "a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0"
+          "value": "198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb"
         },
         {
           "name": "qready:ca",
@@ -787,17 +725,17 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cert:b0e1059a4caaf13afaa82b446910ba63625fe35d0549533c5d9d86b90a0b5359",
+      "bom-ref": "cert:24316c62cb7f7d0419e9354fa3f879dbc29c9ef4b1cfe43844168cf95867ef8e",
       "name": "CN=classic.lab,O=qready lab",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "subjectName": "CN=classic.lab,O=qready lab",
           "issuerName": "CN=classical-int,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:20+00:00",
-          "notValidAfter": "2027-03-06T20:08:20+00:00",
+          "notValidBefore": "2026-12-06T21:04:17+00:00",
+          "notValidAfter": "2027-03-06T21:04:17+00:00",
           "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:b0e1059a4caaf13afaa82b446910ba63625fe35d0549533c5d9d86b90a0b5359-pub",
+          "subjectPublicKeyRef": "key:24316c62cb7f7d0419e9354fa3f879dbc29c9ef4b1cfe43844168cf95867ef8e-pub",
           "certificateFormat": "X.509"
         }
       },
@@ -808,7 +746,7 @@
         },
         {
           "name": "qready:sha256",
-          "value": "b0e1059a4caaf13afaa82b446910ba63625fe35d0549533c5d9d86b90a0b5359"
+          "value": "24316c62cb7f7d0419e9354fa3f879dbc29c9ef4b1cfe43844168cf95867ef8e"
         },
         {
           "name": "qready:ca",
@@ -818,141 +756,17 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "cert:bc43a30616dbf4aea8bcc3b7809d57f6e973572260c4f26f26da1090bf3d8c48",
-      "name": "CN=pqc-root,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=pqc-root,O=qready lab",
-          "issuerName": "CN=pqc-root,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:21+00:00",
-          "notValidAfter": "2036-12-03T20:08:21+00:00",
-          "signatureAlgorithmRef": "algo:ml-dsa-87",
-          "subjectPublicKeyRef": "key:bc43a30616dbf4aea8bcc3b7809d57f6e973572260c4f26f26da1090bf3d8c48-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "pqc-root.pem"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "bc43a30616dbf4aea8bcc3b7809d57f6e973572260c4f26f26da1090bf3d8c48"
-        },
-        {
-          "name": "qready:ca",
-          "value": "true"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:c6a7248e0ac21769a76e023f2a6568cc7c03bcf639a97e7d54a42b6489bc5288",
-      "name": "CN=revoked.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=revoked.lab,O=qready lab",
-          "issuerName": "CN=classical-int,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:21+00:00",
-          "notValidAfter": "2027-03-06T20:08:21+00:00",
-          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:c6a7248e0ac21769a76e023f2a6568cc7c03bcf639a97e7d54a42b6489bc5288-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "revoked.lab.pem"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "c6a7248e0ac21769a76e023f2a6568cc7c03bcf639a97e7d54a42b6489bc5288"
-        },
-        {
-          "name": "qready:ca",
-          "value": "false"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:d02dfeb94daa01949377d610c9b27ca2fc93f2e8e8fbfcc019f3e5f93866a0a4",
-      "name": "CN=hybridkex.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=hybridkex.lab,O=qready lab",
-          "issuerName": "CN=classical-int,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:20+00:00",
-          "notValidAfter": "2027-03-06T20:08:20+00:00",
-          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
-          "subjectPublicKeyRef": "key:d02dfeb94daa01949377d610c9b27ca2fc93f2e8e8fbfcc019f3e5f93866a0a4-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "127.0.0.1:44303"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "d02dfeb94daa01949377d610c9b27ca2fc93f2e8e8fbfcc019f3e5f93866a0a4"
-        },
-        {
-          "name": "qready:ca",
-          "value": "false"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:e700b64c21491c7b6488f961ac47257c706ab92b95127a1fd7b1a37152d7f295",
-      "name": "CN=pqc.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "certificate",
-        "certificateProperties": {
-          "subjectName": "CN=pqc.lab,O=qready lab",
-          "issuerName": "CN=pqc-int,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:21+00:00",
-          "notValidAfter": "2027-03-06T20:08:21+00:00",
-          "signatureAlgorithmRef": "algo:ml-dsa-65",
-          "subjectPublicKeyRef": "key:e700b64c21491c7b6488f961ac47257c706ab92b95127a1fd7b1a37152d7f295-pub",
-          "certificateFormat": "X.509"
-        }
-      },
-      "properties": [
-        {
-          "name": "qready:location",
-          "value": "127.0.0.1:44302"
-        },
-        {
-          "name": "qready:sha256",
-          "value": "e700b64c21491c7b6488f961ac47257c706ab92b95127a1fd7b1a37152d7f295"
-        },
-        {
-          "name": "qready:ca",
-          "value": "false"
-        }
-      ]
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "cert:fcad3360481f8c10d4f3e30086c53016bb99e960c077ef168cade7b09a65925b",
+      "bom-ref": "cert:4ce8603c9529aa565ac731f35fd2ffc7e8978794fee7d49e1e82ad628ccedd7e",
       "name": "CN=legacy-1024,O=qready lab",
       "cryptoProperties": {
         "assetType": "certificate",
         "certificateProperties": {
           "subjectName": "CN=legacy-1024,O=qready lab",
           "issuerName": "CN=legacy-1024,O=qready lab",
-          "notValidBefore": "2026-12-06T20:08:21+00:00",
-          "notValidAfter": "2027-12-06T20:08:21+00:00",
+          "notValidBefore": "2026-12-06T21:04:18+00:00",
+          "notValidAfter": "2027-12-06T21:04:18+00:00",
           "signatureAlgorithmRef": "algo:sha1withrsaencryption",
-          "subjectPublicKeyRef": "key:fcad3360481f8c10d4f3e30086c53016bb99e960c077ef168cade7b09a65925b-pub",
+          "subjectPublicKeyRef": "key:4ce8603c9529aa565ac731f35fd2ffc7e8978794fee7d49e1e82ad628ccedd7e-pub",
           "certificateFormat": "X.509"
         }
       },
@@ -963,11 +777,197 @@
         },
         {
           "name": "qready:sha256",
-          "value": "fcad3360481f8c10d4f3e30086c53016bb99e960c077ef168cade7b09a65925b"
+          "value": "4ce8603c9529aa565ac731f35fd2ffc7e8978794fee7d49e1e82ad628ccedd7e"
         },
         {
           "name": "qready:ca",
           "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:adfb63e5802b8580f810659567f526237ceeb942308a8db7e6c65bdf8c689c57",
+      "name": "CN=revoked.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=revoked.lab,O=qready lab",
+          "issuerName": "CN=classical-int,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:18+00:00",
+          "notValidAfter": "2027-03-06T21:04:18+00:00",
+          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
+          "subjectPublicKeyRef": "key:adfb63e5802b8580f810659567f526237ceeb942308a8db7e6c65bdf8c689c57-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "revoked.lab.pem"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "adfb63e5802b8580f810659567f526237ceeb942308a8db7e6c65bdf8c689c57"
+        },
+        {
+          "name": "qready:ca",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:b6c97936d6cd36ba29b87e6df8a345c522202d6e29df3852e221f8050fe187fb",
+      "name": "CN=pqc-int,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=pqc-int,O=qready lab",
+          "issuerName": "CN=pqc-root,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:18+00:00",
+          "notValidAfter": "2031-12-05T21:04:18+00:00",
+          "signatureAlgorithmRef": "algo:ml-dsa-87",
+          "subjectPublicKeyRef": "key:b6c97936d6cd36ba29b87e6df8a345c522202d6e29df3852e221f8050fe187fb-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "pqc-int.pem"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "b6c97936d6cd36ba29b87e6df8a345c522202d6e29df3852e221f8050fe187fb"
+        },
+        {
+          "name": "qready:ca",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:be166fb1425d0d9855fb44206a30e1e13357ed72945481f0b4c74738653b4439",
+      "name": "CN=pqc-root,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=pqc-root,O=qready lab",
+          "issuerName": "CN=pqc-root,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:18+00:00",
+          "notValidAfter": "2036-12-03T21:04:18+00:00",
+          "signatureAlgorithmRef": "algo:ml-dsa-87",
+          "subjectPublicKeyRef": "key:be166fb1425d0d9855fb44206a30e1e13357ed72945481f0b4c74738653b4439-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "pqc-root.pem"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "be166fb1425d0d9855fb44206a30e1e13357ed72945481f0b4c74738653b4439"
+        },
+        {
+          "name": "qready:ca",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:c2a0737e1ae5ede4a88b056a5005d81038e6cad9e444d7fc0bc745ce8cff0f98",
+      "name": "CN=tls12.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=tls12.lab,O=qready lab",
+          "issuerName": "CN=classical-int,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:17+00:00",
+          "notValidAfter": "2027-03-06T21:04:17+00:00",
+          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
+          "subjectPublicKeyRef": "key:c2a0737e1ae5ede4a88b056a5005d81038e6cad9e444d7fc0bc745ce8cff0f98-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "127.0.0.1:44305"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "c2a0737e1ae5ede4a88b056a5005d81038e6cad9e444d7fc0bc745ce8cff0f98"
+        },
+        {
+          "name": "qready:ca",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:d3650446c5e46bda8cfaf8c8c42178eac96cfd9bf745d978836018892d2d6789",
+      "name": "CN=pqc.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=pqc.lab,O=qready lab",
+          "issuerName": "CN=pqc-int,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:18+00:00",
+          "notValidAfter": "2027-03-06T21:04:18+00:00",
+          "signatureAlgorithmRef": "algo:ml-dsa-65",
+          "subjectPublicKeyRef": "key:d3650446c5e46bda8cfaf8c8c42178eac96cfd9bf745d978836018892d2d6789-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "127.0.0.1:44302"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "d3650446c5e46bda8cfaf8c8c42178eac96cfd9bf745d978836018892d2d6789"
+        },
+        {
+          "name": "qready:ca",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:e6b3f34a439f9bdedc91860283c9348a8a0e81127fe55357e3da6b18bdad189f",
+      "name": "CN=hybridkex.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=hybridkex.lab,O=qready lab",
+          "issuerName": "CN=classical-int,O=qready lab",
+          "notValidBefore": "2026-12-06T21:04:17+00:00",
+          "notValidAfter": "2027-03-06T21:04:17+00:00",
+          "signatureAlgorithmRef": "algo:sha256withrsaencryption",
+          "subjectPublicKeyRef": "key:e6b3f34a439f9bdedc91860283c9348a8a0e81127fe55357e3da6b18bdad189f-pub",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qready:location",
+          "value": "127.0.0.1:44303"
+        },
+        {
+          "name": "qready:sha256",
+          "value": "e6b3f34a439f9bdedc91860283c9348a8a0e81127fe55357e3da6b18bdad189f"
+        },
+        {
+          "name": "qready:ca",
+          "value": "false"
         }
       ]
     },
@@ -1057,43 +1057,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:28a6f9888ef25238a1921018b3ccaac3f0ab928e9946dd999b242ec96eee0ed5-pub",
-      "name": "public key of CN=expiring.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "related-crypto-material",
-        "relatedCryptoMaterialProperties": {
-          "type": "public-key",
-          "algorithmRef": "algo:ecdsa-p-256"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "key:29682b16622bbf737c783f1c10cea77f2331e3238f6868e2ca307ff563595b7b-pub",
-      "name": "public key of CN=tls12.lab,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "related-crypto-material",
-        "relatedCryptoMaterialProperties": {
-          "type": "public-key",
-          "algorithmRef": "algo:rsa-2048"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "key:57110d8b8dbe6c9831fd93aa2ec9160b062064990b9fd1468ebea28ca91858ea-pub",
-      "name": "public key of CN=pqc-int,O=qready lab",
-      "cryptoProperties": {
-        "assetType": "related-crypto-material",
-        "relatedCryptoMaterialProperties": {
-          "type": "public-key",
-          "algorithmRef": "algo:ml-dsa-65"
-        }
-      }
-    },
-    {
-      "type": "cryptographic-asset",
-      "bom-ref": "key:8895f59a0a0728be68f87e5b154ff130d80e5ff2e1544e4b490249a5ed9af3e4-pub",
+      "bom-ref": "key:039598c6e604232d977599ceb063f43ecd7bb044dd7021bcc354e78c3d628450-pub",
       "name": "public key of CN=classical-root,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
@@ -1105,7 +1069,19 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0-pub",
+      "bom-ref": "key:07fefbcf2829f219ff3284165ea49bc9e752c3dff983300930b27bfc5bf1456c-pub",
+      "name": "public key of CN=expiring.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algo:ecdsa-p-256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb-pub",
       "name": "public key of CN=classical-int,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
@@ -1117,7 +1093,7 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:b0e1059a4caaf13afaa82b446910ba63625fe35d0549533c5d9d86b90a0b5359-pub",
+      "bom-ref": "key:24316c62cb7f7d0419e9354fa3f879dbc29c9ef4b1cfe43844168cf95867ef8e-pub",
       "name": "public key of CN=classic.lab,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
@@ -1129,19 +1105,19 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:bc43a30616dbf4aea8bcc3b7809d57f6e973572260c4f26f26da1090bf3d8c48-pub",
-      "name": "public key of CN=pqc-root,O=qready lab",
+      "bom-ref": "key:4ce8603c9529aa565ac731f35fd2ffc7e8978794fee7d49e1e82ad628ccedd7e-pub",
+      "name": "public key of CN=legacy-1024,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
         "relatedCryptoMaterialProperties": {
           "type": "public-key",
-          "algorithmRef": "algo:ml-dsa-87"
+          "algorithmRef": "algo:rsa-1024"
         }
       }
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:c6a7248e0ac21769a76e023f2a6568cc7c03bcf639a97e7d54a42b6489bc5288-pub",
+      "bom-ref": "key:adfb63e5802b8580f810659567f526237ceeb942308a8db7e6c65bdf8c689c57-pub",
       "name": "public key of CN=revoked.lab,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
@@ -1153,19 +1129,43 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:d02dfeb94daa01949377d610c9b27ca2fc93f2e8e8fbfcc019f3e5f93866a0a4-pub",
-      "name": "public key of CN=hybridkex.lab,O=qready lab",
+      "bom-ref": "key:b6c97936d6cd36ba29b87e6df8a345c522202d6e29df3852e221f8050fe187fb-pub",
+      "name": "public key of CN=pqc-int,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
         "relatedCryptoMaterialProperties": {
           "type": "public-key",
-          "algorithmRef": "algo:ecdsa-p-256"
+          "algorithmRef": "algo:ml-dsa-65"
         }
       }
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:e700b64c21491c7b6488f961ac47257c706ab92b95127a1fd7b1a37152d7f295-pub",
+      "bom-ref": "key:be166fb1425d0d9855fb44206a30e1e13357ed72945481f0b4c74738653b4439-pub",
+      "name": "public key of CN=pqc-root,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algo:ml-dsa-87"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key:c2a0737e1ae5ede4a88b056a5005d81038e6cad9e444d7fc0bc745ce8cff0f98-pub",
+      "name": "public key of CN=tls12.lab,O=qready lab",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "algo:rsa-2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key:d3650446c5e46bda8cfaf8c8c42178eac96cfd9bf745d978836018892d2d6789-pub",
       "name": "public key of CN=pqc.lab,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
@@ -1177,13 +1177,13 @@
     },
     {
       "type": "cryptographic-asset",
-      "bom-ref": "key:fcad3360481f8c10d4f3e30086c53016bb99e960c077ef168cade7b09a65925b-pub",
-      "name": "public key of CN=legacy-1024,O=qready lab",
+      "bom-ref": "key:e6b3f34a439f9bdedc91860283c9348a8a0e81127fe55357e3da6b18bdad189f-pub",
+      "name": "public key of CN=hybridkex.lab,O=qready lab",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
         "relatedCryptoMaterialProperties": {
           "type": "public-key",
-          "algorithmRef": "algo:rsa-1024"
+          "algorithmRef": "algo:ecdsa-p-256"
         }
       }
     },
@@ -1521,7 +1521,7 @@
           ],
           "cryptoRefArray": [
             "algo:x25519",
-            "cert:b0e1059a4caaf13afaa82b446910ba63625fe35d0549533c5d9d86b90a0b5359"
+            "cert:24316c62cb7f7d0419e9354fa3f879dbc29c9ef4b1cfe43844168cf95867ef8e"
           ],
           "version": "1.3"
         }
@@ -1551,7 +1551,7 @@
           ],
           "cryptoRefArray": [
             "algo:x25519mlkem768",
-            "cert:e700b64c21491c7b6488f961ac47257c706ab92b95127a1fd7b1a37152d7f295"
+            "cert:d3650446c5e46bda8cfaf8c8c42178eac96cfd9bf745d978836018892d2d6789"
           ],
           "version": "1.3"
         }
@@ -1581,7 +1581,7 @@
           ],
           "cryptoRefArray": [
             "algo:x25519mlkem768",
-            "cert:d02dfeb94daa01949377d610c9b27ca2fc93f2e8e8fbfcc019f3e5f93866a0a4"
+            "cert:e6b3f34a439f9bdedc91860283c9348a8a0e81127fe55357e3da6b18bdad189f"
           ],
           "version": "1.3"
         }
@@ -1611,7 +1611,7 @@
           ],
           "cryptoRefArray": [
             "algo:x25519mlkem768",
-            "cert:28a6f9888ef25238a1921018b3ccaac3f0ab928e9946dd999b242ec96eee0ed5"
+            "cert:07fefbcf2829f219ff3284165ea49bc9e752c3dff983300930b27bfc5bf1456c"
           ],
           "version": "1.3"
         }
@@ -1641,7 +1641,7 @@
           ],
           "cryptoRefArray": [
             "algo:p-256",
-            "cert:29682b16622bbf737c783f1c10cea77f2331e3238f6868e2ca307ff563595b7b"
+            "cert:c2a0737e1ae5ede4a88b056a5005d81038e6cad9e444d7fc0bc745ce8cff0f98"
           ],
           "version": "1.2"
         }
@@ -1656,51 +1656,51 @@
   ],
   "dependencies": [
     {
-      "ref": "cert:28a6f9888ef25238a1921018b3ccaac3f0ab928e9946dd999b242ec96eee0ed5",
+      "ref": "cert:07fefbcf2829f219ff3284165ea49bc9e752c3dff983300930b27bfc5bf1456c",
       "dependsOn": [
-        "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0"
+        "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb"
       ]
     },
     {
-      "ref": "cert:29682b16622bbf737c783f1c10cea77f2331e3238f6868e2ca307ff563595b7b",
+      "ref": "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb",
       "dependsOn": [
-        "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0"
+        "cert:039598c6e604232d977599ceb063f43ecd7bb044dd7021bcc354e78c3d628450"
       ]
     },
     {
-      "ref": "cert:57110d8b8dbe6c9831fd93aa2ec9160b062064990b9fd1468ebea28ca91858ea",
+      "ref": "cert:24316c62cb7f7d0419e9354fa3f879dbc29c9ef4b1cfe43844168cf95867ef8e",
       "dependsOn": [
-        "cert:bc43a30616dbf4aea8bcc3b7809d57f6e973572260c4f26f26da1090bf3d8c48"
+        "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb"
       ]
     },
     {
-      "ref": "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0",
+      "ref": "cert:adfb63e5802b8580f810659567f526237ceeb942308a8db7e6c65bdf8c689c57",
       "dependsOn": [
-        "cert:8895f59a0a0728be68f87e5b154ff130d80e5ff2e1544e4b490249a5ed9af3e4"
+        "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb"
       ]
     },
     {
-      "ref": "cert:b0e1059a4caaf13afaa82b446910ba63625fe35d0549533c5d9d86b90a0b5359",
+      "ref": "cert:b6c97936d6cd36ba29b87e6df8a345c522202d6e29df3852e221f8050fe187fb",
       "dependsOn": [
-        "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0"
+        "cert:be166fb1425d0d9855fb44206a30e1e13357ed72945481f0b4c74738653b4439"
       ]
     },
     {
-      "ref": "cert:c6a7248e0ac21769a76e023f2a6568cc7c03bcf639a97e7d54a42b6489bc5288",
+      "ref": "cert:c2a0737e1ae5ede4a88b056a5005d81038e6cad9e444d7fc0bc745ce8cff0f98",
       "dependsOn": [
-        "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0"
+        "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb"
       ]
     },
     {
-      "ref": "cert:d02dfeb94daa01949377d610c9b27ca2fc93f2e8e8fbfcc019f3e5f93866a0a4",
+      "ref": "cert:d3650446c5e46bda8cfaf8c8c42178eac96cfd9bf745d978836018892d2d6789",
       "dependsOn": [
-        "cert:a6faccb6c9b0370b148a195e77bb99ce2d1186e9c35696162f66d428dcd215d0"
+        "cert:b6c97936d6cd36ba29b87e6df8a345c522202d6e29df3852e221f8050fe187fb"
       ]
     },
     {
-      "ref": "cert:e700b64c21491c7b6488f961ac47257c706ab92b95127a1fd7b1a37152d7f295",
+      "ref": "cert:e6b3f34a439f9bdedc91860283c9348a8a0e81127fe55357e3da6b18bdad189f",
       "dependsOn": [
-        "cert:57110d8b8dbe6c9831fd93aa2ec9160b062064990b9fd1468ebea28ca91858ea"
+        "cert:198625e5c06c9a93e0b0d33c13ef8e6cdc2e8d0ba34abe47494743d01289d7cb"
       ]
     }
   ]

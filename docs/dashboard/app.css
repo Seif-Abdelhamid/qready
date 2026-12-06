@@ -511,3 +511,26 @@ td.mono {
     scroll-behavior: smooth;
   }
 }
+
+/* dependency graph */
+.gsvgbox { border: 1px solid rgba(110, 255, 236, 0.08); background: var(--bg-2); margin: 10px 0; overflow-x: auto; }
+.gsvgbox svg { display: block; width: 100%; min-width: 560px; height: auto; font: 11px var(--sans); fill: var(--text); }
+.gsvgbox .elabel { font: 9px var(--mono); fill: var(--muted); text-anchor: middle; }
+.gsvgbox .ehead { font: 9.5px var(--wide); fill: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.gsvgbox .center { font-weight: 600; }
+.gsvgbox .gsvg { cursor: pointer; }
+.gsvgbox .gsvg:hover text, .gsvgbox .gsvg:focus text { fill: var(--teal); }
+#g-title { font: 600 14px var(--sans); margin: 6px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#g-title code { color: var(--muted); }
+#graph h4 { margin: 8px 0; font: 400 10px var(--wide); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.glist { list-style: none; margin: 0; padding: 6px; }
+.glist li { padding: 5px 0 5px calc(var(--d) * 14px); border-bottom: 1px solid rgba(110, 255, 236, 0.05); }
+.glist small, .gorder small { display: block; font: 10.5px var(--mono); color: var(--muted); word-break: break-all; }
+.glist small.inferred { color: var(--p2); }
+.gnode { background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; padding: 0; }
+.gnode:hover { color: var(--teal); }
+.blk { color: var(--p1); }
+.chk { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.gorder { margin-top: 10px; }
+.gorder ol { padding-left: 22px; }
+.gorder li { margin: 6px 0; }

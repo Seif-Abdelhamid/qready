@@ -267,3 +267,17 @@ New backlog with acceptance criteria (B16-B23):
   PR #1 patch reaches `tests-passed`; "verify returns True" fails at `security-ops`; "verify with the wrong key"
   passes every static stage and fails at `tests`. Known limit: a patch that keeps the calls but weakens them (e.g.
   comparing truncated tags) passes unless a test checks it.
+- **2026-12-06, B18 v1 done: cryptographic dependency graph** (`qready/graph.py`, `scan --graph`, `qready impact`).
+  Typed nodes, edges with method/confidence/evidence, content-derived ids (tested: unchanged after inserting lines),
+  Python call edges within a file and across files via `from x import y`, operation -> library through import aliases
+  (inferred), SKI/AKI issuer chains, endpoint -> presented chain and negotiated group, HSM keys, tasks attached to
+  their nodes, unresolved relationships listed. Impact = reverse traversal with the weakest confidence on the path;
+  blockers = linked libraries without PQ support; migration order = library upgrades, issuing CAs before what they
+  sign, then code and endpoints. Found while testing: the order first put leaves before their CA (sign error), fixed
+  and covered by a test. Lab: 170 nodes, 188 edges, 18 unresolved, all 5 endpoints link to their chains (lab test).
+  Not done: call edges outside Python, services/cloud resources, CycloneDX export of the graph, dashboard view (B19).
+- **2026-12-06, B19 done: graph view in the dashboard** (`docs/dashboard/graph.js`). Pick any asset: direct
+  dependants and dependencies drawn (dashed = inferred), full lists with method, confidence and evidence per edge,
+  a "confirmed links only" filter, blockers, unresolved relationships, and the migration order for all findings.
+  Opens on the lab graph; a `--graph` file can be dropped in like the other files. Checked in a browser: no console
+  errors, clicking a node re-centres the view (classical-int CA: 20 dependants, issuer chain to the root).

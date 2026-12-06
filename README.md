@@ -153,6 +153,27 @@ Setup: in the Claude Console, *Workload identity*, *Connect workload*, *GitHub A
 the secret `QREADY_APP_PRIVATE_KEY`. Locally, `qready suggest` uses `ANTHROPIC_API_KEY` or the same federation
 variables.
 
+## Dependency graph and migration impact
+
+`qready scan ... --graph graph.json` also writes a cryptographic dependency graph: repositories, files, functions,
+crypto operations, algorithms, libraries and the manifests that declare them, certificates and their issuers, TLS
+endpoints, HSM keys, and one task per finding. Every edge records how it was found (`ast`, `ast-import`, `pattern`,
+`import-alias`, `manifest`, `ski-aki`, `tls-handshake`, `x509`, `pkcs11`), a confidence (`confirmed` when read
+directly, `inferred` when derived) and its evidence. Relationships that cannot be shown are listed under
+`unresolved`, never guessed. Node ids come from content (path, enclosing function, call text; certificate
+fingerprints; package coordinates), so they survive edits that only move lines.
+
+```bash
+qready impact graph.json "RSA in sign_token"   # what it depends on, who is affected, what blocks the change
+qready impact graph.json                        # all tasks in dependency order (libraries, issuing CAs, leaves, code)
+```
+
+On the fixture in `tests/fixtures/graphapp`, changing the RSA signature in `auth.sign_token` reaches
+`auth.issue` and then `payments.charge` (a call across files through `from auth import issue`), and names
+`cryptography 41` as a blocker because it has no ML-DSA. Limits today: call edges are Python only (same file and
+`from module import name` within the repository); Go, Java and JavaScript get function boundaries by pattern and no
+call edges; library links are inferred from import names; services and cloud resources are not modelled yet.
+
 ## Guard pull requests: fail only on new problems
 
 `qready diff old.json new.json` compares two `qready scan --json` outputs and sorts every finding into **new**,

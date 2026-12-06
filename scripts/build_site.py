@@ -22,9 +22,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 PAGES = {
     "index.html": ("assets/app.js", "assets/style.css", "assets/globe.js"),
-    "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css"),
+    "dashboard/index.html": ("dashboard/app.js", "dashboard/app.css", "dashboard/graph.js"),
 }
-LAB = {"lab-findings.json": "reports/lab-findings.json", "lab-cbom.json": "reports/lab-cbom.json"}
+LAB = {
+    "lab-findings.json": "reports/lab-findings.json",
+    "lab-cbom.json": "reports/lab-cbom.json",
+    "lab-graph.json": "reports/lab-graph.json",
+}
 SAMPLES = {
     "cert-classic.pem": "tests/fixtures/classic.chain.pem",
     "cert-pqc.pem": "tests/fixtures/pqc.lab.pem",

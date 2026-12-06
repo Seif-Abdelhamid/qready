@@ -59,3 +59,22 @@ def test_cbom_schema_valid(lab):
 
     cbom, _ = lab
     assert list(validator().iter_errors(cbom)) == []
+
+
+def test_graph_links_endpoints_chains_and_tokens(lab):
+    """The lab graph: every endpoint presents its chain, chains link by SKI/AKI, HSM keys and PQ groups appear."""
+    from qready.graph import impact, load
+
+    g = load(ROOT / "reports/lab-graph.json")
+    endpoints = [n.id for n in g.nodes.values() if n.type == "endpoint"]
+    assert len(endpoints) == 5
+    presents = {e.source for e in g.edges if e.type == "presents"}
+    assert set(endpoints) <= presents
+    assert any(e.type == "issued-by" and e.method == "ski-aki" for e in g.edges)
+    assert any(n.type == "hsm-key" for n in g.nodes.values())
+    pq = [e for e in g.edges if e.type == "negotiates" and "MLKEM" in e.target]
+    assert pq and all(e.method == "tls-handshake" for e in pq)
+    # a CA in the lab PKI affects every endpoint whose chain it signs
+    ca = next(n.id for n in g.nodes.values() if n.type == "certificate" and "classical-int" in n.label)
+    affected = impact(g, ca)["affected"]
+    assert {"tls:127.0.0.1:44301", "tls:127.0.0.1:44303"} <= set(affected)
