@@ -105,3 +105,23 @@ def test_pattern_hits_are_inferred_edges():
     assert {e.confidence for e in g.edges} <= {"confirmed", "inferred"}
     go = [e for e in g.edges if e.type == "uses" and e.evidence.startswith("tls.go")]
     assert go and all(e.method == "pattern" and e.confidence == "inferred" for e in go)
+
+
+def test_edge_index_survives_round_trip():
+    g = Graph()
+    g.edge("a", "b", "calls", "ast", "confirmed", "first")
+    g.edge("a", "b", "calls", "ast", "confirmed", "duplicate")
+    loaded = Graph.from_dict(g.to_dict())
+    loaded.edge("a", "b", "calls", "ast", "confirmed", "duplicate")
+    loaded.edge("a", "b", "uses", "ast", "confirmed", "different type")
+    assert len(loaded.edges) == 2
+    assert loaded.edges[0].evidence == "first"
+
+
+def test_large_graph_deduplicates_edges():
+    g = Graph()
+    for i in range(10000):
+        g.edge("root", str(i), "contains", "ast", "confirmed", "fixture")
+    for i in range(10000):
+        g.edge("root", str(i), "contains", "ast", "confirmed", "duplicate")
+    assert len(g.edges) == 10000

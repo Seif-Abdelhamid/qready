@@ -69,6 +69,11 @@ class Graph:
     edges: list[Edge] = field(default_factory=list)
     unresolved: list[dict] = field(default_factory=list)
 
+    _edge_keys: set[tuple[str, str, str]] = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        self._edge_keys = {(e.source, e.target, e.type) for e in self.edges}
+
     def node(self, id_: str, type_: str, label: str, **props) -> str:
         """Add (or enrich) a node and return its id."""
         if id_ in self.nodes:
@@ -79,9 +84,11 @@ class Graph:
 
     def edge(self, source: str, target: str, type_: str, method: str, confidence: str, evidence: str) -> None:
         """Add an edge once (same source, target and type)."""
-        if any(e.source == source and e.target == target and e.type == type_ for e in self.edges):
+        key = (source, target, type_)
+        if key in self._edge_keys:
             return
         self.edges.append(Edge(source, target, type_, method, confidence, evidence))
+        self._edge_keys.add(key)
 
     def to_dict(self) -> dict:
         """JSON-ready, with counts for quick reading."""
@@ -100,10 +107,9 @@ class Graph:
     @classmethod
     def from_dict(cls, data: dict) -> Graph:
         """Load a graph written by :meth:`to_dict`."""
-        g = cls()
+        g = cls(edges=[Edge(**e) for e in data["edges"]])
         for n in data["nodes"]:
             g.nodes[n["id"]] = Node(**n)
-        g.edges = [Edge(**e) for e in data["edges"]]
         g.unresolved = data.get("unresolved", [])
         return g
 
