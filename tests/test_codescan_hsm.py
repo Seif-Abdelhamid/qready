@@ -496,3 +496,19 @@ def test_key_type_checks_are_not_algorithm_choices():
     assert [u.algo.name for u in scan_text(dispatch, "js")] == ["RSA"]
     java = 'return new RSAAlgorithm("PS256", "RSASSA-PSS", params, keyProvider);\n'
     assert [u.algo.name for u in scan_text(java, "java")] == ["RSA"]
+
+
+def test_block_comments_do_not_create_crypto_findings():
+    for language, call in (
+        ("go", "md5.Sum(data)"),
+        ("java", 'MessageDigest.getInstance("MD5")'),
+        ("js", 'crypto.createHash("md5")'),
+    ):
+        source = f"/* {call}\n{call}\n*/\n{call}\n"
+        assert [u.line for u in scan_text(source, language)] == [4]
+        assert not scan_text(f"/* {call}", language)
+
+
+def test_comment_markers_inside_strings_do_not_hide_real_calls():
+    source = 'const label = "/*";\ncrypto.createHash("md5");\n'
+    assert [u.line for u in scan_text(source, "js")] == [2]
