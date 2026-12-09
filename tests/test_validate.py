@@ -4,10 +4,13 @@ Each case is a patch a model (or an attacker steering one through the scanned co
 (finding gone, no new P0/P1) accepted all of the "evasion" cases below; the staged validator must not.
 """
 
+import subprocess
 from pathlib import Path
 
+import pytest
+
 from qready.ai import suggest
-from qready.validate import security_profile
+from qready.validate import DockerRunner, security_profile
 
 SIGNER = """\
 import hashlib
@@ -180,3 +183,19 @@ def test_passing_patch_with_failed_baseline_is_inconclusive(tmp_path):
     assert stage(r, "tests")["result"] == "needs-review"
     assert r.validation["evidence"]["tests"]["original_exit"] == 1
     assert r.validation["evidence"]["tests"]["patched_exit"] == 0
+
+
+@pytest.mark.parametrize("setup,failed", [("", "create"), ("", "cp"), ("true", "create"), ("true", "cp"), ("true", "commit")])
+def test_sandbox_infrastructure_failure_stops_execution(tmp_path, monkeypatch, setup, failed):
+    calls = []
+
+    def docker(self, *args, timeout, data=None):
+        calls.append(args[0])
+        return subprocess.CompletedProcess(args, int(args[0] == failed), b"", b"")
+
+    monkeypatch.setattr("qready.validate.shutil.which", lambda _: "/usr/bin/docker")
+    monkeypatch.setattr(DockerRunner, "_docker", docker)
+    with pytest.raises(RuntimeError, match="sandbox"):
+        DockerRunner(setup=setup).run(tmp_path, "true", 10)
+    assert calls[-1] == "rm"
+    assert calls.count("start") == int(failed == "commit")
