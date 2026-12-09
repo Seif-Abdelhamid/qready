@@ -319,6 +319,23 @@ def _verification_shapes(text: str) -> dict[str, list[str]]:
     return shapes
 
 
+def _sensitive_call_shapes(text: str) -> Counter:
+    """Track arguments and receivers of sensitive calls, not just their counts."""
+    shapes: Counter = Counter()
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return shapes
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        name = _dotted(node.func)
+        for category in ("encrypt", "sign", "keygen", "secure-random"):
+            if _PY_CALLS[category].search(name):
+                shapes[(category, ast.dump(node, include_attributes=False))] += 1
+    return shapes
+
+
 def _fingerprint(f) -> tuple:
     return (f.asset, re.sub(r"\d+", "#", f.message))
 
@@ -391,6 +408,10 @@ def validate_patch(
     review_required = dyn.result == "needs-review"
     if lang == "python" and _verification_shapes(original) != _verification_shapes(patched):
         stages.append(Stage("verification-behavior", "needs-review", "verification function changed; inspect rejection paths"))
+        review_required = True
+
+    if lang == "python" and _sensitive_call_shapes(original) != _sensitive_call_shapes(patched):
+        stages.append(Stage("sensitive-arguments", "needs-review", "security-sensitive call changed; inspect inputs"))
         review_required = True
 
     if not test_command:
