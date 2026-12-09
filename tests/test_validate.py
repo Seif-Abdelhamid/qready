@@ -199,3 +199,22 @@ def test_sandbox_infrastructure_failure_stops_execution(tmp_path, monkeypatch, s
         DockerRunner(setup=setup).run(tmp_path, "true", 10)
     assert calls[-1] == "rm"
     assert calls.count("start") == int(failed == "commit")
+
+
+def test_setup_and_test_containers_share_security_limits(tmp_path, monkeypatch):
+    creates = []
+
+    def docker(self, *args, timeout, data=None):
+        if args[0] == "create":
+            creates.append(args)
+        return subprocess.CompletedProcess(args, 0, b"", b"")
+
+    monkeypatch.setattr("qready.validate.shutil.which", lambda _: "/usr/bin/docker")
+    monkeypatch.setattr(DockerRunner, "_docker", docker)
+    assert DockerRunner(setup="true").run(tmp_path, "true", 10)[0] == 0
+    assert len(creates) == 2
+    for args in creates:
+        assert args[args.index("--network") + 1] == "none"
+        assert args[args.index("--user") + 1] == "65534:65534"
+        assert args[args.index("--cap-drop") + 1] == "ALL"
+        assert "no-new-privileges" in args

@@ -176,7 +176,7 @@ class DockerRunner:
     The project copy is streamed into a container created with ``--network none``, a memory, CPU and process limit, all
     capabilities dropped and ``no-new-privileges``; nothing from the host (environment, credentials, Docker socket, home
     directory) is mounted or passed. An optional ``setup`` command (dependency installation) runs first in a separate
-    container that does have network access but still sees only the copy; its result is committed to a temporary image
+    container with the same network and privilege restrictions; its result is committed to a temporary image
     that the test container starts from. The image and containers are removed afterwards.
     """
 
@@ -212,8 +212,9 @@ class DockerRunner:
             if self.setup:
                 name = f"{tag}-setup"
                 c = self._docker(
-                    "create", "--name", name, "-w", "/w", *self._limits()[:-2], base, "sh", "-c", self.setup, timeout=60
-                )
+                    "create", "--name", name, "--network", "none", "-w", "/w", *self._limits(),
+                    base, "sh", "-c", self.setup, timeout=60,
+                )  # fmt: skip
                 made.append(name)
                 if c.returncode != 0:
                     raise RuntimeError("sandbox setup container creation failed")

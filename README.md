@@ -122,8 +122,10 @@ an XML parser, so a hostile repository cannot use XML tricks against the scanner
 ```bash
 export ANTHROPIC_API_KEY=...        # optional; without it qready prints the redacted request instead
 qready suggest --code src --location app/hash.py:42 --out fix.diff \
-  --test-cmd "python -m pytest -q" --setup-cmd "pip install -r requirements.txt"   # optional sandboxed tests
+  --test-cmd "python -m pytest -q" --setup-cmd "python -m pip install --no-index --find-links /w/wheels --target /tmp/qready-deps -r requirements.txt"   # optional sandboxed tests
 ```
+
+Optional setup runs offline as uid 65534, just like tests. Supply dependencies in a local wheel directory; online installation is not supported during validation. For the wheel example, include `/tmp/qready-deps` in the test command's `PYTHONPATH`.
 
 The model proposes, and deterministic checks decide. Only about 12 lines around the one finding are sent, after
 PEM blocks, private keys, cloud keys, `password=`/`token=` values and long base64 strings are redacted. The code is
