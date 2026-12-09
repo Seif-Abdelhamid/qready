@@ -172,3 +172,11 @@ def test_sandbox_copy_leaves_out_credentials_files(tmp_path):
 
     run(tmp_path, GOOD, test_command="true", runner=Spy())
     assert ".env" not in seen["files"] and ".git" not in seen["files"] and "app.py" in seen["files"]
+
+
+def test_passing_patch_with_failed_baseline_is_inconclusive(tmp_path):
+    r = run(tmp_path, GOOD, test_command="python -m unittest", runner=Runner(1, 0))
+    assert r.status == "tests-inconclusive"
+    assert stage(r, "tests")["result"] == "needs-review"
+    assert r.validation["evidence"]["tests"]["original_exit"] == 1
+    assert r.validation["evidence"]["tests"]["patched_exit"] == 0
