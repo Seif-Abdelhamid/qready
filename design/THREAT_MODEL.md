@@ -45,8 +45,9 @@ user drops into the dashboard.
    JavaScript). Unknown wrapper libraries are invisible to it, so "preserved" means "no known operation removed".
 3. **Container isolation is not a VM.** A kernel or runtime escape would reach the host. Run validation on a
    disposable machine (as GitHub Actions does) for untrusted repositories.
-4. **The setup step has network access** and runs the project's install scripts. It sees the project copy (minus
-   `.git` and dotenv files). Do not use `--setup-cmd` on a repository whose working tree holds other secrets.
+4. **The setup step executes untrusted install scripts** with the same offline, non-root restrictions as tests.
+   It sees the project copy (minus `.git` and dotenv files); dependencies must be prepared offline. Do not use
+   `--setup-cmd` on a repository whose working tree holds other secrets. Container isolation is not a guarantee.
 5. **Line-pattern scanners can be evaded** in Go, Java and JavaScript (string building, reflection). The validator's
    dynamic-lookup check covers patches, not pre-existing code.
 6. **Interoperability and performance are not validated** for code patches. Statuses never claim them.
