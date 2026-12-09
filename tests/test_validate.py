@@ -233,3 +233,30 @@ def test_ignoring_verification_result_requires_review(tmp_path):
     r = run(tmp_path, diff, line=10, test_command="true", runner=Runner(0, 0))
     assert r.status == "manual-review-required"
     assert stage(r, "verification-behavior")["result"] == "needs-review"
+
+
+@pytest.mark.parametrize(
+    "before,after",
+    [
+        ("cipher.encrypt(nonce, data, aad)", "cipher.encrypt(bytes(12), data, aad)"),
+        ("secrets.token_bytes(32)", "secrets.token_bytes(1)"),
+        ("key.sign(message)", "key.sign(b'')"),
+        ("rsa.generate_private_key(key_size=3072)", "rsa.generate_private_key(key_size=1024)"),
+    ],
+)
+def test_sensitive_call_argument_changes(before, after):
+    from qready.validate import _sensitive_call_shapes
+
+    assert _sensitive_call_shapes(before) != _sensitive_call_shapes(after)
+    assert _sensitive_call_shapes(before) == _sensitive_call_shapes("# comment\n" + before)
+
+
+def test_sensitive_call_change_requires_review(tmp_path):
+    diff = patch(
+        "    return hashlib.md5(blob).hexdigest()",
+        "    return hashlib.sha256(blob).hexdigest() + secrets.token_hex(1)",
+        6,
+    )
+    r = run(tmp_path, diff, test_command="true", runner=Runner(0, 0))
+    assert r.status == "manual-review-required"
+    assert stage(r, "sensitive-arguments")["result"] == "needs-review"
