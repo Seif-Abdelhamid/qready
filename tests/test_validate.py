@@ -218,3 +218,18 @@ def test_setup_and_test_containers_share_security_limits(tmp_path, monkeypatch):
         assert args[args.index("--user") + 1] == "65534:65534"
         assert args[args.index("--cap-drop") + 1] == "ALL"
         assert "no-new-privileges" in args
+
+
+def test_ignoring_verification_result_requires_review(tmp_path):
+    diff = (
+        "--- a/app.py\n+++ b/app.py\n@@ -10,5 +10,6 @@\n"
+        "-    return hmac.new(key, msg, hashlib.sha1).hexdigest()\n"
+        "+    return hmac.new(key, msg, hashlib.sha256).hexdigest()\n"
+        " \n \n def verify(key: bytes, msg: bytes, sig: str) -> bool:\n"
+        "-    return hmac.compare_digest(sign(key, msg), sig)\n"
+        "+    hmac.compare_digest(sign(key, msg), sig)\n"
+        "+    return True\n"
+    )
+    r = run(tmp_path, diff, line=10, test_command="true", runner=Runner(0, 0))
+    assert r.status == "manual-review-required"
+    assert stage(r, "verification-behavior")["result"] == "needs-review"
