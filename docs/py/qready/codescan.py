@@ -476,9 +476,7 @@ MAX_STATEMENT_LINES = 12
 def _mask_block_comments(text: str) -> str:
     """Remove block comments while preserving strings and physical line numbers."""
     return _COMMENT_TOKEN.sub(
-        lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0))
-        if m.group(0).startswith("/*")
-        else m.group(0),
+        lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0)) if m.group(0).startswith("/*") else m.group(0),
         text,
     )
 
