@@ -215,11 +215,17 @@ class DockerRunner:
                     "create", "--name", name, "-w", "/w", *self._limits()[:-2], base, "sh", "-c", self.setup, timeout=60
                 )
                 made.append(name)
-                self._docker("cp", "-", f"{name}:/w", timeout=120, data=buf.getvalue())
+                if c.returncode != 0:
+                    raise RuntimeError("sandbox setup container creation failed")
+                copied = self._docker("cp", "-", f"{name}:/w", timeout=120, data=buf.getvalue())
+                if copied.returncode != 0:
+                    raise RuntimeError("sandbox setup copy failed")
                 s = self._docker("start", "-a", name, timeout=timeout)
                 if s.returncode != 0:
                     return s.returncode, "setup failed:\n" + _tail(s.stdout + s.stderr)
-                self._docker("commit", name, tag, timeout=120)
+                committed = self._docker("commit", name, tag, timeout=120)
+                if committed.returncode != 0:
+                    raise RuntimeError("sandbox setup image creation failed")
                 base = tag
             name = f"{tag}-test"
             c = self._docker(
@@ -239,9 +245,11 @@ class DockerRunner:
             )
             made.append(name)
             if c.returncode != 0:
-                return c.returncode, _tail(c.stderr)
+                raise RuntimeError("sandbox test container creation failed")
             if not self.setup:
-                self._docker("cp", "-", f"{name}:/w", timeout=120, data=buf.getvalue())
+                copied = self._docker("cp", "-", f"{name}:/w", timeout=120, data=buf.getvalue())
+                if copied.returncode != 0:
+                    raise RuntimeError("sandbox test copy failed")
             r = self._docker("start", "-a", name, timeout=timeout)
             return r.returncode, _tail(r.stdout + r.stderr)
         finally:
