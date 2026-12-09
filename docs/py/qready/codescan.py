@@ -469,7 +469,18 @@ def scan_text(text: str, language: str, path: str = "<memory>") -> list[Usage]:
 
 
 _ANY_STRING = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'|`[^`]*`')
+_COMMENT_TOKEN = re.compile(_ANY_STRING.pattern + r"|//[^\n]*|/\*[\s\S]*?(?:\*/|\Z)")
 MAX_STATEMENT_LINES = 12
+
+
+def _mask_block_comments(text: str) -> str:
+    """Remove block comments while preserving strings and physical line numbers."""
+    return _COMMENT_TOKEN.sub(
+        lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0))
+        if m.group(0).startswith("/*")
+        else m.group(0),
+        text,
+    )
 
 
 def _statements(text: str, language: str) -> list[tuple[str, list[tuple[int, int, str]]]]:
@@ -479,6 +490,8 @@ def _statements(text: str, language: str) -> list[tuple[str, list[tuple[int, int
     it starts. Comment-only lines are dropped; at most 12 lines are joined.
     """
     marker = COMMENT[language]
+    if language in ("go", "java", "js"):
+        text = _mask_block_comments(text)
     out: list[tuple[str, list[tuple[int, int, str]]]] = []
     buf: list[tuple[int, int, str]] = []
     joined = ""
