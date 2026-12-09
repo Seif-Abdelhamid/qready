@@ -89,7 +89,7 @@ _GENERIC = {
     "dynamic": re.compile(r"\beval\s*\(|new Function\s*\(|Class\.forName|\.invoke\s*\(|require\s*\(\s*[^'\"\s)]"),
 }
 NEGATIVE = {"insecure-random", "tls-validation-off"}
-# never copied into the sandbox: VCS data and dotenv files, which commonly hold credentials (the setup step has network)
+# Never copy common credential files or VCS data into the sandbox.
 SANDBOX_EXCLUDE = shutil.ignore_patterns(".git", ".venv", "node_modules", ".env", ".env.*", ".netrc", ".npmrc", ".pypirc")
 _COMMENT = {
     "python": re.compile(r"#[^\n]*"),
@@ -303,6 +303,18 @@ def _profile_stage(before: Counter, after: Counter) -> tuple[Stage, Stage]:
     return ops, dyn
 
 
+def _verification_shapes(text: str) -> dict[str, list[str]]:
+    """Conservative review signal for changes to Python verification functions."""
+    shapes: dict[str, list[str]] = {}
+    for node in ast.walk(ast.parse(text)):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        body = ast.unparse(node)
+        if security_profile(body, "python")["verify"] or re.match(r"^(verify|check_signature)", node.name):
+            shapes.setdefault(node.name, []).append(ast.dump(node, include_attributes=False))
+    return shapes
+
+
 def _fingerprint(f) -> tuple:
     return (f.asset, re.sub(r"\d+", "#", f.message))
 
@@ -371,6 +383,10 @@ def validate_patch(
     stages += [ops, dyn]
     if ops.result == "failed":
         return done("validation-failed")
+
+    if lang == "python" and _verification_shapes(original) != _verification_shapes(patched):
+        stages.append(Stage("verification-behavior", "needs-review", "verification function changed; inspect rejection paths"))
+        dyn = Stage("no-obfuscation", "needs-review")
 
     if not test_command:
         stages.append(Stage("tests", "not-run", "no test command given"))
