@@ -306,7 +306,11 @@ def _profile_stage(before: Counter, after: Counter) -> tuple[Stage, Stage]:
 def _verification_shapes(text: str) -> dict[str, list[str]]:
     """Conservative review signal for changes to Python verification functions."""
     shapes: dict[str, list[str]] = {}
-    for node in ast.walk(ast.parse(text)):
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return {}
+    for node in ast.walk(tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         body = ast.unparse(node)
@@ -384,13 +388,14 @@ def validate_patch(
     if ops.result == "failed":
         return done("validation-failed")
 
+    review_required = dyn.result == "needs-review"
     if lang == "python" and _verification_shapes(original) != _verification_shapes(patched):
         stages.append(Stage("verification-behavior", "needs-review", "verification function changed; inspect rejection paths"))
-        dyn = Stage("no-obfuscation", "needs-review")
+        review_required = True
 
     if not test_command:
         stages.append(Stage("tests", "not-run", "no test command given"))
-        return done("manual-review-required" if dyn.result == "needs-review" else "static-checks-passed")
+        return done("manual-review-required" if review_required else "static-checks-passed")
     runner = runner or DockerRunner()
     results = {}
     for label, text in (("original", original), ("patched", patched)):
@@ -402,7 +407,7 @@ def validate_patch(
                 results[label] = runner.run(work, test_command, timeout)
             except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
                 stages.append(Stage("tests", "not-run", f"sandbox unavailable or timed out: {exc}"))
-                return done("manual-review-required" if dyn.result == "needs-review" else "static-checks-passed")
+                return done("manual-review-required" if review_required else "static-checks-passed")
     evidence["tests"] = {
         "command": test_command,
         "original_exit": results["original"][0],
@@ -414,6 +419,6 @@ def validate_patch(
         return done("tests-inconclusive")
     if results["patched"][0] == 0:
         stages.append(Stage("tests", "passed", f"`{test_command}` exit 0 on both copies"))
-        return done("manual-review-required" if dyn.result == "needs-review" else "tests-passed")
+        return done("manual-review-required" if review_required else "tests-passed")
     stages.append(Stage("tests", "failed", f"passes on the original, exit {results['patched'][0]} on the patched copy"))
     return done("validation-failed")
