@@ -384,11 +384,11 @@ def validate_patch(
         "patched_exit": results["patched"][0],
         "patched_output_tail": results["patched"][1][-1500:],
     }
-    if results["patched"][0] == 0:
-        stages.append(Stage("tests", "passed", f"`{test_command}` exit 0 on the patched copy"))
-        return done("manual-review-required" if dyn.result == "needs-review" else "tests-passed")
     if results["original"][0] != 0:
-        stages.append(Stage("tests", "failed", "the test command also fails on the original, so it proves nothing"))
+        stages.append(Stage("tests", "needs-review", "the original test baseline failed; no reliable regression comparison"))
         return done("tests-inconclusive")
+    if results["patched"][0] == 0:
+        stages.append(Stage("tests", "passed", f"`{test_command}` exit 0 on both copies"))
+        return done("manual-review-required" if dyn.result == "needs-review" else "tests-passed")
     stages.append(Stage("tests", "failed", f"passes on the original, exit {results['patched'][0]} on the patched copy"))
     return done("validation-failed")
